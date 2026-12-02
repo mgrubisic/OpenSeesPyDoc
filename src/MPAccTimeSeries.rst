@@ -9,7 +9,7 @@
 
    This command is used to construct a TimeSeries object whose load factor is the ground acceleration of the Mavroeidis and Papageorgiou (M&P) velocity pulse model. The model represents the velocity pulse of near-fault ground motions, and can be used as the acceleration history of a uniformExcitation pattern. Outside the interval tStart to tEnd the load factor is 0.0.
 
-   .. figure:: figures/MPAccTimeSeries.png
+   .. figure:: /_static/MPAccTimeSeries/MPAccTimeSeries.png
       :align: center
       :figclass: align-center
 

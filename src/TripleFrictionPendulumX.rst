@@ -29,7 +29,7 @@
 
          k_{T}=0.97(0.7^{0.029T}+0.22) 　　　　　(6)
 
-   .. figure:: figures/TripleFrictionPendulumX/FIGURE1.jpg
+   .. figure:: /_static/TripleFrictionPendulumX/FIGURE1.jpg
       :align: center
       :figclass: align-center
       :width: 700
@@ -38,7 +38,7 @@
 
    The existing element TripleFrictionPendulumX-version 1 is based on a theory in which the concave plates of the isolator are assumed to be infinite in thickness.  The new version (version 2.0) of the TripleFrictionPendulumX element provides an option for specifying finite thickness (the thicknesses may be the same or may be different) for both concave plates, which are presumed to be bounded by an insulating medium (for example, the case of a steel plate on a concrete foundation).  Finite thickness, and particularly small thickness over an insulated medium, causes an increase in temperature [KimConstantinou2024]_.  Figure 2 illustrates the two options of heat conduction theories for temperature calculations at the sliding surfaces and over the depth of the concave plates.  
 
-   .. figure:: figures/TripleFrictionPendulumX/FIGURE2.jpg
+   .. comment (figure FIGURE2.jpg omitted: file too large, see the official OpenSees documentation)
       :align: center
       :figclass: align-center
       :width: 700
@@ -49,7 +49,7 @@
 
    For more information about the element formulation, please refer to the references at the end of this page.
 
-   .. figure:: figures/TripleFrictionPendulumX/FIGURE3.jpg
+   .. figure:: /_static/TripleFrictionPendulumX/FIGURE3.jpg
       :align: center
       :figclass: align-center
       :width: 700
@@ -91,21 +91,25 @@
 
         Typical recorders for two-node element are available in the TripleFrictionPendulumX element.
 
-              =========================================   ===
-              ``globalForce`` global forces               ...
-              ``localForce`` local forces                 ...
-              ``basicForce`` basic forces                 ...
-              ``basicDisplacement`` basic displacements   ...
-              =========================================   ===
+              =================   ===================
+              Recorder            Description
+              =================   ===================
+              globalForce         global forces
+              localForce          local forces
+              basicForce          basic forces
+              basicDisplacement   basic displacements
+              =================   ===================
 
         **TripleFrictionPendulumX Element Recorders**
 
         Subscript "i" of the response quantities in the following recorders refer to the numbering of the sliding interfaces, starting from bottom to top sliding interfaces. 
 
-              =======================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================   ===
-              ``compDisplacement`` Displacements (:math:`u_i`) and velocities (:math:`v_i`) at each sliding surface in the x and y directions :math:`(u_{2x}+u_{3x})/2`, :math:`u_{1x},u_{4x}`,  :math:`(u_{2y}+u_{3y})/2`, :math:`u_{1y}`, :math:`u_{4y}`, :math:`(v_{2x}+v_{3x})/2`, :math:`v_{1x}`, :math:`v_{4x}`,  :math:`(v_{2y}+v_{3y})/2`, :math:`v_{1y}`, :math:`v_{4y}` in accordance with Approach 1 (See Section 3 in [KimConstantinou2022]_.       *Example: recorder Element<-file fileName> -time<-ele (ele1 ele2…)>compDisplacement*                                                                                                                                                 ...
-              ``Parameters`` Temperatures at surface (:math:`T_{2,3}`, :math:`T_1`, :math:`T_4`), Temperatures at depth :math:`t_1`, :math:`t_4` (:math:`T_{1, t1}`, :math:`T_{4, t4}`), coefficients of friction (:math:`\mu_{2,3}`, :math:`\mu_1`, :math:`\mu_4`), heat fluxes (:math:`HeatFlux_{2,3}`, :math:`HeatFlux_{1}`, :math:`HeatFlux_4`), pressure dependency factors (:math:`k_{p2,3}`, :math:`k_{p1}`, :math:`k_{p4}`), temperature dependency factors (:math:`k_{T2,3}`, :math:`k_{T1}`, :math:`k_{T4}`), and velocity dependency factors (:math:`k_{v2,3}`, :math:`k_{v1}`, :math:`k_{v4}`).         *Example: recorder Element<-file fileName> -time<-ele (ele1 ele2…)>Parameters*   ...
-              =======================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================   ===
+              ================   =============================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================
+              Recorder           Description
+              ================   =============================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================
+              compDisplacement   Displacements (:math:`u_i`) and velocities (:math:`v_i`) at each sliding surface in the x and y directions :math:`(u_{2x}+u_{3x})/2`, :math:`u_{1x},u_{4x}`, :math:`(u_{2y}+u_{3y})/2`, :math:`u_{1y}`, :math:`u_{4y}`, :math:`(v_{2x}+v_{3x})/2`, :math:`v_{1x}`, :math:`v_{4x}`, :math:`(v_{2y}+v_{3y})/2`, :math:`v_{1y}`, :math:`v_{4y}` in accordance with Approach 1 (See Section 3 in [KimConstantinou2022]_. *Example: recorder Element<-file fileName> -time<-ele (ele1 ele2…)>compDisplacement*
+              Parameters         Temperatures at surface (:math:`T_{2,3}`, :math:`T_1`, :math:`T_4`), Temperatures at depth :math:`t_1`, :math:`t_4` (:math:`T_{1, t1}`, :math:`T_{4, t4}`), coefficients of friction (:math:`\mu_{2,3}`, :math:`\mu_1`, :math:`\mu_4`), heat fluxes (:math:`HeatFlux_{2,3}`, :math:`HeatFlux_{1}`, :math:`HeatFlux_4`), pressure dependency factors (:math:`k_{p2,3}`, :math:`k_{p1}`, :math:`k_{p4}`), temperature dependency factors (:math:`k_{T2,3}`, :math:`k_{T1}`, :math:`k_{T4}`), and velocity dependency factors (:math:`k_{v2,3}`, :math:`k_{v1}`, :math:`k_{v4}`). *Example: recorder Element<-file fileName> -time<-ele (ele1 ele2…)>Parameters*
+              ================   =============================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================
 
 Example
 ^^^^^^^

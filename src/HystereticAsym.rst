@@ -41,14 +41,16 @@ that is represented in figure. Because of the biunivocal relationship between :m
 
 Parameters beta1 and beta2 rule the hardening-softening behavior as well as asymmetry. Specifically, different loop shapes can be obtained by adopting different combinations of such parameters:
 
-=====================================   ===
-``a`` :math:`\beta_1 = \beta_2 = 0`     ...
-``b`` :math:`\beta_1 = \beta_2 > 0`     ...
-``c`` :math:`\beta_1 >0; \beta_2 = 0`   ...
-``d`` :math:`\beta_1 > \beta_2 > 0`     ...
-``e`` :math:`\beta_1 =0; \beta_2 > 0`   ...
-``d`` :math:`\beta_2 > \beta_1 > 0`     ...
-=====================================   ===
+====   ===============================
+Loop   obtained for:
+====   ===============================
+a      :math:`\beta_1 = \beta_2 = 0`
+b      :math:`\beta_1 = \beta_2 > 0`
+c      :math:`\beta_1 >0; \beta_2 = 0`
+d      :math:`\beta_1 > \beta_2 > 0`
+e      :math:`\beta_1 =0; \beta_2 > 0`
+d      :math:`\beta_2 > \beta_1 > 0`
+====   ===============================
 
 .. figure:: /_static/HystereticAsym/HystereticAsym02.gif
     :align: center
@@ -62,14 +64,16 @@ Parameter gamma introduces a further asymmetric behavior by a modulating functio
     
 loops have been obtained by assuming ka = 5.0, kb = 0.5, fo = 0.45 and:
     
-=========   ===
-``a`` 0.0   0.0
-``b`` 1.0   1.0
-``c`` 1.0   0.0
-``d`` 1.5   1.0
-``e`` 0.0   1.0
-``f`` 1.0   1.3
-=========   ===
+====   =====   =====   =====
+Loop   beta1   beta2   gamma
+====   =====   =====   =====
+a      0.0     0.0     0.5
+b      1.0     1.0     0.5
+c      1.0     0.0     0.5
+d      1.5     1.0     0.3
+e      0.0     1.0     0.5
+f      1.0     1.3     0.3
+====   =====   =====   =====
 
 Example
 ^^^^^^^

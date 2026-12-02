@@ -16,7 +16,7 @@
    #. The two nodes can have different DOFs, so this element can be easily used to connect different elements (Solids (3 DOFs) to Beams/Shells (6 DOFs) or UP-Solids (4 DOFs).
    #. It can be arbitrarily oriented in space, using a user-defined contact vector. If not specified, the global X axis is considered as contact vector.
 
-   .. figure:: ZeroLengthContactASDimplex.png
+   .. figure:: /_static/zeroLengthContactASDimplex/ZeroLengthContactASDimplex.png
        :align: center
        :figclass: align-center
 

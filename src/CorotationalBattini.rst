@@ -112,14 +112,16 @@ The consistent tangent is **not symmetric** in general: the nodal rotation incre
 
 With ``-symmetric`` the tangent is replaced by its symmetric part. Following Nour-Omid & Rankin (1991) this keeps quadratic convergence when no concentrated moments are applied, but convergence becomes linear when they are, and it does not remove the indefiniteness near buckling. Iterations per load step for the test problems in ``SRC/coordTransformation/tests``:
 
-=======================================================   ==========
-``Bathe bend (tip force, 3 steps)`` default               8 8 8
-```` -symmetric                                           8 8 8
-``Helix (end moment + force, 1 step)`` default            8
-```` -symmetric                                           30
-``Roll-up (end moment, full circle, 10 steps)`` default   8 per step
-```` -symmetric                                           8 per step
-=======================================================   ==========
+===========================================   ==========   ===========   ===================   ==================
+Problem                                       Option       BandGeneral   ProfileSPD            BandSPD
+===========================================   ==========   ===========   ===================   ==================
+Bathe bend (tip force, 3 steps)               default      8 8 8         13 8 8                diverges
+\                                             -symmetric   8 8 8         8 8 8                 8 8 8
+Helix (end moment + force, 1 step)            default      8             27                    27
+\                                             -symmetric   30            30                    30
+Roll-up (end moment, full circle, 10 steps)   default      8 per step    diverges at step 10   diverges at step 3
+\                                             -symmetric   8 per step    diverges at step 10   diverges at step 5
+===========================================   ==========   ===========   ===================   ==================
 
 The default (nonsymmetric) tangent with a nonsymmetric solver is the most robust choice; ``-symmetric`` is useful mainly for force-loaded models that must use a symmetric solver.
 

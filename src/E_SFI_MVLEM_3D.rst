@@ -42,12 +42,14 @@ Recorders
 
 The following recorders are available with the E-SFI-MVLEM-3D element.
 
-==============================================================================================================================================================================================================================================================   ===
-``globalForce`` Element global forces                                                                                                                                                                                                                            ...
-``Curvature`` Element curvature                                                                                                                                                                                                                                  ...
-``ShearDef`` Element deformation                                                                                                                                                                                                                                 ...
-``RCPanel fibTag Response`` Returns RC panel (macro-fiber) Response for a fibTag-th panel (1 ≤ fibTag ≤ m). For available Response-s refer to nDMaterial (`FSAM <https://opensees.berkeley.edu/wiki/index.php/FSAM_-_2D_RC_Panel_Constitutive_Behavior>`__)   ...
-==============================================================================================================================================================================================================================================================   ===
+=======================   ===============================================================================================================================================================================================================================
+Recorder                  Description
+=======================   ===============================================================================================================================================================================================================================
+globalForce               Element global forces
+Curvature                 Element curvature
+ShearDef                  Element deformation
+RCPanel fibTag Response   Returns RC panel (macro-fiber) Response for a fibTag-th panel (1 ≤ fibTag ≤ m). For available Response-s refer to nDMaterial (`FSAM <https://opensees.berkeley.edu/wiki/index.php/FSAM_-_2D_RC_Panel_Constitutive_Behavior>`__)
+=======================   ===============================================================================================================================================================================================================================
 
 OpenSeesPy Documentation
 ^^^^^^^^^^^^^^^^^^^^^^^^

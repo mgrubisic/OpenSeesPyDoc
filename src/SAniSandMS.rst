@@ -11,7 +11,7 @@
 
    This command is used to construct a multi-dimensional SANISAND-MS (``SAniSandMS``) material, which is an extension of the Manzari-Dafalias (SAniSand) model with cyclic ratcheting control using the memory-surface (MS) concept. This allows capturing the ratcheting effects in sands that occur in high-cyclic loading in the presence of a static stress field or in the case of assymetric loading. 
 
-   .. figure:: SAniSandMS-fig0a.png
+   .. figure:: /_static/SAniSandMS/SAniSandMS-fig0a.png
       :align: center
       :width: 400px
       :figclass: align-center
@@ -104,7 +104,6 @@ Example
 ^^^^^^^
 
 This example, provides an asymetric drained triaxial test of the constitutive model to show the effect of ratcheting. First the sample is compressed isotropically to 200KPa, then a cyclic deviator stress is applied. 
-
 
 The results of the example script (see the official OpenSees documentation) can be visualized as follows. 
 

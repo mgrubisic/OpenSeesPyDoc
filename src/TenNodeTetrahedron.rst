@@ -92,10 +92,12 @@ Valid queries to a ``TenNodeTetrahedron`` element (e.g. via :doc:`ElementRecorde
 
 Each of the 4 Gauss points holds its own independent copy of the assigned ``nDMaterial`` (made with ``getCopy`` when the element is added to the domain). ``setParameter``/``updateParameter`` can target one copy or all of them:
 
-=================================================================================================================================================   ===
-``material gp arg1 ...`` forwarded to ``setParameter`` of the material copy at Gauss point gp only (1 to 4)                                        ...
-``arg1 ... (no ``material`` keyword)`` forwarded to ``setParameter`` of all 4 material copies, so the same change is applied at every Gauss point   ...
-=================================================================================================================================================   ===
+==================================   ==========================================================================================================
+Parameter                            Description
+==================================   ==========================================================================================================
+material gp arg1 ...                 forwarded to ``setParameter`` of the material copy at Gauss point gp only (1 to 4)
+arg1 ... (no ``material`` keyword)   forwarded to ``setParameter`` of all 4 material copies, so the same change is applied at every Gauss point
+==================================   ==========================================================================================================
 
 .. note::
 

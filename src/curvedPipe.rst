@@ -30,7 +30,7 @@ The temperature is set through :doc:`setNodeTemperature`.
 
     Only the uniform load is accepted by the pipe elements
     for applying the gravity load. Different to 
-    regular :doc:`eleLoad`, the load values are interpreted 
+    regular :doc:`eleload`, the load values are interpreted 
     in the global coordinate system as it's convenient 
     for the curved pipe elements. For example,
 

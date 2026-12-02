@@ -10,7 +10,7 @@
    This command is used to construct a SmearedSteelDoubleLayer material object. It is the abstract representation of a double perpendicular smeared steel layer (plane stress) 2D material with a tangent formulation. Each layer works only in the direction of the bars, so a uniaxial constitutive model is used to represent the behavior of reinforcing steel bars in each direction. The angle that defines the orientation
    of the steel layers with respect to the local coordinate system **x-y** is denoted as :math:`\theta_{s}`, represented by the argument ``$OrientationEmbeddedSteel`` (based on the work of Rojas et al., 2016).
 
-   .. figure:: SmearedSteelDoubleLayer_figure.png
+   .. figure:: /_static/SmearedSteelDoubleLayer/SmearedSteelDoubleLayer_figure.png
        :align: center
        :figclass: align-center
        :width: 1000px
@@ -29,11 +29,13 @@
 
 The following recorders are available with the SmearedSteelDoubleLayer material.
 
-============================================================================================================================   ===
-``steel_layer_stress`` in-plane panel steel stresses :math:`\sigma^{s}_{xx}`, :math:`\sigma^{s}_{yy}`, :math:`\tau^{s}_{xy}`   ...
-``strain_stress_steel1`` Uniaxial strain and stress of steel 1 :math:`\varepsilon_{s1}`, :math:`\sigma_{s1}`                   ...
-``strain_stress_steel2`` Uniaxial strain and stress of steel 2 :math:`\varepsilon_{s2}`, :math:`\sigma_{s2}`                   ...
-============================================================================================================================   ===
+====================   =====================================================================================================
+Recorder               Description
+====================   =====================================================================================================
+steel_layer_stress     in-plane panel steel stresses :math:`\sigma^{s}_{xx}`, :math:`\sigma^{s}_{yy}`, :math:`\tau^{s}_{xy}`
+strain_stress_steel1   Uniaxial strain and stress of steel 1 :math:`\varepsilon_{s1}`, :math:`\sigma_{s1}`
+strain_stress_steel2   Uniaxial strain and stress of steel 2 :math:`\varepsilon_{s2}`, :math:`\sigma_{s2}`
+====================   =====================================================================================================
 
 .. admonition:: Notes
 

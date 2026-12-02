@@ -9,7 +9,7 @@
 
    This command is used to construct a ReinforcedConcreteLayeredMembraneSection object. It is the abstract representation for the stress-strain behavior for a reinforced concrete layered membrane element (based on the work of Rojas et al., 2016).
 
-   .. figure:: ReinforcedConcreteLayerMembraneSection_figure1.png
+   .. figure:: /_static/ReinforcedConcreteLayeredMembraneSection/ReinforcedConcreteLayerMembraneSection_figure1.png
        :align: center
        :figclass: align-center
        :width: 60%
@@ -31,14 +31,16 @@
    
 The following recorders are available with the ReinforcedConcreteLayeredMembraneSection.
 
-============================================================================================================================================================================   ===
-``panel_strain`` strains :math:`\varepsilon_{xx}`, :math:`\varepsilon_{yy}`, :math:`\gamma_{xy}`                                                                               ...
-``panel_avg_stress`` resulting panel stresses :math:`\sigma_{xx}`, :math:`\sigma_{yy}`, :math:`\tau_{xy}`                                                                      ...
-``panel_force`` membrane forces at panel level :math:`N_{x}`, :math:`N_{y}`, :math:`N_{xy}`                                                                                    ...
-``thetaPD`` principal strain direction :math:`\theta_{pd}`                                                                                                                     ...
-``CLayer iClayer Response`` returns material Response for a iClayer-th concrete layer. For available Response(s) refer to **OrthotropicRAConcrete** material                 ...
-``RSLayer iRSlayer Response`` returns material Response for a iRSlayer-th reinforcing steel layer. For available Response(s) refer to **SmearedSteelDoubleLayer** material   ...
-============================================================================================================================================================================   ===
+=========================   ============================================================================================================================================
+Recorder                    Description
+=========================   ============================================================================================================================================
+panel_strain                strains :math:`\varepsilon_{xx}`, :math:`\varepsilon_{yy}`, :math:`\gamma_{xy}`
+panel_avg_stress            resulting panel stresses :math:`\sigma_{xx}`, :math:`\sigma_{yy}`, :math:`\tau_{xy}`
+panel_force                 membrane forces at panel level :math:`N_{x}`, :math:`N_{y}`, :math:`N_{xy}`
+thetaPD                     principal strain direction :math:`\theta_{pd}`
+CLayer iClayer Response     returns material Response for a iClayer-th concrete layer. For available Response(s) refer to **OrthotropicRAConcrete** material
+RSLayer iRSlayer Response   returns material Response for a iRSlayer-th reinforcing steel layer. For available Response(s) refer to **SmearedSteelDoubleLayer** material
+=========================   ============================================================================================================================================
 
 .. figure:: /_static/ReinforcedConcreteLayeredMembraneSection/ReinforcedConcreteLayerMembraneSection_figure2.png
     :align: center

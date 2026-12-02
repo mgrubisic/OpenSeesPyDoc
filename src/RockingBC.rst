@@ -9,7 +9,7 @@
 
    This command is used to construct a RockingBC element. This element can be used to describe the rocking motion of 2d deformable bodies, either elastic or inelastic, under static or dynamic loading. Apart from the deformability along the length of the member, the element is able to account for deformability near the contact area, where nonlinear stress distributions develop and sections do not remain plane. Furthermore, the element is able to account for constraints along the length of the rocking member imposed by other structural members, as well as sliding and upthrow. More information about the theory and usage of the element can be found in the References below.
 
-   .. figure:: RockingBC.png
+   .. figure:: /_static/RockingBC/RockingBC.png
       :align: center
       :figclass: align-center
       :width: 700
@@ -46,21 +46,23 @@
    
    #. The following recorders can be used with the element:
    
-   =====================================================================================================================================================================================================================================================================================================================================================   ===
-   ``force or globalForce`` global forces                                                                                                                                                                                                                                                                                                                  ...
-   ``localForce`` local forces                                                                                                                                                                                                                                                                                                                             ...
-   ``basicForce`` basic (corotational system) forces                                                                                                                                                                                                                                                                                                       ...
-   ``localDisplacements`` local system displacements                                                                                                                                                                                                                                                                                                       ...
-   ``sL or slip`` relative slip between the rocking body end and the rocking interface                                                                                                                                                                                                                                                                     ...
-   ``forceratioNmax`` maximum ratio of the increment in the deformation-inducing axial force in a dynamic analysis with respect to the last value of the axial force before the dynamic analysis                                                                                                                                                           ...
-   ``forceratioTmax`` maximum ratio of the increment in the total (deformation-inducing & damping) axial force in a dynamic analysis with respect to the last value of the axial force before the dynamic analysis                                                                                                                                         ...
-   ``*other* (arbitrary)`` This option is used when the stress and plastic displacement distributions across the rocking interface are required at each step. The former are recorded in files *other_Ys* (coordinates) and *other_S* (stress values), while the latter in files *other_Yup* (coordinates) and *other_Up* (plastic displacement values).   ...
-   =====================================================================================================================================================================================================================================================================================================================================================   ===
+   ====================   =============================================================================================================================================================================================================================================================================================================================
+   Recorder               Description
+   ====================   =============================================================================================================================================================================================================================================================================================================================
+   force or globalForce   global forces
+   localForce             local forces
+   basicForce             basic (corotational system) forces
+   localDisplacements     local system displacements
+   sL or slip             relative slip between the rocking body end and the rocking interface
+   forceratioNmax         maximum ratio of the increment in the deformation-inducing axial force in a dynamic analysis with respect to the last value of the axial force before the dynamic analysis
+   forceratioTmax         maximum ratio of the increment in the total (deformation-inducing & damping) axial force in a dynamic analysis with respect to the last value of the axial force before the dynamic analysis
+   *other* (arbitrary)    This option is used when the stress and plastic displacement distributions across the rocking interface are required at each step. The former are recorded in files *other_Ys* (coordinates) and *other_S* (stress values), while the latter in files *other_Yup* (coordinates) and *other_Up* (plastic displacement values).
+   ====================   =============================================================================================================================================================================================================================================================================================================================
 
 Example
 ^^^^^^^
 
-An example file can be located at https://github.com/OpenSees/OpenSees/tree/master/EXAMPLES/ExampleScripts/RockingBC.tcl (Tcl script)
+An example file can be located at https://github.com/OpenSees/OpenSees/tree/master/EXAMPLES/ExampleScripts/RockingBC.tcl (Tcl script) (Tcl script)
 
 .. admonition:: References 
 

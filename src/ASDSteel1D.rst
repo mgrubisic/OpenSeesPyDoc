@@ -7,7 +7,7 @@
 .. function:: uniaxialMaterial('ASDSteel1D', tag, E, sy, su, eu, <'-implex'>, <'-auto_regularization'>, <'-buckling', lch, <r>>, <'-fracture', <r>>, <'-slip', matTag, <r>>, <'-K_alpha', K_alpha>, <'-max_iter', max_iter>, <'-tolU', tolU>, <'-tolR', tolR>)
    :noindex:
 
-   .. image:: figures/ASDSteel1D/ASDSteel1D_Ex_numerical_vs_experimental.gif
+   .. comment (figure ASDSteel1D_Ex_numerical_vs_experimental.gif omitted: file too large, see the official OpenSees documentation)
       :align: center
 
    | The ASDSteel1D command is used to create a uniaxial material object that models the nonlinear response of reinforcing steel bars under monotonic and cyclic loading. 

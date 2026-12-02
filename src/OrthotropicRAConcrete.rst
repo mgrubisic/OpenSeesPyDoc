@@ -9,7 +9,7 @@
 
    This command is used to construct an OrthotropicRotatingAngleConcrete material object. It is the abstract representation of an orthotropic concrete layer (plane stress) 2D material with a rotating angle and tangent formulation for cycling or reversed loading with damage. In this formulation, the constitutive model of concrete in each of the principal strain directions (:math:`\theta_{pd}`) can be represented by a uniaxial concrete model (based on the work of Rojas et al., 2016).
 
-   .. figure:: OrthotropicRAConcrete_figure.png
+   .. figure:: /_static/OrthotropicRAConcrete/OrthotropicRAConcrete_figure.png
        :align: center
        :figclass: align-center
        :width: 60%
@@ -29,11 +29,13 @@
 
 The following recorders are available with the OrthotropicRAConcrete material.
 
-==================================================================================================================================   ===
-``concrete_layer_stress`` in-plane panel concrete stresses :math:`\sigma^{c}_{xx}`, :math:`\sigma^{c}_{yy}`, :math:`\tau^{c}_{xy}`   ...
-``strain_stress_concrete1`` Uniaxial strain and stress of concrete strut 1 :math:`\bar{\varepsilon}_{11}`, :math:`\sigma^{c}_{11}`   ...
-``strain_stress_concrete2`` Uniaxial strain and stress of concrete strut 2 :math:`\bar{\varepsilon}_{22}`, :math:`\sigma^{c}_{22}`   ...
-==================================================================================================================================   ===
+=======================   ========================================================================================================
+Recorder                  Description
+=======================   ========================================================================================================
+concrete_layer_stress     in-plane panel concrete stresses :math:`\sigma^{c}_{xx}`, :math:`\sigma^{c}_{yy}`, :math:`\tau^{c}_{xy}`
+strain_stress_concrete1   Uniaxial strain and stress of concrete strut 1 :math:`\bar{\varepsilon}_{11}`, :math:`\sigma^{c}_{11}`
+strain_stress_concrete2   Uniaxial strain and stress of concrete strut 2 :math:`\bar{\varepsilon}_{22}`, :math:`\sigma^{c}_{22}`
+=======================   ========================================================================================================
 
 .. admonition:: Notes
    

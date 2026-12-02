@@ -21,7 +21,7 @@
 
    where :math:`S` is the smoothness, :math:`0 \le S \le 1`. With :math:`S = 0` (the default) the ramp is linear. With :math:`S > 0` the start and end of the ramp are replaced by parabolas, each lasting :math:`S \, t_{Ramp}/2`.
 
-   .. figure:: figures/RampTimeSeries.png
+   .. figure:: /_static/RampTimeSeries/RampTimeSeries.png
       :align: center
       :figclass: align-center
 

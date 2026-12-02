@@ -14,7 +14,7 @@
    The kinematic assumption of plane sections remain plane, as well as the assumption of constant shear strain along the element length, are considered for computing the axial and shear strains for each panel over the entire section. 
    To complete the strain field of a panel element, a calibrated expression for the horizontal normal strain :math:`\varepsilon_{x}` is implemented to obtain accurate predictions from squat to slender RC walls. 
 
-   .. figure:: figures/E_SFI/ESFI_Element.jpg
+   .. figure:: /_static/E_SFI/ESFI_Element.jpg
        :align: center
        :figclass: align-center
        :width: 1000px
@@ -39,12 +39,14 @@
    
 The following recorders are available with the E-SFI element.
 
-============================================================================================================================================================   ===
-``globalForce`` element global forces                                                                                                                          ...
-``Curvature`` element curvature                                                                                                                                ...
-``ShearDef`` element deformation                                                                                                                               ...
-``RCPanel fibTag Response`` returns RC panel (macro-fiber) Response for a fibTag-th panel (1 ≤ fibTag ≤ m). For available Response(s) refer to nDMaterial   ...
-============================================================================================================================================================   ===
+=======================   =============================================================================================================================
+Recorder                  Description
+=======================   =============================================================================================================================
+globalForce               element global forces
+Curvature                 element curvature
+ShearDef                  element deformation
+RCPanel fibTag Response   returns RC panel (macro-fiber) Response for a fibTag-th panel (1 ≤ fibTag ≤ m). For available Response(s) refer to nDMaterial
+=======================   =============================================================================================================================
    
 .. admonition:: Notes
 

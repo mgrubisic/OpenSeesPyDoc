@@ -35,7 +35,6 @@ The following example creates a uniform damping with a damping ratio of **0.05**
 
    ops.damping('Uniform', 1, 0.05, 1.0, 100.0)
 
-
 **Code Developed by**: Yuli Huang and `Xinzheng Lu <http://www.luxinzheng.net/english.htm>`_ (Tsinghua University).
 
 **References**

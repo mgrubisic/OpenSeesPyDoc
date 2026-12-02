@@ -8,7 +8,7 @@
               element('ASDAbsorbingBoundary3D', tag, n1, n2, n3, n4, n5, n6, n7, n8, G, v, rho, btype, <'-fx', tsxTag>, <'-fy', tsyTag>, <'-fz', tszTag>)
    :noindex:
 
-   .. figure:: figures/ASD_Absorbing/ASDAbsorbingBoundary_Video.gif
+   .. comment (figure ASDAbsorbingBoundary_Video.gif omitted: file too large, see the official OpenSees documentation)
       :align: center
       :figclass: align-center
 

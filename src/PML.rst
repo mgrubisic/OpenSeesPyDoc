@@ -18,37 +18,37 @@
 
 1. **PML2D**
 
-=======================================   ==================================================================================================================
-``eleTag`` |int|                          unique integer tag identifying element object
+===================================   ==================================================================================================================
+``eleTag`` |int|                      unique integer tag identifying element object
 ``node1 node2 node3 node4`` 4 |int|   the four nodes defining the element input in counterclockwise order (-ndm 2 -ndf 5)
-``E`` |float|                             Young's modulus
-``nu`` |float|                            Poisson's Ratio
-``rho`` |float|                           Density
-``EleType`` |float|                       Element type based on the region of the PML it can be 1 2 3 4 5 (you can choose any number the code automaticlly )
-``Thickness`` |float|                     Thickness of the PML around regular domain
-``m`` |float|                             PML parameter (m=2 is recommended)
-``R`` |float|                             PML parameter (R=1e-8 is recommended)
-``RD_half_width_x`` |float|               Distance of the border of the PML and regular domain to the center of the domain at origin
-``Depth`` |float|                         Depth of the PML from the surface of the regular domain in the negative y direction
-``alpha`` |float|                         Rayleigh damping parameter for PML (alpha will be 0 even if you input a value)
-``beta`` |float|                          Rayleigh damping parameter for PML (beta will be 0 even if you input a value)
-=======================================   ==================================================================================================================
+``E`` |float|                         Young's modulus
+``nu`` |float|                        Poisson's Ratio
+``rho`` |float|                       Density
+``EleType`` |float|                   Element type based on the region of the PML it can be 1 2 3 4 5 (you can choose any number the code automaticlly )
+``Thickness`` |float|                 Thickness of the PML around regular domain
+``m`` |float|                         PML parameter (m=2 is recommended)
+``R`` |float|                         PML parameter (R=1e-8 is recommended)
+``RD_half_width_x`` |float|           Distance of the border of the PML and regular domain to the center of the domain at origin
+``Depth`` |float|                     Depth of the PML from the surface of the regular domain in the negative y direction
+``alpha`` |float|                     Rayleigh damping parameter for PML (alpha will be 0 even if you input a value)
+``beta`` |float|                      Rayleigh damping parameter for PML (beta will be 0 even if you input a value)
+===================================   ==================================================================================================================
 
 2. **PML3D**
 
-===============================================================   ====================================================================================
-``eleTag`` |int|                                                  unique integer tag identifying element object
+===========================================================   ====================================================================================
+``eleTag`` |int|                                              unique integer tag identifying element object
 ``node1 node2 node3 node4 node5 node6 node7 node8`` 8 |int|   the eight nodes defining the element input in counterclockwise order (-ndm 3 -ndf 9)
-``matTag`` |int|                                                  material tag (must be an ElasticIsotropicMaterial)
-``PMLThickness`` |float|                                          Thickness of the PML around regular domain
-``meshType`` |str|                                                Mesh type defining the PML region (General, Box, Sphere, Cylinder)
-``meshParams...`` |float|                                         Additional parameters depending on meshType (see below)
-``-Cp`` |float|                                                   PML parameter defining wave speed (default calculated from material properties)
-``-m`` |float|                                                    PML parameter (default m=2)
-``-R`` |float|                                                    PML parameter (default R=1e-8)
-``-alphabeta`` 2 |float|                                          User-defined alpha and beta parameters
-``-Newmark`` 4 |float|                                            Newmark integration parameters (gamma, beta, eta, keisi)
-===============================================================   ====================================================================================
+``matTag`` |int|                                              material tag (must be an ElasticIsotropicMaterial)
+``PMLThickness`` |float|                                      Thickness of the PML around regular domain
+``meshType`` |str|                                            Mesh type defining the PML region (General, Box, Sphere, Cylinder)
+``meshParams...`` |float|                                     Additional parameters depending on meshType (see below)
+``-Cp`` |float|                                               PML parameter defining wave speed (default calculated from material properties)
+``-m`` |float|                                                PML parameter (default m=2)
+``-R`` |float|                                                PML parameter (default R=1e-8)
+``-alphabeta`` 2 |float|                                      User-defined alpha and beta parameters
+``-Newmark`` 4 |float|                                        Newmark integration parameters (gamma, beta, eta, keisi)
+===========================================================   ====================================================================================
 
 **Mesh Type Parameters**
 

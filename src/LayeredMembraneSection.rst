@@ -9,7 +9,7 @@
 
    This command is used to construct a LayeredMembraneSection object. It is the abstract representation for the stress-strain behavior for a layered membrane element (based on the work of Rojas et al., 2016). The LayeredMembraneSection is similar to the **RCLMS** class, except that this class  allows the use of nd materials available in OpenSees.
 
-   .. figure:: LMS_figure.png
+   .. figure:: /_static/LayeredMembraneSection/LMS_figure.png
        :align: center
        :figclass: align-center
        :width: 60%
@@ -28,12 +28,14 @@
 
 The following recorders are available with the LayeredMembraneSection.
    
-========================================================================================================================   ===
-``panel_strain`` strains :math:`\varepsilon_{xx}`, :math:`\varepsilon_{yy}`, :math:`\gamma_{xy}`                           ...
-``panel_avg_stress`` resulting panel stresses :math:`\sigma_{xx}`, :math:`\sigma_{yy}`, :math:`\tau_{xy}`                  ...
-``panel_force`` membrane forces at panel level :math:`N_{x}`, :math:`N_{y}`, :math:`N_{xy}`                                ...
-``layer ilayer Response`` returns material Response for a ilayer-th layer. For available Response(s) refer to material   ...
-========================================================================================================================   ===
+=====================   ============================================================================================
+Recorder                Description
+=====================   ============================================================================================
+panel_strain            strains :math:`\varepsilon_{xx}`, :math:`\varepsilon_{yy}`, :math:`\gamma_{xy}`
+panel_avg_stress        resulting panel stresses :math:`\sigma_{xx}`, :math:`\sigma_{yy}`, :math:`\tau_{xy}`
+panel_force             membrane forces at panel level :math:`N_{x}`, :math:`N_{y}`, :math:`N_{xy}`
+layer ilayer Response   returns material Response for a ilayer-th layer. For available Response(s) refer to material
+=====================   ============================================================================================
 
 .. admonition:: Notes
 

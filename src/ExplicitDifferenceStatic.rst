@@ -7,11 +7,13 @@
 .. function:: integrator('ExplicitDifferenceStatic', '-alpha', alpha, '-simple', '-vEps', vEps)
    :noindex:
 
-   ========================   ===============================================================================================================================================================================================
-   ``-alpha alpha`` |float|   Local non-viscous damping coefficient, :math:`0 \le \alpha < 1`
-   ``-simple`` flag           Use the simple damping law :math:`F_d=-\alpha|F|\,\mathrm{sign}(v)` instead of the default combined law
-   ``-vEps vEps`` |float|     Velocity-sign dead-band :math:`\varepsilon_v \ge 0`, absolute, in model velocity units: while :math:`|v|\le\varepsilon_v` the previously held sign of :math:`v` is reused instead of recomputed
-   ========================   ===============================================================================================================================================================================================
+   ============   =======   ===============================================================================================================================================================================================   ==============
+   Argument       Type      Description                                                                                                                                                                                       Default
+   ============   =======   ===============================================================================================================================================================================================   ==============
+   -alpha alpha   |float|   Local non-viscous damping coefficient, :math:`0 \le \alpha < 1`                                                                                                                                   0.59
+   -simple        flag      Use the simple damping law :math:`F_d=-\alpha|F|\,\mathrm{sign}(v)` instead of the default combined law                                                                                           combined (off)
+   -vEps vEps     |float|   Velocity-sign dead-band :math:`\varepsilon_v \ge 0`, absolute, in model velocity units: while :math:`|v|\le\varepsilon_v` the previously held sign of :math:`v` is reused instead of recomputed   1e-4
+   ============   =======   ===============================================================================================================================================================================================   ==============
 
 Discussion
 ^^^^^^^^^^

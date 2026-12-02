@@ -11,7 +11,7 @@
    which incorporates a blended interpolation function for the displacements over the element. The element formulation accommodates the quadrature points and weights of the 
    classical finite element formulation of membrane elements to resemble strips (fibers), similarly to macroscopic elements.
 
-   .. figure:: figures/MEFI/MEFI_Element.jpg
+   .. figure:: /_static/MEFI/MEFI_Element.jpg
        :align: center
        :figclass: align-center
        :width: 1000px
@@ -33,7 +33,7 @@ The three-dimensional Membrane Fiber element (MEFI_3D) is a four-node element wi
 The in-plane response is based on the MEFI_2D formulation, whereas the out-of-plane response is based on Kirchhoff plate theory with four integration points per element. 
 Both behaviors are formulated independently, providing an uncoupled representation of membrane and bending actions in reinforced concrete walls.
 
-.. figure:: figures/MEFI/MEFI3D_Element.JPG
+.. comment (figure MEFI3D_Element.JPG omitted: file too large, see the official OpenSees documentation)
     :align: center
     :figclass: align-center
     :width: 1000px
@@ -59,12 +59,14 @@ This command is used to construct a MEFI element object for three-dimensional pr
 
 The following recorders are available with the MEFI element.
 
-=================================================================================================================================================   ===
-``forces`` element global forces                                                                                                                    ...
-``stresses`` element stresses                                                                                                                       ...
-``strains`` element strains                                                                                                                         ...
-``RCPanel fibTag Response`` returns material Response for a fibTag-th panel (1 ≤ fibTag ≤ numFib). For available Response(s) refer to material   ...
-=================================================================================================================================================   ===
+=======================   ==================================================================================================================
+Recorder                  Description
+=======================   ==================================================================================================================
+forces                    element global forces
+stresses                  element stresses
+strains                   element strains
+RCPanel fibTag Response   returns material Response for a fibTag-th panel (1 ≤ fibTag ≤ numFib). For available Response(s) refer to material
+=======================   ==================================================================================================================
    
 .. admonition:: Notes
 

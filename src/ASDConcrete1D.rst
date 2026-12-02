@@ -7,7 +7,7 @@
 .. function:: uniaxialMaterial('ASDConcrete1D', tag, E, <'-fc', fc>, <'-ft', ft>, <'-Te', Te, '-Ts', Ts, <'-Td', Td>>, <'-Ce', Ce, '-Cs', Cs, <'-Cd', Cd>>, <'-implex'>, <'-implexControl', implexErrorTolerance, implexTimeReductionLimit>, <'-implexAlpha', alpha>, <'-eta', eta>, <'-tangent'>, <'-autoRegularization', lch_ref>)
    :noindex:
 
-   .. image:: figures/ASDConcrete1D.png
+   .. image:: /_static/ASDConcrete1D/ASDConcrete1D.png
       :align: center
 
    | This command is used to construct an ASDConcrete1D material object, a plastic-damage model for concrete and masonry like materials.

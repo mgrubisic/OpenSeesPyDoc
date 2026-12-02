@@ -33,7 +33,6 @@ The following example creates a secant stiffness-proportional damping with a dam
 
    ops.damping('SecStiff', 1, 0.05)
 
-
 **Code Developed by**: Yuli Huang and `Xinzheng Lu <http://www.luxinzheng.net/english.htm>`_ (Tsinghua University).
 
 **References**

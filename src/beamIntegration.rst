@@ -69,8 +69,8 @@ Plastic Hinge Integration Methods. Plastic hinge integration methods confine mat
    HingeRadau
    HingeRadauTwo
    HingeEndpoint
-   ConcentratedPlasticity (Mazzoni & Scott, 2024)
-   ConcentratedCurvature (Mazzoni & Scott, 2024)
+   ConcentratedPlasticity
+   ConcentratedCurvature
    RegularizedHinge
 
 
