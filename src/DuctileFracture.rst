@@ -51,14 +51,14 @@
    where :math:`\lambda_0` is cyclic deterioration coefficient, and :math:`\beta_0` is symmetry coefficient. These three 
    coefficients :math:`C`, :math:`\lambda_0`, and :math:`\beta_0` are material specific which corresponds to different 
    fracture resistances for different reinforcing steel materials. Given a plastic steel strain history, the influence 
-   of these three coefficients on :math:`FI` are show in :numref:`fig-ductilefracture_mp_infl`. In *DuctileFracture*, :math:`C`, :math:`\lambda_0`, and :math:`\beta_0` are c_mono, c_cycl, and c_symm,
+   of these three coefficients on :math:`FI` are shown in the first figure below (influence on :math:`FI`). In *DuctileFracture*, :math:`C`, :math:`\lambda_0`, and :math:`\beta_0` are c_mono, c_cycl, and c_symm,
    respectively.
 
    Comparing to traditional Coffin-Manson fatigue model, the RDFM can (1) predict ultra-low cycle and monontonic bar fracture 
    based on void growth/shrinkage mechanism, (2) simulate the influence of buckling-induced strain localization 
    on bar fracture, and (3) consider the path-dependency of buckling effects on longitudinal bar ruptures 
    in reinforced concrete beams and columns. These features are implemented as the Necking Amplification Model (NAM) and 
-   Buckling Adjustment Model (BAM) as shown in the flowchart :numref:`fig-ductilefracture_workflow`. 
+   Buckling Adjustment Model (BAM) as shown in the flowchart in the second figure below. 
 
    The two NAM modeling coefficients :math:`k_1` (k1) and :math:`k_2` (k2) are calibrated to reinforcing steel bar fracture test data,
    and the two BAM modeling coefficients :math:`b1` (b_1) and :math:`b2` (b2) are calibrated to cyclic bar fatigue test data with observed 

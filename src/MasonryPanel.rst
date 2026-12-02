@@ -24,8 +24,8 @@ the principal crack is diagonal. The six struts allow the element to carry axial
    ``mat_1`` |int|                       tag for uniaxial material for central strut behaviour
    ``mat_2`` |int|                       tag for uniaxial material for lateral struts behaviour
    ``Thick`` |float|                     out of plane thickness of the panel
-   ``w_tot`` |float |                    ratio of the total strut width to diagonal length of the panel
-   ``w1`` |float |                       ratio of central strut width to total strut widht
+   ``w_tot`` |float|                    ratio of the total strut width to diagonal length of the panel
+   ``w1`` |float|                       ratio of central strut width to total strut widht
    ===================================   ===========================================================================
 
 
