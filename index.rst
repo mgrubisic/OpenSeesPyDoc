@@ -8,9 +8,8 @@
 .. admonition:: Documentation maintained by
    :class: note
 
-   **GRIT Engineering Ltd.** (Croatian: *GRIT inženjering d.o.o.*)
+   **GRIT Engineering Ltd.** (Croatian: *GRIT inženjering d.o.o.*), Osijek, Croatia
 
-   | Osijek, Croatia
    | Contact person: Prof. **Marin Grubišić**, MEng, PhD
    | E: `marin.grubisic@grit.hr <mailto:marin.grubisic@grit.hr>`_
    | W: `maringrubisic.com <https://maringrubisic.com>`_
