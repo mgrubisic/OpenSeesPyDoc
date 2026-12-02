@@ -4,8 +4,10 @@
   Change Log
 ==============
 
-* **Unreleased** (changes from 3/19/2026 to 11/28/2026)
+* **Unreleased** (changes from 3/19/2026 to 12/2/2026)
 
+  * ``openseespy-grit`` build (GRIT Engineering Ltd., from `mgrubisic/OpenSees-Master <https://github.com/mgrubisic/OpenSees-Master>`__): the ``ExplicitBathe`` integrator is now also registered in the Python interpreter, so ``ops.integrator('ExplicitBathe', p, <flag>, <'-lnvd', alphaLnvd>)`` is available in OpenSeesPy (not part of version 3.8.6, it is included in the builds made after it)
+  * Documentation: add the Python pages of the official OpenSees documentation that were missing here, namely ``ASDPlasticMaterial3D`` (with the yield function, plastic flow, elasticity and hardening pages), ``NDTest`` and its examples, ``ShallowFoundationGen``, ``ModElasticBeam3d``, the material testing commands (``testUniaxialMaterial``, ``setStrain``, ``getStress``, ...) and ``FAM_CS`` (Tcl only, the Python variant will be available soon), together with the figures of all the pages
   * Add FAM_CS nD material, Tcl interpreter only (`#1767 <https://github.com/OpenSees/OpenSees/pull/1767>`__)
   * Add ``GPCConcrete01`` geopolymer concrete material with optional confinement (`#1829 <https://github.com/OpenSees/OpenSees/pull/1829>`__)
   * Add ``FrictionSpringDamper`` (`#1804 <https://github.com/OpenSees/OpenSees/pull/1804>`__)
