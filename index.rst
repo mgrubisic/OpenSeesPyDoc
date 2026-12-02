@@ -5,6 +5,35 @@
 
 .. include:: src/sub.txt
 
+.. admonition:: Documentation maintained by
+   :class: note
+
+   **GRIT Engineering Ltd.** (Croatian: *GRIT inženjering d.o.o.*)
+
+   | Osijek, Croatia
+   | Contact person: Prof. Marin Grubišić, MEng, PhD
+   | E-mail: `marin.grubisic@grit.hr <mailto:marin.grubisic@grit.hr>`_
+   | Web: `maringrubisic.com <https://maringrubisic.com>`_
+   | LinkedIn: `linkedin.com/in/mgrubisic <https://www.linkedin.com/in/mgrubisic/>`_
+   | Phone: `+385 95 823 15 75 <tel:+385958231575>`_
+
+   For any update to this documentation, the contact person is available at the e-mail address above.
+
+.. important::
+
+   **openseespy-grit 3.8.6** (``OPS_VERSION 3.8.6-grit``) is an OpenSeesPy build made from the fork
+   `mgrubisic/OpenSees-Master <https://github.com/mgrubisic/OpenSees-Master>`_ (tag `v3.8.6 <https://github.com/mgrubisic/OpenSees-Master/releases/tag/v3.8.6>`_).
+
+   * **Platforms:** Windows (x86_64) and Linux (manylinux_2_28, x86_64).
+   * **Python:** 3.11, 3.12, 3.13, 3.14 and 3.15.
+   * **Package:** ``openseespy-grit``. It will be available on PyPI; it is currently being tested on `TestPyPI <https://test.pypi.org/project/openseespy-grit/>`_:
+
+   .. code-block:: bash
+
+      pip install -i https://test.pypi.org/simple/ openseespy-grit
+
+   * The package uses the same import name (``openseespy``) as the official ``openseespy`` package, so do not install both in the same environment.
+
 .. important::
 
    Version |opspy_version| is released for Linux, Windows, and Mac (ARM64)!
@@ -65,21 +94,6 @@ A minimum script is shown below:
 | Instructor
 | Civil and Construction Engineering
 | Oregon State University
-
-==========================================
- Documentation used and maintained by
-==========================================
-
-**GRIT Engineering Ltd.**
-(Croatian: *GRIT inženjering d.o.o.*)
-
-| Osijek, Croatia
-
-**Contact person:** Marin Grubišić, MEng, PhD
-
-| E-mail: `marin.grubisic@grit.hr <mailto:marin.grubisic@grit.hr>`_
-| Phone: `+385 95 823 15 75 <tel:+385958231575>`_
-
 
 .. toctree::
    :maxdepth: 1
