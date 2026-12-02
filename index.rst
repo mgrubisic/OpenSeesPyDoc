@@ -32,20 +32,10 @@
 
       pip install -i https://test.pypi.org/simple/ openseespy-grit
 
-   * The package uses the same import name (``openseespy``) as the official ``openseespy`` package, so do not install both in the same environment.
+   * The package uses the same import name (``openseespy``) as the official ``openseespy`` package, so do not install both in the same environment._
 
    OpenSeesPy is free for research, education, and internal use. Commercial redistribution of OpenSeesPy, such as, but not limited to, an application or cloud-based service that uses `import openseespy`, requires a license similar to that required for commercial redistribution of OpenSees.exe. 
    Contact `UC Berkeley <https://opensees.github.io/OpenSeesDocumentation/developer/license.html>`_ for commercial licensing details.
-
-.. important::
-
-   Version |opspy_version| is released for Linux, Windows, and Mac (ARM64)!
-
-   Python |python_version| is required.
-
-   OpenSeesPy is on :doc:`src/pypi`.
-
-    Contact Dr. Minjie Zhu (zhum@oregonstate.edu) for other questions.
 
 .. note::
 
@@ -81,15 +71,6 @@ A minimum script is shown below:
    # print model
    ops.printModel()
 
-============
- Developer
-============
-
-*Minjie Zhu*
-
-| Instructor
-| Civil and Construction Engineering
-| Oregon State University
 
 .. toctree::
    :maxdepth: 1
