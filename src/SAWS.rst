@@ -23,6 +23,20 @@
    ``beta`` |float|                      Stiffness degradation parameter for the spring element. (BETA > 0).
    ===================================   ===========================================================================
 
+
+.. figure:: /_static/SAWS/FolzFigure.gif
+   :align: center
+   :width: 60%
+
+   Parameters of the SAWS hysteretic model (Folz and Filiatrault)
+
+
+.. figure:: /_static/SAWS/TestHysteresis.jpg
+   :align: center
+   :width: 80%
+
+   Example hysteresis
+
 .. seealso::
 
 

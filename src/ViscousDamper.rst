@@ -33,6 +33,13 @@
                                          integration step (default value 15)
    ===================================   ===========================================================================
 
+
+.. figure:: /_static/ViscousDamper/Fig2_ViscousDampers.png
+   :align: center
+   :width: 60%
+
+   Response of the ViscousDamper material for various input parameters
+
 .. seealso::
 
 

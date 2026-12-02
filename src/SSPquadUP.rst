@@ -45,6 +45,13 @@ The full formulation for the SSPquadUP element can be found in McGann et al. (20
    #. Valid queries to the SSPquadUP element when creating an ElementalRecorder object correspond to those for the nDMaterial object assigned to the element (e.g., 'stress', 'strain'). Material response is recorded at the single integration point located in the center of the element.
    #. The SSPquadUP element was designed with intentions of duplicating the functionality of the QuadUP Element. If an example is found where the SSPquadUP element cannot do something that works for the QuadUP Element, e.g., material updating, please contact the developers listed below so the bug can be fixed.
 
+
+.. figure:: /_static/SSPquadUP/quad.png
+   :align: center
+   :figclass: align-center
+
+   SSPquadUP Element Node Numbering
+
 .. seealso::
 
 

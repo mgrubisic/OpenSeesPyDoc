@@ -36,6 +36,6 @@
 
 
 
-.. image:: ../_static/Masonry.png
+.. image:: /_static/masonry.png
 
 .. seealso::

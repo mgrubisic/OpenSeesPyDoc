@@ -30,6 +30,27 @@ CFSWSWP Wood-Sheathed Cold-Formed Steel Shear Wall Panel
    ``openingLength`` |float|             Cumulative length of openings (mm)
    ===================================   ===========================================================================
 
+
+.. figure:: /_static/CFSWSWP/Model_parameters.jpg
+   :align: center
+   :width: 60%
+
+   Unloading-reloading paths of the hysteresis model
+
+
+.. figure:: /_static/CFSWSWP/Deterioration.png
+   :align: center
+   :width: 60%
+
+   Effect of the hysteretic damage on the shear strength vs lateral displacement response
+
+
+.. figure:: /_static/CFSWSWP/SWP.jpg
+   :align: center
+   :width: 90%
+
+   Cold-formed steel shear wall panel details, and the equivalent OpenSees model
+
 .. seealso::
 
 

@@ -7,7 +7,6 @@ SSPquad Element
 This command is used to construct a SSPquad element object.
 
 
-
 .. function:: element('SSPquad', eleTag,*eleNodes,matTag, type, thick,<b1, b2>)
    :noindex:
 
@@ -26,6 +25,13 @@ This command is used to construct a SSPquad element object.
 
    #. Valid queries to the SSPquad element when creating an ElementalRecorder object correspond to those for the nDMaterial object assigned to the element (e.g., 'stress', 'strain'). Material response is recorded at the single integration point located in the center of the element.
    #. The SSPquad element was designed with intentions of duplicating the functionality of the Quad Element. If an example is found where the SSPquad element cannot do something that works for the Quad Element, e.g., material updating, please contact the developers listed below so the bug can be fixed.
+
+
+.. figure:: /_static/SSPquad/quad.png
+   :align: center
+   :figclass: align-center
+
+   SSPquad Element Node Numbering
 
 .. seealso::
 

@@ -81,6 +81,7 @@ Beam-Column Elements
 
 #. :doc:`elasticBeamColumn`
 #. :doc:`ModElasticBeam2d`
+#. :doc:`ModElasticBeam3d`
 #. :doc:`ElasticTimoshenkoBeam`
 #. :doc:`beamWithHinges`
 #. :doc:`dispBeamColumn`
@@ -103,6 +104,7 @@ Beam-Column Elements
 
    elasticBeamColumn
    ModElasticBeam2d
+   ModElasticBeam3d
    ElasticTimoshenkoBeam
    beamWithHinges
    dispBeamColumn
@@ -404,3 +406,15 @@ Misc.
    FSIFluidElement2D
    FSIInterfaceElement2D
    SensitivityElements
+
+
+Model Generation Utilities
+--------------------------
+
+#. :doc:`ShallowFoundationGen`
+
+.. toctree::
+   :maxdepth: 2
+   :hidden:
+
+   ShallowFoundationGen

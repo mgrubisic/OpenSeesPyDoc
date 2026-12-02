@@ -25,7 +25,7 @@ where:
 ``SprMatTag1 ... SprMatTag32`` |int|   Uniaxial material tags
 ====================================   =========================
 
-.. comment (figure I3DJ_allSprings_001.png omitted: file too large, see the official OpenSees documentation)
+.. figure:: /_static/Inno3DPnPJoint/I3DJ_allSprings_001.png
     :align: center
     :figclass: align-center
     :name: Inno3DPnPJoint

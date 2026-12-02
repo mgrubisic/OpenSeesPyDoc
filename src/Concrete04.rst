@@ -28,6 +28,14 @@
    #. The envelope of the compressive stress-strain response is defined using the model proposed by Popovics (1973). If the user defines :math:`Ec = 57000*sqrt(|fcc|)` (in psi)' then the envelope curve is identical to proposed by Mander et al. (1988).
    #. Model Characteristic: For loading in compression, the envelope to the stress-strain curve follows the model proposed by Popovics (1973) until the concrete crushing strength is achieved and also for strains beyond that corresponding to the crushing strength. For unloading and reloading in compression, the Karsan-Jirsa model (1969) is used to determine the slope of the curve. For tensile loading, an exponential curve is used to define the envelope to the stress-strain curve. For unloading and reloading in tensile, the secant stiffness is used to define the path.
 
+   .. figure:: /_static/Concrete04/Concrete04A.png
+     :align: center
+     :figclass: align-center
+
+   .. figure:: /_static/Concrete04/Concrete04B.png
+     :align: center
+     :figclass: align-center
+
 
 .. seealso::
 

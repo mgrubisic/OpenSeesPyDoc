@@ -7,7 +7,6 @@ HDR
 This command is used to construct an HDR bearing element object in three-dimension. The 3D continuum geometry of an high damping rubber bearing is modeled as a 2-node, 12 DOF discrete element. This is the third element in the series of elements developed for analysis of base-isolated structures under extreme loading (others being ElastomericX and LeadRubberX). The major difference between HDR element with ElastomericX is the hysteresis model in shear. The HDR element uses a model proposed by Grant et al. (2004) to capture the shear behavior of a high damping rubber bearing. The time-dependent values of mechanical properties (e.g., vertical stiffness, buckling load capacity) can also be recorded using the "parameters" recorder.
 
 
-
 .. function:: element('HDR', eleTag,*eleNodes,Gr, Kbulk, D1, D2, ts, tr, n, a1, a2, a3, b1, b2, b3, c1, c2, c3, c4, <<x1, x2, x3>, y1, y2, y3>,<kc>,<PhiM>,<ac>,<sDratio>,<m>,<tc>)
    :noindex:
 
@@ -33,6 +32,19 @@ This command is used to construct an HDR bearing element object in three-dimensi
    ``m`` |float|                                                                               element mass (optional, default = 0.0)
    ``tc`` |float|                                                                              cover thickness (optional, default = 0.0)
    =========================================================================================   ===========================================================================
+
+   .. figure:: /_static/HDR/Elastomeric3DModel.png
+      :align: center
+      :figclass: align-center
+
+      Physical continuum model
+
+   .. figure:: /_static/HDR/ElastomericDiscreteSpring.png
+      :align: center
+      :figclass: align-center
+
+      Discrete spring representation
+
 
 .. seealso::
 

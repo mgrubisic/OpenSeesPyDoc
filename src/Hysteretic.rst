@@ -36,6 +36,19 @@
    ``beta`` |float|                      power used to determine the degraded unloading
                                          stiffness based on ductility, mu-beta (optional, default=0.0)
 
+   .. figure:: /_static/Hysteretic/Hysteretic.gif
+      :align: center
+      :width: 60%
+
+      Hysteretic material: envelope and parameters
+
+   .. figure:: /_static/Hysteretic/Hysteretic2.png
+      :align: center
+      :width: 60%
+
+      Pinching: definition of the reloading path by pinchX and pinchY
+
+
    ===================================   ===========================================================================
 
 .. seealso::

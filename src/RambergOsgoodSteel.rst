@@ -21,6 +21,18 @@
    ===================================   ===========================================================================
 
 
+.. figure:: /_static/RambergOsgoodSteel/RambergOsgoodSteel02.png
+   :align: center
+   :width: 60%
+
+   Stress-strain curve of the Ramberg-Osgood equation: the strain at yield is the sum of the elastic and plastic components
+
+
+.. figure:: /_static/RambergOsgoodSteel/RambergOsgoodSteel01.png
+   :align: center
+   :width: 60%
+
+   Hysteretic behavior of the RambergOsgoodSteel material
 
 .. seealso::
 

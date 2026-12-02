@@ -21,6 +21,27 @@ Bond SP01 - - Strain Penetration Model for Fully Anchored Steel Reinforcing Bars
    ``R`` |float|                         Pinching factor for the cyclic slip vs. bar response (0.5~1.0)
    ===================================   ===========================================================================
 
+
+.. figure:: /_static/Bond_SP01/BondSPMonotonic.png
+   :align: center
+   :width: 60%
+
+   Monotonic bar stress vs slip response
+
+
+.. figure:: /_static/Bond_SP01/BondSPCyclic.png
+   :align: center
+   :width: 60%
+
+   Cyclic bar stress vs slip response
+
+
+.. figure:: /_static/Bond_SP01/BondSPPinching.png
+   :align: center
+   :width: 60%
+
+   Pinching effect represented by $R
+
 .. seealso::
 
 

@@ -7,7 +7,6 @@ SSPbrick Element
 This command is used to construct a SSPbrick element object.
 
 
-
 .. function:: element('SSPbrick', eleTag,*eleNodes,matTag,<b1, b2, b3>)
    :noindex:
 
@@ -24,6 +23,13 @@ The SSPbrick element is an eight-node hexahedral element using physically stabil
 
    #. Valid queries to the SSPbrick element when creating an ElementalRecorder object correspond to those for the nDMaterial object assigned to the element (e.g., 'stress', 'strain'). Material response is recorded at the single integration point located in the center of the element.
    #. The SSPbrick element was designed with intentions of duplicating the functionality of the stdBrick Element. If an example is found where the SSPbrick element cannot do something that works for the stdBrick Element, e.g., material updating, please contact the developers listed below so the bug can be fixed.
+
+
+.. figure:: /_static/SSPbrick/brick.png
+   :align: center
+   :figclass: align-center
+
+   SSPbrick Element Node Numbering
 
 .. seealso::
 

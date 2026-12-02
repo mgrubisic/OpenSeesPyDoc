@@ -40,6 +40,27 @@ This element shall be used in Domain defined with **-ndm 3 -ndf 6**.
    ``Dens`` |float|                      density (optional; default = 0.0)
    ===================================   ===========================================================================
 
+
+.. figure:: /_static/MVLEM_3D/MVLEM_3D_TUB_model.jpg
+    :align: center
+    :figclass: align-center
+
+    **Figure 2: MVLEM_3D Model of Specimen TUB**
+
+
+.. figure:: /_static/MVLEM_3D/MVLEM_3D_TUB_animation.gif
+    :align: center
+    :figclass: align-center
+
+    **Figure 3: Animation of MVLEM_3D Analysis of Specimen TUB (displacement scale factor = 3.0)**
+
+
+.. figure:: /_static/MVLEM_3D/MVLEM_3D_TUB_results.JPG
+    :align: center
+    :figclass: align-center
+
+    **Figure 4: Experimental vs. MVLEM_3D Load-Deformation Response of Specimen TUB**
+
 .. seealso::
 
    More information available `HERE <https://kkolozvari.github.io/MVLEM-3D/>`_ and in the following reference:

@@ -7,7 +7,6 @@ Bbar Brick Element
 This command is used to construct an eight-node mixed volume/pressure brick element object, which uses a trilinear isoparametric formulation.
 
 
-
 .. function:: element('bbarBrick', eleTag,*eleNodes,matTag,<b1,b2,b3>)
    :noindex:
 
@@ -22,6 +21,13 @@ This command is used to construct an eight-node mixed volume/pressure brick elem
 
    #. Node numbering for this element is different from that for the eight-node brick (Brick8N) element.
    #. The valid queries to a Quad element when creating an ElementRecorder object are 'forces', 'stresses', 'strains', and 'material $matNum matArg1 matArg2 ...' Where $matNum refers to the material object at the integration point corresponding to the node numbers in the isoparametric domain.
+
+
+.. figure:: /_static/bbarBrick/brick.png
+    :align: center
+    :figclass: align-center
+
+    bbarBrick Element Node Numbering
 
 .. seealso::
 

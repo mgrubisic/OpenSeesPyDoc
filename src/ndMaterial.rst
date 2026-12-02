@@ -45,6 +45,7 @@ The following contain information about available ``matType``:
 #. :doc:`StressDensityModel`
 #. :doc:`AcousticMedium`
 #. :doc:`ASDConcrete3D`
+#. :doc:`ASDPlasticMaterial3D`
 #. :doc:`BeamFiber`
 #. :doc:`J2BeamFiber`
 #. :doc:`J2CyclicBoundingSurface`
@@ -77,6 +78,7 @@ The following contain information about available ``matType``:
    StressDensityModel
    AcousticMedium
    ASDConcrete3D
+   ASDPlasticMaterial3D
    BeamFiber
    J2BeamFiber
    J2CyclicBoundingSurface
@@ -111,6 +113,7 @@ Materials for Modeling Concrete Walls
 #. :doc:`PlateFromPlaneStress`
 #. :doc:`PlateRebar`
 #. :doc:`PlasticDamageConcretePlaneStress`
+#. :doc:`FAM_CS`
 
 
 .. toctree::
@@ -120,6 +123,7 @@ Materials for Modeling Concrete Walls
    PlateFromPlaneStress
    PlateRebar
    PlasticDamageConcretePlaneStress
+   FAM_CS
 
 Contact Materials for 2D and 3D
 -------------------------------
@@ -181,3 +185,17 @@ UC San Diego Saturated Undrained soil
    :hidden:
 
    FluidSolidPorousMaterial
+
+
+nDMaterial Testing
+------------------
+
+#. :doc:`NDTest`
+#. :doc:`NDTest_examples`
+
+.. toctree::
+   :maxdepth: 2
+   :hidden:
+
+   NDTest
+   NDTest_examples

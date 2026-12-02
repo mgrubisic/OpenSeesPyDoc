@@ -23,6 +23,21 @@ Triple Friction Pendulum Element
    ===============================================================   ===========================================================================
 
 
+.. figure:: /_static/TripleFrictionPendulum/TPB_Nhan_Fig1.jpg
+   :align: center
+   :width: 500px
+   :figclass: align-center
+
+   Figure 1: Triple friction pendulum bearing geometry and parameters
+
+
+.. figure:: /_static/TripleFrictionPendulum/TPB_Nhan_Fig2.jpg
+   :align: center
+   :width: 400px
+   :figclass: align-center
+
+   Figure 2: Normalized backbone curve of the bearing
+
 .. seealso::
 
 

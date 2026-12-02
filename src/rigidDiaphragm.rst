@@ -17,3 +17,9 @@
    ========================   ===========================================================================
 
 
+.. figure:: /_static/rigidDiaphragm/rigidDiaphragm_example.svg
+   :align: center
+   :width: 80%
+   :figclass: align-center
+
+   One-story frame: the rigid floor ties nodes 5 to 8 to the retained node 9

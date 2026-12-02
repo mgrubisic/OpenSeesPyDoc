@@ -78,6 +78,27 @@
 .. image:: /_static/545px-SectionTypes.png
 
 
+The confinement can be provided by transverse reinforcement (hoops or stirrups), by FRP wraps, or by both.
+
+.. figure:: /_static/ConfinedConcrete01/SectionTypes.png
+   :align: center
+   :width: 60%
+
+   Section types
+
+.. figure:: /_static/ConfinedConcrete01/S1.png
+   :align: center
+   :width: 60%
+
+   Stress-strain response of section S1: unconfined, confined by hoops, and by hoops and FRP wraps
+
+.. figure:: /_static/ConfinedConcrete01/S4a.png
+   :align: center
+   :width: 60%
+
+   Stress-strain response of section S4a
+
+
 .. seealso::
 
 

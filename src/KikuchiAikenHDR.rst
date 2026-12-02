@@ -9,6 +9,11 @@ KikuchiAikenHDR Material
 
    This command is used to construct a uniaxial KikuchiAikenHDR material object. This material model produces nonlinear hysteretic curves of high damping rubber bearings (HDRs).
 
+   .. figure:: /_static/KikuchiAikenHDR/KikuchiAikenHDR_StressStrain.png
+      :align: center
+      :width: 45%
+
+      Stress-strain response of the KikuchiAikenHDR material
 
 
    ===================================   ===========================================================================

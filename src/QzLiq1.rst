@@ -39,6 +39,22 @@ QzLiq1 Material
    #. Nonzero ``c`` values are used to represent radiation damping effects   
    #. To model the effects of liquefaction with ``QzLiq1``, it is necessary to use the ``updateMaterialStage`` command. When material stage is 0 (which is the default value), the ``QzLiq1`` behavior will be independent of any pore alphasure in the specified solidElem’s. When material stage is set to 1, the behviour of ``QzLiq1`` will depend on the mean effective stresses (and hence excess pore alphasures) in the solidElem’s. 
 
+
+.. figure:: /_static/QzLiq1/QZLiqMaterialResponse.gif
+   :align: center
+   :width: 600
+   :figclass: align-center
+   
+   QZLiq material response "with :math:`r_u`" and "no ":math:`r_u`" effect during cyclic loading.
+
+
+.. figure:: /_static/QzLiq1/QZLiq_TZLiq_Example.gif
+   :align: center
+   :width: 900
+   :figclass: align-center
+   
+   Response of an axially loaded pile in liquefiable soil modeled with TZLiq and QZLiq material for the case with ":math:`r_u` effect" and "no :math:`r_u` effect".
+
 .. seealso::
 
    `Notes <https://opensees.github.io/OpenSeesDocumentation/user/manual/material/uniaxialMaterials/QzLiq1.html>`_

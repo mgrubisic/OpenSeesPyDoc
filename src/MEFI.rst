@@ -33,7 +33,7 @@ The three-dimensional Membrane Fiber element (MEFI_3D) is a four-node element wi
 The in-plane response is based on the MEFI_2D formulation, whereas the out-of-plane response is based on Kirchhoff plate theory with four integration points per element. 
 Both behaviors are formulated independently, providing an uncoupled representation of membrane and bending actions in reinforced concrete walls.
 
-.. comment (figure MEFI3D_Element.JPG omitted: file too large, see the official OpenSees documentation)
+.. figure:: /_static/MEFI/MEFI3D_Element.jpg
     :align: center
     :figclass: align-center
     :width: 1000px

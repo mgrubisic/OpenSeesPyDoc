@@ -55,8 +55,8 @@ Example
 | Compressive strength :math:`f_c = 30 MPa` and tensile strength :math:`f_t = 3 MPa`.
 | On the left-side the stress-strain response, while on the right-side the evolution of damage variables and equivalent plastic strains.
 
-.. |asd_conc1d_pic_1_a| image:: examples/Mixed-Plastic-Damage(rate-independent).gif
-.. |asd_conc1d_pic_1_b| image:: examples/Mixed-Plastic-Damage(rate-independent)-still.png
+.. |asd_conc1d_pic_1_a| image:: /_static/ASDConcrete1D/Mixed-Plastic-Damage(rate-independent).gif
+.. |asd_conc1d_pic_1_b| image:: /_static/ASDConcrete1D/Mixed-Plastic-Damage(rate-independent)-still.png
 
 |asd_conc1d_pic_1_a| |asd_conc1d_pic_1_b|
 
@@ -64,8 +64,8 @@ Example
 | **Case 2: Mixed plastic-damage behavior in both tension and compression with rate effects.**
 | Same as Case 1, but with the viscosity parameter :math:`\eta = 0.001`. If :math:`\eta > 0` the material is allowed to violate the yield/damage domain at high strain rates.
 
-.. |asd_conc1d_pic_2_a| image:: examples/Mixed-Plastic-Damage(rate-dependent).gif
-.. |asd_conc1d_pic_2_b| image:: examples/Mixed-Plastic-Damage(rate-dependent)-still.png
+.. |asd_conc1d_pic_2_a| image:: /_static/ASDConcrete1D/Mixed-Plastic-Damage(rate-dependent).gif
+.. |asd_conc1d_pic_2_b| image:: /_static/ASDConcrete1D/Mixed-Plastic-Damage(rate-dependent)-still.png
 
 |asd_conc1d_pic_2_a| |asd_conc1d_pic_2_b|
 
@@ -75,8 +75,8 @@ Example
 | Note that on the right-side there is no evolution of equivalent plastic strain.
 | To achieve this, all damage variables are set to the maximum value of 1.
 
-.. |asd_conc1d_pic_3_a| image:: examples/Pure-Damage.gif
-.. |asd_conc1d_pic_3_b| image:: examples/Pure-Damage-still.png
+.. |asd_conc1d_pic_3_a| image:: /_static/ASDConcrete1D/Pure-Damage.gif
+.. |asd_conc1d_pic_3_b| image:: /_static/ASDConcrete1D/Pure-Damage-still.png
 
 |asd_conc1d_pic_3_a| |asd_conc1d_pic_3_b|
 
@@ -86,8 +86,8 @@ Example
 | Note that on the right-side there is no evolution of damage.
 | To achieve this, all damage variables are set to the minimum value of 10.
 
-.. |asd_conc1d_pic_4_a| image:: examples/Pure-Plasticity.gif
-.. |asd_conc1d_pic_4_b| image:: examples/Pure-Plasticity-still.png
+.. |asd_conc1d_pic_4_a| image:: /_static/ASDConcrete1D/Pure-Plasticity.gif
+.. |asd_conc1d_pic_4_b| image:: /_static/ASDConcrete1D/Pure-Plasticity-still.png
 
 |asd_conc1d_pic_4_a| |asd_conc1d_pic_4_b|
 
@@ -96,8 +96,8 @@ Example
 | Similar to Case 3, but the plastic behavior has been removed only for the tensile response, keeping the compressive response the result of a mixed plastic-damage process.
 | To achieve this, all damage variables are set to the maximum value of 1 only for the tensile backbone curve.
 
-.. |asd_conc1d_pic_5_a| image:: examples/Mixed-Plastic-Damage(compression)-Pure-Damage(tension).gif
-.. |asd_conc1d_pic_5_b| image:: examples/Mixed-Plastic-Damage(compression)-Pure-Damage(tension)-still.png
+.. |asd_conc1d_pic_5_a| image:: /_static/ASDConcrete1D/Mixed-Plastic-Damage(compression)-Pure-Damage(tension).gif
+.. |asd_conc1d_pic_5_b| image:: /_static/ASDConcrete1D/Mixed-Plastic-Damage(compression)-Pure-Damage(tension)-still.png
 
 |asd_conc1d_pic_5_a| |asd_conc1d_pic_5_b|
 

@@ -14,7 +14,6 @@ TzLiq1 Material
    :noindex:
 
 
-
    ===================================   ===========================================================================
    ``matTag`` |int|                      integer tag identifying material
    ``tzType`` |int|                      tzType = 1 Backbone of t-z curve approximates Reese and O'Neill (1987).
@@ -31,6 +30,14 @@ TzLiq1 Material
    #. The argument ``tult`` is the ultimate capacity of the t-z material. Note that ``t`` or ``tult`` are shear stresses [force per unit area of pile surface] in common design equations, but are both loads for this uniaxialMaterial [i.e., shear stress times the tributary area of the pile].
    #. Nonzero ``c`` values are used to represent radiation damping effects
    #. To model the effects of liquefaction with ``TzLiq1``, it is necessary to use the ``updateMaterialStage`` command. When material stage is 0 (which is the default value), the ``TzLiq1`` behavior will be independent of any pore pressure in the specified solidElem’s. When material stage is set to 1, the behviour of ``TzLiq1`` will depend on the mean effective stresses (and hence excess pore pressures) in the solidElem’s. 
+
+
+.. figure:: /_static/TzLiq1/TZLiqMaterialResponse.gif
+   :align: center
+   :width: 1200
+   :figclass: align-center
+
+   TZLiq material response "with :math:`r_u`" and "no :math:`r_u`" effect during Case 1: cyclic loading and Case 2: monotonic loading. 
 
 .. seealso::
 

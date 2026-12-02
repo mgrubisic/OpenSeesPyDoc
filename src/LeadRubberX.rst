@@ -7,7 +7,6 @@ LeadRubberX
 This command is used to construct a LeadRubberX bearing element object in three-dimension. The 3D continuum geometry of a lead rubber bearing is modeled as a 2-node, 12 DOF discrete element. It extends the formulation of ElastomericX by including strength degradation in lead rubber bearing due to heating of the lead-core. The LeadRubberX element requires only the geometric and material properties of an elastomeric bearing as arguments. The material models in six direction are formulated within the element from input arguments. The time-dependent values of mechanical properties (e.g., shear stiffness, buckling load capacity, temperature in the lead-core, yield strength) can also be recorded using the "parameters" recorder.
 
 
-
 .. function:: element('LeadRubberX', eleTag,*eleNodes,Fy, alpha, Gr, Kbulk, D1, D2, ts, tr, n, <<x1, x2, x3>, y1, y2, y3>,<kc>,<PhiM>,<ac>,<sDratio>,<m>,<cd>,<tc>,<qL>,<cL>,<kS>,<aS>,<tag1>,<tag2>,<tag3>,<tag4>,<tag5>)
    :noindex:
 
@@ -48,6 +47,28 @@ This command is used to construct a LeadRubberX bearing element object in three-
    Because default values of heating parameters are in SI units, user must override the default heating parameters values if using Imperial units
 
    User should distinguish between yield strength of elastomeric bearing (:math:`F_y`) and characteristic strength (:math:`Q_d`): :math:`Q_d=F_y*(1-alpha)`
+
+
+.. figure:: /_static/LeadRubberX/Elastomeric3DModel.png
+   :align: center
+   :figclass: align-center
+
+   Physical continuum model
+
+
+.. figure:: /_static/LeadRubberX/ElastomericDiscreteSpring.png
+   :align: center
+   :figclass: align-center
+
+   Discrete spring representation
+
+
+.. figure:: /_static/LeadRubberX/LDRcomparison.png
+   :align: center
+   :width: 500px
+   :figclass: align-center
+
+   Numerical and experimental response comparison
 
 .. seealso::
 

@@ -37,6 +37,27 @@ This element shall be used in Domain defined with **-ndm 3 -ndf 6**.
    ``Dens`` |float|                      density (optional; default = 0.0)
    ===================================   ===========================================================================
 
+
+.. figure:: /_static/SFI_MVLEM_3D/SFI_MVLEM_3D_TUC_model.jpg
+    :align: center
+    :figclass: align-center
+
+    **Figure 2: SFI-MVLEM-3D Model of Specimen TUB**
+
+
+.. figure:: /_static/SFI_MVLEM_3D/SFI_MVLEM_3D_TUC_results_LD.jpg
+    :align: center
+    :figclass: align-center
+
+    **Figure 3: Experimental vs. SFI-MVLEM-3D Load-Deformation Response of Specimen TUB**
+
+
+.. figure:: /_static/SFI_MVLEM_3D/SFI_MVLEM_3D_TUC_results_strain_stress.jpg
+    :align: center
+    :figclass: align-center
+
+    **Figure 4: Vertical strains (1) and shear stresses (2) at the base of wall specimen TUC at: a) Position E, b) Position G, and c) Position C. Positive (compressive) strains are shown at the outer face of the wall; negative (tensile) strains are plotted at the inner face of the wall. A magnitude scale for strains or stresses is provided in the upper left corner of each plot**
+
 .. seealso::
 
    More information available `HERE <https://kkolozvari.github.io/SFI-MVLEM-3D/>`_ and in the following reference:

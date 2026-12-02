@@ -9,6 +9,19 @@
 
    This command is used to construct a BilinearOilDamper material, which simulates the hysteretic response of bilinear oil dampers with relief valve. Two adaptive iterative algorithms have been implemented and validated to solve numerically the constitutive equations within a bilinear oil damper with a high-precision accuracy.
 
+   .. figure:: /_static/BilinearOilDamper/BOD_1.png
+      :align: center
+      :width: 60%
+
+      Response for various post-relief damping coefficient ratios: p = 1.0, 0.5, 0.1 and 0.0 (K = 200 kN/mm, Cd = 6 kN/(mm/s), Fr = 1000 kN)
+
+   .. figure:: /_static/BilinearOilDamper/BODgap_2.png
+      :align: center
+      :width: 60%
+
+      Response for various gap lengths: 0.0, 0.2, 0.5 and 1.0 mm
+
+
    ===================================   ===========================================================================
    ``matTag`` |int|                      integer tag identifying material
    ``K_el`` |float|                      Elastic stiffness of linear spring to model the axial flexibility of a

@@ -7,7 +7,7 @@
 .. function:: nDMaterial('ASDConcrete3D', tag, E, v, <'-rho', rho>, <'-fc', fc>, <'-ft', ft>, <'-Te', Te, '-Ts', Ts, <'-Td', Td>>, <'-Ce', Ce, '-Cs', Cs, <'-Cd', Cd>>, <'-implex'>, <'-implexControl', implexErrorTolerance, implexTimeReductionLimit>, <'-implexAlpha', alpha>, <'-crackPlanes', nct, ncc, smoothingAngle>, <'-eta', eta>, <'-tangent'>, <'-autoRegularization', lch_ref>, <'-Kc', Kc>, <'-cdf', cdf>)
    :noindex:
 
-   .. comment (figure ASDConcrete3D.gif omitted: file too large, see the official OpenSees documentation)
+   .. image:: /_static/ASDConcrete3D/ASDConcrete3D.gif
       :width: 20%
       :align: center
 
@@ -34,9 +34,15 @@
    ``-eta eta`` |string| + |float|                                                         Optional. If defined, the rate-dependent model is used (By default the model is rate-independent). **-eta**: Activates the rate-dependent model. **eta**: The viscosity parameter :math:`\eta`, representing the relaxation time of the viscoplastic system.
    ``-tangent`` |str|                                                                      Optional. If defined, the tangent constitutive matrix is used. By default, the secant stiffness is used.
    ``-autoRegularization lch_ref`` |string| + |float|                                      Optional. If defined, and if the tensile and/or the compressive hardening-softening law has strain-softening, the area under the hardening-softening law is assumed to be a real fracture energy (:math:`G_f` with dimension = :math:`F/L`), and the specific fracture energy :math:`g_f` (with dimension = :math:`F/L^2`) is automatically computed as :math:`g_f=G_f/l_{ch}`, where :math:`l_{ch}` is the characteristic length of the Finite Element. In this case lch_ref is 1. If, instead, the area is a specific fracture energy (:math:`g_{f,ref}` with dimension = :math:`F/L^2`), lch_ref should be set equal to the experimental size used to obtain the strain from the displacement jump. In this case, the regularization will be performed as :math:`g_f=G_f/l_{ch} = g_{f,ref}*l_{ch,ref}/l_{ch}`
-   ``-Kc Kc`` |string| + |float|                                                           | Optional. **-Kc**: A keyword that precedes the float. **Kc**: A coefficient that defines the shape of the failure surface in triaxial compression. It must be :math:`1/2 < K_c <= 1`, default = :math:`2/3`. The lower :math:`K_c`, the stronger is the material in triaxial compression:.. figure:: /_static/ASDConcrete3D/ASDConcrete3D_Kc.png :align: center :figclass: align-center Effect of :math:`K_c` on the triaxial-compression part of the failure surface.
+   ``-Kc Kc`` |string| + |float|                                                           | Optional. **-Kc**: A keyword that precedes the float. **Kc**: A coefficient that defines the shape of the failure surface in triaxial compression. It must be :math:`1/2 < K_c <= 1`, default = :math:`2/3`. The lower :math:`K_c`, the stronger is the material in triaxial compression (see the figure below).
    ``-cdf cdf`` |string| + |float|                                                         Optional (default = 0). The Cross-Damage-Factor (cdf) control the dilatancy of the material. cdf should be >= 0. The larger cdf, the smaller the dilatancy. 0 is the optimal value for concrete.
    =====================================================================================   ===================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================
+
+.. figure:: /_static/ASDConcrete3D/ASDConcrete3D_Kc.png
+   :align: center
+   :figclass: align-center
+
+   Effect of :math:`K_c` on the triaxial-compression part of the failure surface.
 
 Theory
 ^^^^^^
@@ -117,10 +123,10 @@ Example
 | A Python module to generate typical hardening-softening laws for normal concrete: :download:`ASDConcrete3D_MakeLaws.py </_static/ASDConcrete3D/ASDConcrete3D_MakeLaws.py>`
 | Simple example to test it under uniaxial conditions in tension and compression: :download:`ASDConcrete3D_Ex_CyclicUniaxialTension.py </_static/ASDConcrete3D/ASDConcrete3D_Ex_CyclicUniaxialCompression.py>` and :download:`ASDConcrete3D_Ex_CyclicUniaxialCompression.py </_static/ASDConcrete3D/ASDConcrete3D_Ex_CyclicUniaxialCompression.py>`
 
-.. |asd_conc_pic_1| image:: ASDConcrete3D_Ex_CyclicUniaxialTension.gif
+.. |asd_conc_pic_1| image:: /_static/ASDConcrete3D/ASDConcrete3D_Ex_CyclicUniaxialTension.gif
    :width: 30%
 
-.. |asd_conc_pic_2| image:: ASDConcrete3D_Ex_CyclicUniaxialCompression.gif
+.. |asd_conc_pic_2| image:: /_static/ASDConcrete3D/ASDConcrete3D_Ex_CyclicUniaxialCompression.gif
    :width: 30%
 
 |asd_conc_pic_1| |asd_conc_pic_2|

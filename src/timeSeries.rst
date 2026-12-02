@@ -5,8 +5,6 @@
 =====================
 
 
-
-
 .. function:: timeSeries(tsType, tsTag, *tsArgs)
 
    
@@ -20,7 +18,6 @@
    ================================   ===========================================================================
 
 	      
-
 
 
 The following contain information about available ``tsType``:
@@ -48,3 +45,11 @@ The following contain information about available ``tsType``:
    pathTs
    MPAccTimeSeries
    RampTimeSeries
+
+
+.. figure:: /_static/timeSeries/TimeSeriesOverview.svg
+   :align: center
+   :width: 100%
+   :figclass: align-center
+
+   Load factor :math:`\lambda(t)` for some of the time series types

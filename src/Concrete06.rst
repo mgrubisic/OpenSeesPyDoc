@@ -27,6 +27,26 @@
    #. Compressive concrete parameters should be input as negative values.
 
 
+.. figure:: /_static/Concrete06/Concrete06C.png
+   :align: center
+   :width: 60%
+
+   Concrete06 material parameters
+
+
+.. figure:: /_static/Concrete06/Concrete06A.png
+   :align: center
+   :width: 60%
+
+   Hysteretic rules: linear unloading and reloading to the plastic strain, and gap closure in tension
+
+
+.. figure:: /_static/Concrete06/Concrete06B.png
+   :align: center
+   :width: 60%
+
+   Definition of the unloading and reloading paths
+
 .. seealso::
 
 

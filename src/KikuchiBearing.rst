@@ -7,7 +7,6 @@ KikuchiBearing Element
 This command is used to construct a KikuchiBearing element object, which is defined by two nodes. This element consists of multiple shear spring model (MSS) and multiple normal spring model (MNS).
 
 
-
 .. function:: element('KikuchiBearing', eleTag,*eleNodes,'-shape', shape,'-size', size, totalRubber, <'-totalHeight', totalHeight>,'-nMSS', nMSS,'-matMSS', matMSSTag, <'-limDisp', limDisp>,'-nMNS', nMNS,'-matMNS', matMNSTag, <'-lambda', lambda>, <'-orient',<x1, x2, x3>, yp1, yp2, yp3>, <'-mass', m>, <'-noPDInput'>, <'-noTilt'>, <'-adjustPDOutput', ci, cj>, <'-doBalance', limFo, limFi, nIter>)
    :noindex:
 
@@ -32,6 +31,14 @@ This command is used to construct a KikuchiBearing element object, which is defi
    ``ci``  ``cj`` |float|                        P-Delta moment adjustment for reaction force (default:    ``ci`` =0.5,    ``cj`` =0.5)
    ``limFo``  ``limFi``  ``nIter`` |float|       tolerance of external unbalanced force (   ``limFo``), tolorance of internal unbalanced force (   ``limFi``), number of iterations to get rid of internal unbalanced force (   ``nIter``)
    ===========================================   ===========================================================================
+
+
+.. figure:: /_static/KikuchiBearing/KikuchiBearing_Model.png
+   :align: center
+   :width: 600px
+   :figclass: align-center
+
+   KikuchiBearing element model
 
 .. seealso::
 

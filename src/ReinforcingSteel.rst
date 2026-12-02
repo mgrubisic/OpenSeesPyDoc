@@ -50,6 +50,67 @@
    ===================================   ===========================================================================
 
 
+.. figure:: /_static/ReinforcingSteel/ReinfSteel2430.png
+   :align: center
+   :width: 60%
+
+   Material constants
+
+
+.. figure:: /_static/ReinforcingSteel/ReinfSteel2431.png
+   :align: center
+   :width: 60%
+
+   Definition of the slenderness ratio
+
+
+.. figure:: /_static/ReinforcingSteel/ReinfSteel2432.png
+   :align: center
+   :width: 60%
+
+   Buckling parameters
+
+
+.. figure:: /_static/ReinforcingSteel/ReinfSteel2435.png
+   :align: center
+   :width: 60%
+
+   Effect of sample parameters in the Gomes and Appleton buckling model (left: beta = 1.0, r = 0.4, gamma = 0.5; right: beta = 2.0, r = 0.0, gamma = 0.5)
+
+
+.. figure:: /_static/ReinforcingSteel/ReinfSteel2436.png
+   :align: center
+   :width: 60%
+
+   Effect of the suggested parameters in the Dhakal and Maekawa buckling model
+
+
+.. figure:: /_static/ReinforcingSteel/ReinfSteel2438.png
+   :align: center
+   :width: 60%
+
+   Coffin-Manson constants
+
+
+.. figure:: /_static/ReinforcingSteel/ReinfSteel2439.png
+   :align: center
+   :width: 60%
+
+   Half-cycle terms
+
+
+.. figure:: /_static/ReinforcingSteel/ReinfSteel2442.png
+   :align: center
+   :width: 60%
+
+   Strength reduction
+
+
+.. figure:: /_static/ReinforcingSteel/ReinfSteel2446.png
+   :align: center
+   :width: 60%
+
+   Examples of the fatigue and degradation parameters
 
 .. seealso::
 

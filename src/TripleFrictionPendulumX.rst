@@ -38,7 +38,7 @@
 
    The existing element TripleFrictionPendulumX-version 1 is based on a theory in which the concave plates of the isolator are assumed to be infinite in thickness.  The new version (version 2.0) of the TripleFrictionPendulumX element provides an option for specifying finite thickness (the thicknesses may be the same or may be different) for both concave plates, which are presumed to be bounded by an insulating medium (for example, the case of a steel plate on a concrete foundation).  Finite thickness, and particularly small thickness over an insulated medium, causes an increase in temperature [KimConstantinou2024]_.  Figure 2 illustrates the two options of heat conduction theories for temperature calculations at the sliding surfaces and over the depth of the concave plates.  
 
-   .. comment (figure FIGURE2.jpg omitted: file too large, see the official OpenSees documentation)
+   .. figure:: /_static/TripleFrictionPendulumX/FIGURE2.jpg
       :align: center
       :figclass: align-center
       :width: 700
@@ -123,14 +123,14 @@ The example computes results for the triple friction pendulum isolator “Config
 
    **Figure 4. Force-displacement loop**
 
-.. comment (figure FIGURE5.jpg omitted: file too large, see the official OpenSees documentation)
+.. figure:: /_static/TripleFrictionPendulumX/FIGURE5.jpg
    :align: center
    :figclass: align-center
    :width: 700
 
    **Figure 5. Displacement histories at sliding surfaces**
    
-.. comment (figure FIGURE6.jpg omitted: file too large, see the official OpenSees documentation)
+.. figure:: /_static/TripleFrictionPendulumX/FIGURE6.jpg
    :align: center
    :figclass: align-center
    :width: 700

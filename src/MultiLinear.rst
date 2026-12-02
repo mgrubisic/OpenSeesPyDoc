@@ -16,6 +16,16 @@ MultiLinear
                                          ``pts = [strain1, stress1, strain2, stress2, ..., ]``
    ===================================   ===========================================================================
 
+
+The material follows a symmetric multi-linear envelope with inelastic hysteretic unloading and reloading.
+
+.. figure:: /_static/MultiLinear/MultiLinear_Material2.png
+   :align: center
+   :figclass: align-center
+   :name: fig-MultiLinear-hysteresis
+
+   MultiLinear material hysteretic behavior.
+
 .. seealso::
 
 

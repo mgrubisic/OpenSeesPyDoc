@@ -33,6 +33,25 @@ PyLiq1 Material
    #. Nonzero ``c`` values are used to represent radiation damping effects
    #. To model the effects of liquefaction with ``PyLiq1``, it is necessary to use the ``updateMaterialStage`` command. When material stage is 0 (which is the default value), the ``PyLiq1`` behavior will be independent of any pore pressure in the specified solidElem’s. When material stage is set to 1, the behviour of ``PyLiq1`` will depend on the mean effective stresses (and hence excess pore pressures) in the solidElem’s. 
 
+
+.. figure:: /_static/PyLiq1/PyLiq1NoSpreading.png
+   :align: center
+   :width: 60%
+
+   PyLiq1 behavior during liquefaction, without lateral spreading
+
+
+.. figure:: /_static/PyLiq1/PyLiq1WithSpreading.png
+   :align: center
+   :width: 60%
+
+   PyLiq1 behavior during liquefaction, with lateral spreading
+
+
+.. figure:: /_static/PyLiq1/PyLiq1MaterialResponse.gif
+    :align: center
+    :figclass: align-center
+
 .. seealso::
 
    `Notes <https://opensees.github.io/OpenSeesDocumentation/user/manual/material/uniaxialMaterials/PyLiq1.html>`_

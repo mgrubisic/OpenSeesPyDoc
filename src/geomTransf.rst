@@ -24,7 +24,6 @@ For example,
    geomTransf(transfType, transfTag, *transfArgs)
 
 
-
 The following contain information about available ``transfType``:
 
 
@@ -42,3 +41,31 @@ The following contain information about available ``transfType``:
    pdelta
    corotational
    CorotationalBattini
+
+
+.. figure:: /_static/geomTransf/ElementOrientation.png
+   :align: center
+   :width: 400px
+
+   Element orientation (global Y vertical).
+
+
+.. figure:: /_static/geomTransf/ElementVectors.png
+   :align: center
+   :width: 400px
+
+   vecxz and the local x-z plane for the two elements. Element 1 (column along +Y) uses vecxz = (0, 0, -1); element 2 (beam along +X) uses vecxz = (0, 1, 0).
+
+
+.. figure:: /_static/geomTransf/ElementCrossSection.png
+   :align: center
+   :width: 400px
+
+   Element cross sections in their local y-z axes.
+
+
+.. figure:: /_static/geomTransf/RigidElementOffsets.gif
+   :align: center
+   :width: 600px
+
+   Rigid element offsets.

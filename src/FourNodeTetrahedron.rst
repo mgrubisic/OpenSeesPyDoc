@@ -7,7 +7,6 @@ FourNodeTetrahedron
 This command is used to construct a standard four-node tetrahedron element objec with one-point Gauss integration.
 
 
-
 .. function:: element('FourNodeTetrahedron', eleTag,*eleNodes,matTag, <b1,b2,b3>)
    :noindex:
 
@@ -17,6 +16,13 @@ This command is used to construct a standard four-node tetrahedron element objec
    ``matTag`` |int|                      tag of nDMaterial
    ``b1``  ``b2``  ``b3`` |float|        body forces in global x,y,z directions
    ===================================   ===========================================================================
+
+
+.. figure:: /_static/FourNodeTetrahedron/FourNodeTetrahedron.png
+    :align: center
+    :figclass: align-center
+
+    FourNodeTetrahedron Element Node Numbering
 
 .. seealso::
 

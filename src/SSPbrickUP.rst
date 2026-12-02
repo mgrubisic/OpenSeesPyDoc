@@ -42,6 +42,13 @@ where :math:`h` is the element size, and :math:`K_s` and :math:`G_s` are the bul
    #. Valid queries to the SSPbrickUP element when creating an ElementalRecorder object correspond to those for the nDMaterial object assigned to the element (e.g., 'stress', 'strain'). Material response is recorded at the single integration point located in the center of the element.
    #. The SSPbrickUP element was designed with intentions of duplicating the functionality of the brickUP Element. If an example is found where the SSPbrickUP element cannot do something that works for the brickUP Element, e.g., material updating, please contact the developers listed below so the bug can be fixed.
 
+
+.. figure:: /_static/SSPbrickUP/brick.png
+   :align: center
+   :figclass: align-center
+
+   SSPbrickUP Element Node Numbering
+
 .. seealso::
 
 

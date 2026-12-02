@@ -23,6 +23,12 @@
    #. The initial slope for this model is (2*fpc/epsc0)
 
 
+Typical Hysteretic Stress-Strain Relation for material
+
+.. figure:: /_static/Concrete01/Concrete01.gif
+  :align: center
+  :figclass: align-center
+
 .. seealso::
 
 

@@ -28,6 +28,15 @@ Pinching4 Material
    ``dmgType`` |str|                                            string to indicate type of damage (option: ``'cycle'``, ``'energy'``)
    ==========================================================   ===========================================================================
 
+
+The reloading stiffness and strength indices have the same form, with the :math:`g_D` and :math:`g_F` parameters.
+
+.. figure:: /_static/Pinching4/Pinching4.jpg
+   :align: center
+   :width: 60%
+
+   Pinching4 material: envelope and unloading-reloading parameters
+
 .. seealso::
 
 

@@ -33,6 +33,27 @@ AxialSpHD Material
 
        1.0 <=    ``ath``
 
+
+.. figure:: /_static/AxialSpHD/AxialSpHD_note1.png
+   :align: center
+   :width: 40%
+
+   Parameters of the AxialSpHD material
+
+
+.. figure:: /_static/AxialSpHD/AxialSpHD_note2.png
+   :align: center
+   :width: 40%
+
+   Target point stress $fcr
+
+
+.. figure:: /_static/AxialSpHD/AxialSpHD_StressStrain.png
+   :align: center
+   :width: 45%
+
+   Stress-strain response of the AxialSpHD material
+
 .. seealso::
 
 

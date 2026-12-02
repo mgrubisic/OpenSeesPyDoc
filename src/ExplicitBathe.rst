@@ -4,6 +4,10 @@
  ExplicitBathe Integrator
 ==========================
 
+.. warning::
+
+   **Availability in the OpenSeesPy build 3.8.6 (openseespy-grit):** in the source code of version 3.8.6 the ``ExplicitBathe`` integrator is registered only in the Tcl interpreter (``SRC/tcl/commands.cpp``); it is not yet registered in the Python interpreter (``OPS_Integrator()`` in ``SRC/interpreter/OpenSeesCommands.cpp``), so ``ops.integrator('ExplicitBathe', ...)`` reports an unknown integrator type until Python registration is added in a future build. All other integrators documented in this manual are available in Python in 3.8.6. The syntax below is the documented one.
+
 .. function:: integrator('ExplicitBathe', p, flag, '-lnvd', alphaLnvd)
    :noindex:
 

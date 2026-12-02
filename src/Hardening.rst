@@ -10,7 +10,6 @@ Hardening Material
    This command is used to construct a uniaxial material object with combined linear kinematic and isotropic hardening. The model includes optional visco-plasticity using a Perzyna formulation.
 
 
-
    ===================================   ===========================================================================
    ``matTag`` |int|                      integer tag identifying material
    ``E`` |float|                         tangent stiffness
@@ -19,6 +18,13 @@ Hardening Material
    ``H_kin`` |float|                     kinematic hardening Modulus
    ``eta`` |float|                       visco-plastic coefficient (optional, default=0.0)
    ===================================   ===========================================================================
+
+
+.. figure:: /_static/Hardening/HardeningMaterial.gif
+   :align: center
+   :width: 60%
+
+   Hardening material: combined linear kinematic and isotropic hardening
 
 .. seealso::
 

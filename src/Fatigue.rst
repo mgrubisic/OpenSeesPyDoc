@@ -18,6 +18,13 @@ Fatigue Material
    ``max`` |float|                       Global maximum value for strain or deformation (default 1e16)
    ===================================   ===========================================================================
 
+
+.. figure:: /_static/Fatigue/DamageExample.jpg
+   :align: center
+   :width: 60%
+
+   Accumulated damage (top) under a random strain history (bottom)
+
 .. seealso::
 
 

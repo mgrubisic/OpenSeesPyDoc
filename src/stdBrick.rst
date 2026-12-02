@@ -7,7 +7,6 @@ Standard Brick Element
 This element is used to construct an eight-node brick element object, which uses a trilinear isoparametric formulation.
 
 
-
 .. function:: element('stdBrick', eleTag,*eleNodes,matTag,<b1, b2, b3>)
    :noindex:
 
@@ -22,6 +21,13 @@ This element is used to construct an eight-node brick element object, which uses
 
    #. The valid queries to a Brick element when creating an ElementRecorder object are 'forces', 'stresses,' ('strains' version > 2.2.0) and 'material $matNum matArg1 matArg2 ...' Where $matNum refers to the material object at the integration point corresponding to the node numbers in the isoparametric domain.
    #. This element can only be defined in -ndm 3 -ndf 3
+
+
+.. figure:: /_static/stdBrick/brick.png
+    :align: center
+    :figclass: align-center
+
+    stdBrick Element Node Numbering
 
 .. seealso::
 

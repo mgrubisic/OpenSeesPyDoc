@@ -10,7 +10,6 @@ BWBN Material
    This command is used to construct a uniaxial Bouc-Wen pinching hysteretic material object. This material model is an extension of the original Bouc-Wen model that includes pinching (Baber and Noori (1986) and Foliente (1995)).
 
 
-
    =============================================================================   ===========================================================================
    ``matTag`` |int|                                                                integer tag identifying material
    ``alpha`` |float|                                                               ratio of post-yield stiffness to the initial elastic stiffenss (0< alpha <1)
@@ -22,6 +21,13 @@ BWBN Material
    ``tol`` |float|                                                                 tolerance
    ``maxIter`` |float|                                                             maximum iterations
    =============================================================================   ===========================================================================
+
+
+.. figure:: /_static/BWBN/BWBN_YSPD.jpg
+   :align: center
+   :width: 60%
+
+   Cyclic force-displacement response of yielding shear panel devices modeled with the BWBN material
 
 .. seealso::
 

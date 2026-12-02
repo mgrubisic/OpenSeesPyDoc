@@ -20,6 +20,27 @@ SelfCentering Material
    ``rBear`` |float|                     Ratio of Bearing Stiffness to Initial Stiffness    ``k1``
    ===================================   ===========================================================================
 
+
+.. figure:: /_static/SelfCentering/SC1.png
+   :align: center
+   :width: 60%
+
+   Backbone and hysteresis, with the slip and bearing options
+
+
+.. figure:: /_static/SelfCentering/SC2.png
+   :align: center
+   :width: 60%
+
+   Brace hysteresis under the El Centro record: example of the response
+
+
+.. figure:: /_static/SelfCentering/SC7.png
+   :align: center
+   :width: 60%
+
+   Brace hysteresis under the El Centro record: example with slip and bearing
+
 .. seealso::
 
 

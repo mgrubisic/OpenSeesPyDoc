@@ -20,6 +20,16 @@ PySimple1 Material
    ``c`` |float|                         The viscous damping term (dashpot) on the far-field (elastic) component of the displacement rate (velocity). (optional Default = 0.0). Nonzero c values are used to represent radiation damping effects
    ===================================   ===========================================================================
 
+
+.. figure:: /_static/PySimple1/PySimple1A.gif
+    :align: center
+    :figclass: align-center
+
+
+.. figure:: /_static/PySimple1/PySimple1B.gif
+    :align: center
+    :figclass: align-center
+
 .. seealso::
 
 

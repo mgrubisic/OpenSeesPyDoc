@@ -27,6 +27,18 @@ QzSimple1 Material
    #. ``Z50``: Displacement at which 50% of qult is mobilized in monotonic loading. Note that Vijayvergiya's relation (``qzType=2``) refers to a "critical" displacement (``zcrit``) at which qult is fully mobilized, and that the corresponding ``z50`` would be 0. ``125zcrit``.
    #. optional args    ``suction`` and    ``c`` must either both be omitted or both provided.
 
+
+Examples of the monotonic backbones and cyclic loading response of QzSimple1 are given in the following plots.
+
+.. figure:: /_static/QzSimple1/QzSimple1A.gif
+    :align: center
+    :figclass: align-center
+
+.. figure:: /_static/QzSimple1/QzSimple1B.gif
+    :align: center
+    :figclass: align-center
+
+
 .. seealso::
 
 

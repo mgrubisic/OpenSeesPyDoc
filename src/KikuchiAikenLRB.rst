@@ -10,7 +10,6 @@ KikuchiAikenLRB Material
    This command is used to construct a uniaxial KikuchiAikenLRB material object. This material model produces nonlinear hysteretic curves of lead-rubber bearings.
 
 
-
    ===================================   ===========================================================================
    ``matTag`` |int|                      integer tag identifying material
    ``type`` |int|                        rubber type (see note 1)
@@ -34,6 +33,15 @@ KikuchiAikenLRB Material
    2) This material uses SI unit in calculation formula. Input arguments must be converted into [m], [m^2], [N/m^2].
 
    3)    ``rs`` and    ``rf`` are available if this material is applied to multipleShearSpring (MSS) element. Recommended values are    ``rs`` = :math:`\frac{1}{\sum_{i=0}^{n-1}\sin(\pi*i/n)^2}` and    ``rf`` = :math:`\frac{1}{\sum_{i=0}{n-1}\sin(\pi*i/n)}`, where n is the number of springs in the MSS. For example, when n=8,    ``rs`` = 0.2500 and ``rf`` = 0.1989.
+
+
+This command is used to construct a KikuchiAikenLRB material, which produces the nonlinear hysteretic curves of lead-rubber bearings (LRB) [1]_ [2]_.
+
+.. figure:: /_static/KikuchiAikenLRB/KikuchiAikenLRB_ForceStrain.png
+   :align: center
+   :width: 45%
+
+   Force-strain response of the KikuchiAikenLRB material
 
 .. seealso::
 

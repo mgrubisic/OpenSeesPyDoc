@@ -29,6 +29,23 @@ This command is used to construct a two-dimensional beam-column-joint element ob
    ``DmgC`` |int|                        panel damage model tag
    ===================================   ===========================================================================
 
+   .. figure:: /_static/Joint2D/Joint2D_sch_rep.png
+       :align: center
+       :figclass: align-center
+       :name: Joint2D
+       :scale: 50%
+
+       Joint2D Element: The joint zones represented by rotational springs.
+
+   .. figure:: /_static/Joint2D/Joint2D_5SPR_and_1SPR.png
+       :align: center
+       :figclass: align-center
+       :name: Joint2D_5SPR_and_1SPR
+       :scale: 50%
+
+       Joint2D Element: Graphic representation of the internal components of the element a) with 1 rotational spring and b) with 5 rotational springs.
+
+
 .. seealso::
 
 

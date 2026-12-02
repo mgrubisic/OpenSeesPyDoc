@@ -24,6 +24,14 @@ This command is used to construct a YamamotoBiaxialHDR element object, which is 
    ``m`` |float|                         element mass [kg]
    ===================================   ===========================================================================
 
+
+.. figure:: /_static/YamamotoBiaxialHDR/YamamotoBiaxialHDR_Model.png
+   :align: center
+   :width: 300px
+   :figclass: align-center
+
+   YamamotoBiaxialHDR element model
+
 .. seealso::
 
 

@@ -295,3 +295,15 @@ Other Uniaxial Materials
    HertzDamp
    JankowskiImpact
    ViscoelasticGap
+
+
+Material Testing
+----------------
+
+#. :doc:`testUniaxialMaterial`
+
+.. toctree::
+   :maxdepth: 2
+   :hidden:
+
+   testUniaxialMaterial

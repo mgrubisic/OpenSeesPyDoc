@@ -17,6 +17,16 @@ ElasticMultiLinear Material
    ``stress`` |listf|                    list of stress points along stress-strain curve
    ===================================   ===========================================================================
 
+
+The material is path-independent: unloading and reloading follow the same multi-linear stress-strain curve.
+
+.. figure:: /_static/ElasticMultiLinear/ElasticMultiLinear.png
+   :align: center
+   :figclass: align-center
+   :name: fig-ElasticMultiLinear-response
+
+   ElasticMultiLinear material stress-strain behavior.
+
 .. seealso::
 
 

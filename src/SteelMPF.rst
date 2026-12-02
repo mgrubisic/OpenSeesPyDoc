@@ -30,6 +30,25 @@
    ===================================   ===========================================================================
 
 
+.. figure:: /_static/SteelMPF/SteelMPF.png
+   :align: center
+   :width: 60%
+
+   Constitutive model for steel (Menegotto and Pinto, 1973)
+
+
+.. figure:: /_static/SteelMPF/SteelMPF_1.png
+   :align: center
+   :width: 60%
+
+   Degradation of the cyclic curvature in the pre-yield region: Steel02 and SteelMPF
+
+
+.. figure:: /_static/SteelMPF/Steel_MPF_02.png
+   :align: center
+   :width: 60%
+
+   Stress overshooting on reloading after low-amplitude unloading: Steel02 and SteelMPF
 
 .. seealso::
 

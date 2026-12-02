@@ -19,6 +19,13 @@
    ``eps0`` |float|                      initial strain (optional, default: zero)
    ===================================   ===========================================================================
 
+
+.. figure:: /_static/ElasticPP/ElasticPP.gif
+   :align: center
+   :width: 60%
+
+   Elastic-perfectly plastic material
+
 .. seealso::
 
 
