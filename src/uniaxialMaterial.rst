@@ -39,6 +39,10 @@ Steel & Reinforcing-Steel Materials
 #. :doc:`RambergOsgoodSteel`
 #. :doc:`SteelMPF`
 #. :doc:`steel01thermal`
+#. :doc:`ASDSteel1D`
+#. :doc:`SteelFractureDI`
+#. :doc:`DuctileFracture`
+#. :doc:`UVCuniaxial`
 
 
 .. toctree::
@@ -53,6 +57,10 @@ Steel & Reinforcing-Steel Materials
    RambergOsgoodSteel
    SteelMPF
    steel01thermal
+   ASDSteel1D
+   SteelFractureDI
+   DuctileFracture
+   UVCuniaxial
 
 
 
@@ -76,6 +84,10 @@ Concrete Materials
 #. :doc:`TDConcreteEXP`
 #. :doc:`TDConcreteMC10`
 #. :doc:`TDConcreteMC10NL`
+#. :doc:`ASDConcrete1D`
+#. :doc:`GPCConcrete01`
+#. :doc:`CreepShrinkageACI209`
+#. :doc:`GMG_CyclicReinforcedConcrete`
 
       
 .. toctree::
@@ -98,6 +110,10 @@ Concrete Materials
    TDConcreteEXP
    TDConcreteMC10
    TDConcreteMC10NL
+   ASDConcrete1D
+   GPCConcrete01
+   CreepShrinkageACI209
+   GMG_CyclicReinforcedConcrete
 
 
 Standard Uniaxial Materials
@@ -112,6 +128,17 @@ Standard Uniaxial Materials
 #. :doc:`HystereticSM`
 #. :doc:`ParallelUni`
 #. :doc:`SeriesUni`
+#. :doc:`HystereticAsym`
+#. :doc:`HystereticPoly`
+#. :doc:`HystereticSmooth`
+#. :doc:`IMKBilin`
+#. :doc:`IMKPeakOriented`
+#. :doc:`IMKPinching`
+#. :doc:`FlagShape`
+#. :doc:`DowelType`
+#. :doc:`BoucWenInfill`
+#. :doc:`Ratchet`
+#. :doc:`SLModel`
 
 
 .. toctree::
@@ -126,6 +153,17 @@ Standard Uniaxial Materials
    HystereticSM
    ParallelUni
    SeriesUni
+   HystereticAsym
+   HystereticPoly
+   HystereticSmooth
+   IMKBilin
+   IMKPeakOriented
+   IMKPinching
+   FlagShape
+   DowelType
+   BoucWenInfill
+   Ratchet
+   SLModel
 
 
 PyTzQz uniaxial materials for p-y, t-z and q-z elements for modeling soil-structure interaction through the piles in a structural foundation
@@ -137,6 +175,8 @@ PyTzQz uniaxial materials for p-y, t-z and q-z elements for modeling soil-struct
 #. :doc:`PyLiq1`
 #. :doc:`TzLiq1`
 #. :doc:`QzLiq1`
+#. :doc:`QbSandCPT`
+#. :doc:`TzSandCPT`
 
 .. toctree::
    :maxdepth: 2
@@ -148,6 +188,8 @@ PyTzQz uniaxial materials for p-y, t-z and q-z elements for modeling soil-struct
    PyLiq1
    TzLiq1
    QzLiq1
+   QbSandCPT
+   TzSandCPT
 
 Other Uniaxial Materials
 ------------------------
@@ -195,6 +237,11 @@ Other Uniaxial Materials
 #. :doc:`Backbone`
 #. :doc:`Masonry`
 #. :doc:`pipeMaterial`
+#. :doc:`CoulombDamper`
+#. :doc:`FrictionSpringDamper`
+#. :doc:`HertzDamp`
+#. :doc:`JankowskiImpact`
+#. :doc:`ViscoelasticGap`
 
 
 .. toctree::
@@ -243,3 +290,8 @@ Other Uniaxial Materials
    Backbone
    Masonry
    pipeMaterial
+   CoulombDamper
+   FrictionSpringDamper
+   HertzDamp
+   JankowskiImpact
+   ViscoelasticGap

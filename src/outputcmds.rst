@@ -23,6 +23,7 @@ Get outputs from OpenSees. These commands don't change internal states of OpenSe
 #. :doc:`getFixedNodes`
 #. :doc:`getLoadFactor`
 #. :doc:`getNodeTags`
+#. :doc:`getCrdTransfTags`
 #. :doc:`getRetainedDOFs`
 #. :doc:`getRetainedNodes`
 #. :doc:`getTime`
@@ -76,6 +77,7 @@ Get outputs from OpenSees. These commands don't change internal states of OpenSe
    getEleTags
    getLoadFactor
    getNodeTags
+   getCrdTransfTags
    getTime
    nodeAccel
    nodeBounds

@@ -57,6 +57,7 @@ Plastic Hinge Integration Methods. Plastic hinge integration methods confine mat
 #. :doc:`HingeEndpoint`
 #. :doc:`ConcentratedPlasticity`
 #. :doc:`ConcentratedCurvature`
+#. :doc:`RegularizedHinge`
 
 
 .. toctree::
@@ -70,6 +71,7 @@ Plastic Hinge Integration Methods. Plastic hinge integration methods confine mat
    HingeEndpoint
    ConcentratedPlasticity (Mazzoni & Scott, 2024)
    ConcentratedCurvature (Mazzoni & Scott, 2024)
+   RegularizedHinge
 
 
 

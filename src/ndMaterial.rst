@@ -44,6 +44,17 @@ The following contain information about available ``matType``:
 #. :doc:`PM4Silt`
 #. :doc:`StressDensityModel`
 #. :doc:`AcousticMedium`
+#. :doc:`ASDConcrete3D`
+#. :doc:`BeamFiber`
+#. :doc:`J2BeamFiber`
+#. :doc:`J2CyclicBoundingSurface`
+#. :doc:`Orthotropic`
+#. :doc:`OrthotropicRAConcrete`
+#. :doc:`Parallel3D`
+#. :doc:`SAniSandMS`
+#. :doc:`Series3D`
+#. :doc:`SmearedSteelDoubleLayer`
+#. :doc:`UVCmultiaxial`
 
 
 .. toctree::
@@ -65,6 +76,17 @@ The following contain information about available ``matType``:
    PM4Silt
    StressDensityModel
    AcousticMedium
+   ASDConcrete3D
+   BeamFiber
+   J2BeamFiber
+   J2CyclicBoundingSurface
+   Orthotropic
+   OrthotropicRAConcrete
+   Parallel3D
+   SAniSandMS
+   Series3D
+   SmearedSteelDoubleLayer
+   UVCmultiaxial
 
 
 Tsinghua Sand Models

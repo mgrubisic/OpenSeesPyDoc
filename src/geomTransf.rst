@@ -31,6 +31,7 @@ The following contain information about available ``transfType``:
 #. :doc:`LinearTransf`
 #. :doc:`pdelta`
 #. :doc:`corotational`
+#. :doc:`CorotationalBattini`
 
 
 .. toctree::
@@ -40,3 +41,4 @@ The following contain information about available ``transfType``:
    LinearTransf
    pdelta
    corotational
+   CorotationalBattini

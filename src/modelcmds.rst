@@ -18,6 +18,7 @@ The model or domain in OpenSees is a collection (an aggregation in object-orient
 #. :doc:`mass`
 #. :doc:`region`
 #. :doc:`reyleigh`
+#. :doc:`damping`
 #. :doc:`block`
 #. :doc:`beamIntegration`
 #. :doc:`uniaxialMaterial`
@@ -42,6 +43,7 @@ The model or domain in OpenSees is a collection (an aggregation in object-orient
    mass
    region
    reyleigh
+   damping
    block
    beamIntegration
    uniaxialMaterial

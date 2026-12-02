@@ -5,7 +5,8 @@ Diagonal System
 
 This command is used to construct a Diagonal linear system of equation object. This system stores only the diagonal entries of the coefficient matrix, making it extremely memory efficient for problems where off-diagonal coupling can be neglected or lumped into the diagonal. The system is solved by direct inversion of the diagonal entries. The following command is used to construct such a system:
 
-.. function:: system ('Diagonal', <-'lumped'>)
+.. function:: system('Diagonal', <'-lumped'>)
+              system('MPIDiagonal', <'-lumped'>)
 
    **Optional Parameter:**
 

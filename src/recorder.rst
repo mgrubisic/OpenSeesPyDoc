@@ -27,6 +27,9 @@ The following contain information about available ``recorderType``:
 #. :doc:`pvdRecorder`
 #. :doc:`bgpvdRecorder`
 #. :doc:`CollapseRecorder`
+#. :doc:`DriftRecorder`
+#. :doc:`GmshRecorder`
+#. :doc:`MPCORecorder`
 
 .. toctree::
    :maxdepth: 2
@@ -39,3 +42,6 @@ The following contain information about available ``recorderType``:
    pvdRecorder
    bgpvdRecorder
    CollapseRecorder
+   DriftRecorder
+   GmshRecorder
+   MPCORecorder

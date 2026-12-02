@@ -63,6 +63,8 @@ Truss Elements
 
 #. :doc:`trussEle`
 #. :doc:`corotTruss`
+#. :doc:`Truss2`
+#. :doc:`InertiaTruss`
 
 .. toctree::
    :maxdepth: 2
@@ -70,6 +72,8 @@ Truss Elements
 
    trussEle
    corotTruss
+   Truss2
+   InertiaTruss
 
 
 Beam-Column Elements
@@ -87,6 +91,10 @@ Beam-Column Elements
 #. :doc:`SFI_MVLEM`
 #. :doc:`pipe`
 #. :doc:`curvedPipe`
+#. :doc:`dispBeamColumnAsym`
+#. :doc:`mixedBeamColumnAsym`
+#. :doc:`gradientInelasticBeamColumn`
+#. :doc:`MEFI`
 
       
 .. toctree::
@@ -105,6 +113,10 @@ Beam-Column Elements
    SFI_MVLEM
    pipe
    curvedPipe
+   dispBeamColumnAsym
+   mixedBeamColumnAsym
+   gradientInelasticBeamColumn
+   MEFI
 
 
 Joint Elements
@@ -113,6 +125,8 @@ Joint Elements
 #. :doc:`beamColumnJoint`
 #. :doc:`ElasticTubularJoint`
 #. :doc:`Joint2D`
+#. :doc:`Inno3DPnPJoint`
+#. :doc:`LehighJoint2D`
 
 
 .. toctree::
@@ -122,6 +136,8 @@ Joint Elements
    beamColumnJoint
    ElasticTubularJoint
    Joint2D
+   Inno3DPnPJoint
+   LehighJoint2D
 
 Link Elements
 -------------
@@ -154,6 +170,7 @@ Bearing Elements
 #. :doc:`HDR`
 #. :doc:`RJWatsonEqsBearing`
 #. :doc:`FPBearingPTV`
+#. :doc:`TripleFrictionPendulumX`
 
       
 .. toctree::
@@ -174,6 +191,7 @@ Bearing Elements
    HDR
    RJWatsonEqsBearing
    FPBearingPTV
+   TripleFrictionPendulumX
 
 Quadrilateral Elements
 ----------------------
@@ -191,6 +209,7 @@ Quadrilateral Elements
 #. :doc:`SSPquad`
 #. :doc:`MVLEM_3D`
 #. :doc:`SFI_MVLEM_3D`
+#. :doc:`ASDShellQ4`
 
 .. toctree::
    :maxdepth: 2
@@ -208,18 +227,21 @@ Quadrilateral Elements
    SSPquad
    MVLEM_3D
    SFI_MVLEM_3D
+   ASDShellQ4
 
 
 Triangular Elements
 -------------------
 
 #. :doc:`tri31`
+#. :doc:`ASDShellT3`
 
 .. toctree::
    :maxdepth: 2
    :hidden:
 
    tri31
+   ASDShellT3
 
 
 Brick Elements
@@ -245,6 +267,7 @@ Tetrahedron Elements
 --------------------
 
 #. :doc:`FourNodeTetrahedron`
+#. :doc:`TenNodeTetrahedron`
 
       
 .. toctree::
@@ -252,6 +275,7 @@ Tetrahedron Elements
    :hidden:
 
    FourNodeTetrahedron
+   TenNodeTetrahedron
 
 
 UC San Diego u-p element (saturated soil)
@@ -299,6 +323,7 @@ Contact Elements
 #. :doc:`BeamContact2D`
 #. :doc:`BeamContact3D`
 #. :doc:`BeamEndContact3D`
+#. :doc:`zeroLengthContactASDimplex`
 
 
 .. toctree::
@@ -310,6 +335,7 @@ Contact Elements
    BeamContact2D
    BeamContact3D
    BeamEndContact3D
+   zeroLengthContactASDimplex
 
 
 Cable Elements
@@ -346,6 +372,16 @@ Misc.
 #. :doc:`ASI3D8`
 #. :doc:`AV3D4`
 #. :doc:`MasonryPanel`
+#. :doc:`ASDEmbeddedNodeElement`
+#. :doc:`ASDAbsorbingBoundary`
+#. :doc:`PML`
+#. :doc:`RockingBC`
+#. :doc:`E_SFI`
+#. :doc:`E_SFI_MVLEM_3D`
+#. :doc:`FSIFluidBoundaryElement2D`
+#. :doc:`FSIFluidElement2D`
+#. :doc:`FSIInterfaceElement2D`
+#. :doc:`SensitivityElements`
 
 
 .. toctree::
@@ -358,3 +394,13 @@ Misc.
    ASI3D8
    AV3D4
    MasonryPanel
+   ASDEmbeddedNodeElement
+   ASDAbsorbingBoundary
+   PML
+   RockingBC
+   E_SFI
+   E_SFI_MVLEM_3D
+   FSIFluidBoundaryElement2D
+   FSIFluidElement2D
+   FSIInterfaceElement2D
+   SensitivityElements

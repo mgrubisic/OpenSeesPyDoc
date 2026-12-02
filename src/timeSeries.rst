@@ -32,6 +32,8 @@ The following contain information about available ``tsType``:
 #. :doc:`rectTs`
 #. :doc:`pulseTs`
 #. :doc:`pathTs`
+#. :doc:`MPAccTimeSeries`
+#. :doc:`RampTimeSeries`
 
 .. toctree::
    :maxdepth: 2
@@ -44,3 +46,5 @@ The following contain information about available ``tsType``:
    rectTs
    pulseTs
    pathTs
+   MPAccTimeSeries
+   RampTimeSeries

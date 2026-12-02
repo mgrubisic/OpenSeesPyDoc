@@ -9,7 +9,7 @@ A 3D pipe element can be used for piping network similar to :doc:`pipe` for a cu
 The temperature is set through :doc:`setNodeTemperature`.
 
 
-.. function:: element('Pipe', eleTag, *eleNodes, pipeMatTag, pipeSecTag,  xC, yC, zC, <'-Ti'>, <'-T0', T0>, <'-p', p>, <'-tolWall'>, <'-noThermalLoad'>, <'-noPressureLoad'>)
+.. function:: element('CurvedPipe', eleTag, *eleNodes, pipeMatTag, pipeSecTag,  xC, yC, zC, <'-Ti'>, <'-T0', T0>, <'-p', p>, <'-tolWall'>, <'-noThermalLoad'>, <'-noPressureLoad'>)
    :noindex:
 
    ===================================   ============================================================================================================================================================================================================================================================================================================

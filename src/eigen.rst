@@ -4,7 +4,7 @@
  eigen command
 ==================
 
-.. function:: eigen(solver='-genBandArpack', numEigenvalues)
+.. function:: eigen(<type>, <solver>, <'-findLargest'>, numEigenvalues)
 
    Eigen value analysis. Return a list of eigen values.
 
@@ -12,13 +12,15 @@
    numEigenvalues |int|               number of eigenvalues required
    solver |str|                       optional string detailing type of solver: ``'-genBandArpack'``, ``'-fullGenLapack'``, ``'-symmBandLapack'``, or ``'PythonSparse'`` (optional)
    ``config``                         for ``'PythonSparse'`` only: dictionary of solver options; see :ref:`eigenPythonSparse`
+   ``type`` |str|                     type of eigenvalue problem: ``'-generalized'`` (also ``'-frequency'``), K Phi = lambda M Phi, or ``'-standard'``, K Phi = lambda Phi (optional)
+   ``'-findLargest'`` |str|           compute the largest eigenvalues instead of the smallest (optional)
    ================================   ===========================================================================
 
    .. code-block:: python
 
       eigenvalues = ops.eigen(10)
       eigenvalues = ops.eigen('-fullGenLapack', 10)
-      eigenvalues = ops.eigen('standard', '-symmBandLapack', 10)
+      eigenvalues = ops.eigen('-standard', '-symmBandLapack', 10)
 
 .. note::
 

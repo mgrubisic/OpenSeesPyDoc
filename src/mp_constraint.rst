@@ -10,6 +10,7 @@ Create constraints for multiple dofs of multiple nodes.
 #. :doc:`equalDOF_Mixed`
 #. :doc:`rigidDiaphragm`
 #. :doc:`rigidLink`
+#. :doc:`equationConstraint`
 
 
 .. toctree::
@@ -20,3 +21,4 @@ Create constraints for multiple dofs of multiple nodes.
    equalDOF_Mixed
    rigidDiaphragm
    rigidLink
+   equationConstraint

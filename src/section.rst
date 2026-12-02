@@ -44,6 +44,9 @@ The following contain information about available ``secType``:
 #. :doc:`isolatorsection`
 #. :doc:`LayeredShell`
 #. :doc:`pipeSection`
+#. :doc:`ASDCoupledHinge3D`
+#. :doc:`LayeredMembraneSection`
+#. :doc:`ReinforcedConcreteLayeredMembraneSection`
 
 .. toctree::
    :maxdepth: 2
@@ -65,3 +68,6 @@ The following contain information about available ``secType``:
    isolatorsection
    LayeredShell
    pipeSection
+   ASDCoupledHinge3D
+   LayeredMembraneSection
+   ReinforcedConcreteLayeredMembraneSection

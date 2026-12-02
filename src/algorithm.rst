@@ -25,6 +25,7 @@ The following contain information about available ``algoType``:
 #. :doc:`periodicNewton`
 #. :doc:`bfgs`
 #. :doc:`broyden`
+#. :doc:`ExpressNewton`
 
 
 .. toctree::
@@ -41,3 +42,4 @@ The following contain information about available ``algoType``:
    periodicNewton
    bfgs
    broyden
+   ExpressNewton

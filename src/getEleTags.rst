@@ -5,6 +5,7 @@
 =====================
 
 .. function:: getEleTags('-mesh', mtag)
+              getEleTags()
 
    Get all elements in the domain or in a mesh.
 

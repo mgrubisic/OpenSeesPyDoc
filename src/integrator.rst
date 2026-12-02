@@ -53,6 +53,15 @@ Transient integrator objects
 #. :doc:`generalizedAlpha`
 #. :doc:`trbdf2`
 #. :doc:`explicitDifference`
+#. :doc:`AlphaOS`
+#. :doc:`Collocation`
+#. :doc:`ExplicitBathe`
+#. :doc:`ExplicitDifferenceStatic`
+#. :doc:`gimmeMCK`
+#. :doc:`HHTExplicit`
+#. :doc:`HHTGeneralized`
+#. :doc:`TRBDF3`
+#. :doc:`WilsonTheta`
 #. :ref:`PFEM-Integrator`
 
 
@@ -66,5 +75,14 @@ Transient integrator objects
    generalizedAlpha
    trbdf2
    explicitDifference
+   AlphaOS
+   Collocation
+   ExplicitBathe
+   ExplicitDifferenceStatic
+   gimmeMCK
+   HHTExplicit
+   HHTGeneralized
+   TRBDF3
+   WilsonTheta
 
 

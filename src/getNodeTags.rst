@@ -5,6 +5,7 @@
 =====================
 
 .. function:: getNodeTags('-mesh', mtag)
+              getNodeTags()
 
    Get all nodes in the domain or in a mesh.
 

@@ -21,6 +21,7 @@ The following contain information about available ``constraintType``:
 #. :doc:`LagrangeMultipliers`
 #. :doc:`PenaltyMethod`
 #. :doc:`TransformationMethod`
+#. :doc:`Auto`
 
 
 .. toctree::
@@ -31,3 +32,4 @@ The following contain information about available ``constraintType``:
    LagrangeMultipliers
    PenaltyMethod
    TransformationMethod
+   Auto
