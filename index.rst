@@ -66,7 +66,21 @@ A minimum script is shown below:
 | Civil and Construction Engineering
 | Oregon State University
 
-   
+==========================================
+ Documentation used and maintained by
+==========================================
+
+**GRIT Engineering Ltd.**
+(Croatian: *GRIT inženjering d.o.o.*)
+
+| Osijek, Croatia
+
+**Contact person:** Marin Grubišić, MEng, PhD
+
+| E-mail: `marin.grubisic@grit.hr <mailto:marin.grubisic@grit.hr>`_
+| Phone: `+385 95 823 15 75 <tel:+385958231575>`_
+
+
 .. toctree::
    :maxdepth: 1
    :numbered:
