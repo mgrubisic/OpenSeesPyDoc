@@ -8,9 +8,9 @@
 .. admonition:: Documentation maintained by
    :class: note
 
-   **GRIT Engineering Ltd.** (Croatian: *GRIT inženjering d.o.o.*), Osijek, Croatia
+   **GRIT Engineering Ltd.**, Osijek, Croatia
 
-   | Contact person: Prof. **Marin Grubišić**, MEng, PhD
+   | C: Prof. **Marin Grubišić**, MEng, PhD
    | E: `marin.grubisic@grit.hr <mailto:marin.grubisic@grit.hr>`_
    | W: `maringrubisic.com <https://maringrubisic.com>`_
    | L: `linkedin.com/in/mgrubisic <https://www.linkedin.com/in/mgrubisic/>`_
@@ -20,8 +20,8 @@
 
 .. important::
 
-   **openseespy-grit 3.8.6** (``OPS_VERSION 3.8.6-grit``) is an OpenSeesPy build made from the fork
-   `mgrubisic/OpenSees-Master <https://github.com/mgrubisic/OpenSees-Master>`_ (tag `v3.8.6 <https://github.com/mgrubisic/OpenSees-Master/releases/tag/v3.8.6>`_).
+   **openseespy-grit 3.8.7** (``OPS_VERSION 3.8.7-grit``) is an OpenSeesPy build made from the fork
+   `mgrubisic/OpenSees-Master <https://github.com/mgrubisic/OpenSees-Master>`_ (tag `v3.8.7 <https://github.com/mgrubisic/OpenSees-Master/releases/tag/v3.8.7>`_).
 
    * **Platforms:** Windows (x86_64) and Linux (manylinux_2_28, x86_64).
    * **Python:** 3.11, 3.12, 3.13, 3.14 and 3.15.
@@ -31,14 +31,15 @@
 
       pip install -i https://test.pypi.org/simple/ openseespy-grit
 
-   * The package uses the same import name (``openseespy``) as the official ``openseespy`` package, so do not install both in the same environment._
+   * The package uses the same import name (``openseespy``) as the official ``openseespy`` package, so do not install both in the same environment.
+
 
    OpenSeesPy is free for research, education, and internal use. Commercial redistribution of OpenSeesPy, such as, but not limited to, an application or cloud-based service that uses `import openseespy`, requires a license similar to that required for commercial redistribution of OpenSees.exe. 
    Contact `UC Berkeley <https://opensees.github.io/OpenSeesDocumentation/developer/license.html>`_ for commercial licensing details.
 
 .. note::
 
-   Questions including modeling issues and the use of OpenSeesPy,
+   Questions including modelling issues and the use of OpenSeesPy,
    please post on `OpenSeesPy Forum <https://opensees.berkeley.edu/community/viewforum.php?f=12>`_.
 
    You are very welcome to contribute to OpenSeesPy with new command
