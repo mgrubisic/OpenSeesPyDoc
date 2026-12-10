@@ -1,7 +1,7 @@
 .. include:: sub.txt
 
 =============================================================
- ``opensees_stko`` Companion Python Toolkit (Local & HPC)
+ Companion Python Toolkit (Local & HPC)
 =============================================================
 
 The `mgrubisic/OpenSees-Master <https://github.com/mgrubisic/OpenSees-Master>`_ repository includes the pure-Python package ``opensees-stko`` under ``python_tools/`` (zero ``PyMpc`` / STKO dependency, serial and MPI-safe for both workstations and HPC clusters), plus PEP 561 IDE type stubs (``openseespy-stubs``).
