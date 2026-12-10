@@ -8,7 +8,7 @@
 .. admonition:: Documentation maintained by
    :class: note
 
-   **GRIT Engineering Ltd.**, Osijek, Croatia
+   **GRIT Engineering**, Osijek, Croatia
 
    | C: Prof. **Marin Grubišić**, MEng, PhD
    | E: `marin.grubisic@grit.hr <mailto:marin.grubisic@grit.hr>`_
