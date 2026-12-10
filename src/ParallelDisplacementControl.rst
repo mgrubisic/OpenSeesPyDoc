@@ -25,6 +25,10 @@
 
    Use this command only for parallel model.
 
+.. note::
+
+   In OpenSeesPy-MP (``_PARALLEL_INTERPRETERS``), always use ``ParallelDisplacementControl`` (and **not** ``DistributedDisplacementControl``, which belongs to ``_PARALLEL_PROCESSING`` / OpenSeesSP). The :doc:`opensees_stko` helper ``AdaptiveDisplacementControl`` selects ``ParallelDisplacementControl`` automatically when ``ops.getNP() > 1``.
+
 .. warning::
 
    Don't use this command if model is not parallel, for example,

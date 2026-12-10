@@ -7,6 +7,7 @@
 #. :doc:`compilewin`
 #. :doc:`compilemac`
 #. :doc:`compileqt`
+#. :doc:`compilehpc`
 
 
 .. toctree::
@@ -16,5 +17,6 @@
    compilewin
    compilemac
    compileqt
+   compilehpc
 
 

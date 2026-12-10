@@ -19,3 +19,11 @@
      #. If multiple nodes are constrained, make sure that the retained node is not constrained in any other constraint.
 
    And remember if a node is constrained to multiple nodes in your model it probably means you have messed up.
+
+.. warning::
+
+   **Chained multi-point constraints (OpenSees Issue `#1443 <https://github.com/OpenSees/OpenSees/issues/1443>`__):**
+   ``TransformationConstraintHandler::doneNumberingDOF()`` resolves constrained DOF equation IDs in a **single pass** in ascending node-tag order. If multi-point constraints are chained (e.g. ``nodeA -> nodeB -> nodeC`` via ``equalDOF`` or ``rigidLink``) and ``nodeC < nodeB``, ``nodeC`` reads ``ID = -1`` before ``nodeB`` is updated and is never revisited — **silently excluding ``nodeC``'s mass and stiffness from global assembly** with no warning.
+
+   * **Preferred fix:** connect all secondary nodes directly to a single root retained node (star topology: ``nodeA -> nodeB`` and ``nodeA -> nodeC``).
+   * **When chaining is unavoidable:** use :doc:`Auto` (``ops.constraints('Auto', '-autoPenalty', 6.0)``) or :doc:`PenaltyMethod` / :doc:`LagrangeMultipliers`.

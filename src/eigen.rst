@@ -26,7 +26,8 @@
 
    #. The eigenvectors are stored at the nodes and can be printed out using a Node Recorder, the nodeEigenvector command, or the Print command.
    #. The default eigensolver is able to solve only for N-1 eigenvalues, where N is the number of inertial DOFs. When running into this limitation the -fullGenLapack solver can be used instead of the default Arpack solver.
-   #. The -fullGenLapack option is VERY SLOW for moderate to large models
+   #. The -fullGenLapack option is VERY SLOW for moderate to large models.
+   #. **Do not use ``-fullGenLapack`` or ``-symmBandLapack`` with :doc:`Auto` or :doc:`PenaltyMethod` multi-point constraints:** ``PenaltyMP_FE::getTangent()`` adds penalty terms to both :math:`\mathbf{K}` and :math:`\mathbf{M}`, creating spurious eigenvalues at :math:`\lambda \approx 1.0` (:math:`T \approx 6.2832\text{ s}`). Always use the default solver ``ops.eigen(numEigenvalues)`` (``-genBandArpack``) when ``Auto`` or ``Penalty`` constraints are active, and call ``ops.constraints(...)`` *before* ``ops.eigen(...)``.
 
 .. _eigenPythonSparse:
 

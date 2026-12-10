@@ -4,7 +4,7 @@
  MPCO Recorder
 ===============
 
-.. function:: recorder('mpco', fileName, '-N', *nResps, '-E', *eResps, '-NS', nsResp1, param1, ..., '-R', regionTag, '-T', 'dt', deltaT)
+.. function:: recorder('mpco', fileName, '-N', *nResps, '-E', *eResps, '-NS', nsResp1, param1, ..., '-R', regionTag, '-T', 'dt', deltaT, '-sync')
    :noindex:
 
    This command is used to construct an MPCO recorder, a *whole model* recorder that records the response of nodes and elements at every (or some) converged steps in an `HDF5 <https://www.hdfgroup.org/solutions/hdf5/>`_ database. HDF5 (**Hierarchical Data Format**) is designed to store and organize large amounts of data. It was originally developed at the U.S. National Center for Supercomputing Applications, and is now supported by The HDF Group.
@@ -18,10 +18,11 @@
    ``fileName`` |str|                          name of the file to which output is sent
    ``nResp1 nResp2 ...`` |str|                 node responses to record (see note 3)
    ``eResp1 eResp2 ...`` |str|                 element responses to record (see note 5)
-   ``nsResp1 param1 ...`` |string| |integer|   node sensitivity responses to record, each followed by the tag of its sensitivity parameter (see note 4)
+   ``nsResp1 param1 ...`` |str| |int|          node sensitivity responses to record, each followed by the tag of its sensitivity parameter (see note 4)
    ``regionTag`` |int|                         record only the nodes and elements of this :doc:`region` (optional: default = the whole model). **-R** can be given more than once to record several regions
    ``deltaT`` |float|                          record only when at least this much time has passed since the last record (optional: default = record every step)
    ``numSteps`` |int|                          record every **numSteps** steps (optional: default = record every step)
+   ``'-sync'`` |str|                           **(Parallel OpenSeesPy-MP / ``_PARALLEL_INTERPRETERS``)** opt-in flag that synchronizes ``MODEL_STAGE[k]`` creation across all MPI ranks via ``MPI_Allreduce`` whenever ``domainChange()``, ``wipeAnalysis()``, or element removal occurs asymmetrically across partitions (optional; available in ``mgrubisic/OpenSees-Master``, upstream PR `#1876 <https://github.com/OpenSees/OpenSees/pull/1876>`__)
    =========================================   ============================================================================================================================================================
 
 .. note::
@@ -109,5 +110,26 @@ As Example 2, but recording a step only if at least **0.01** seconds have passed
                 '-E', 'force', 'section.force', 'section.fiber.stress',
                 '-R', 1,
                 '-T', 'dt', 0.01)
+
+   #. **ASCII-only file paths:** HDF5 cannot open paths containing non-ASCII (Unicode) characters; always use plain ASCII paths for ``fileName``.
+   #. **Parallel OpenSeesPy-MP usage:** give every MPI rank its own file name (e.g. ``f'results/model.part-{ops.getPID()}.mpco'``), pass ``'-sync'`` when running multi-stage analyses or models with ``remove`` / ``domainChange()``, and write outputs to parallel scratch storage (e.g. ``/lustre`` or ``/beegfs``) rather than ``/home``. When post-processing multi-part ``.mpco`` files with ``h5py`` (or :doc:`opensees_stko` ``MPCOReader``), average kinematic quantities (displacements, velocities, accelerations) and sum force/reaction quantities on shared partition-boundary nodes.
+
+Example
+^^^^^^^
+
+Parallel OpenSeesPy-MP example (with per-rank partition file and ``'-sync'``):
+
+.. code-block:: python
+
+   pid = ops.getPID()
+   np_ = ops.getNP()
+   fname = f'results/building.part-{pid}.mpco' if np_ > 1 else 'results/building.mpco'
+   sync_args = ['-sync'] if np_ > 1 else []
+
+   ops.recorder('mpco', fname,
+                '-N', 'displacement', 'acceleration', 'reactionForce',
+                '-E', 'localForce', 'section.force',
+                '-T', 'dt', 0.02,
+                *sync_args)
 
 Code Developed by: **Massimo Petracca** at ASDEA Software, Italy.

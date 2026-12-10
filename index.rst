@@ -88,6 +88,7 @@ A minimum script is shown below:
    src/senscmds
    src/reliabilitycmds
    src/parallelcmds
+   src/opensees_stko
    src/preprocessing
    src/postprocessing
    src/examples

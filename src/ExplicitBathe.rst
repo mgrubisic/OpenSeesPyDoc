@@ -4,9 +4,14 @@
  ExplicitBathe Integrator
 ==========================
 
-.. warning::
+.. note::
 
-   **Availability in the OpenSeesPy build 3.8.6 (openseespy-grit):** in the source code of version 3.8.6 the ``ExplicitBathe`` integrator is registered only in the Tcl interpreter (``SRC/tcl/commands.cpp``); it is not yet registered in the Python interpreter (``OPS_Integrator()`` in ``SRC/interpreter/OpenSeesCommands.cpp``), so ``ops.integrator('ExplicitBathe', ...)`` reports an unknown integrator type until Python registration is added in a future build. All other integrators documented in this manual are available in Python in 3.8.6. The syntax below is the documented one.
+   **Availability in OpenSeesPy (``mgrubisic/OpenSees-Master`` / ``openseespy-grit`` > 3.8.6):**
+   In version 3.8.6, ``ExplicitBathe`` was registered only in the Tcl interpreter.
+   In ``mgrubisic/OpenSees-Master`` (upstream PR `#1880 <https://github.com/OpenSees/OpenSees/pull/1880>`__),
+   ``ExplicitBathe`` is registered in the Python interpreter with full support for all
+   four call signatures (including the numeric ``flag`` argument and ``'-lnvd'``), and
+   per-step ``max acceleration`` debug output has been removed.
 
 .. function:: integrator('ExplicitBathe', p, flag, '-lnvd', alphaLnvd)
    :noindex:
@@ -49,11 +54,31 @@ The method offers enhanced stability compared to standard central difference, wi
 Example
 ^^^^^^^
 
-The following example creates an ExplicitBathe integrator with :math:`p` = **0.54**.
+The following example creates an ExplicitBathe integrator with :math:`p` = **0.54**,
+with optional critical time-step computation (``flag = 1``) and local non-viscous damping
+(``'-lnvd'``), and shows how it pairs with :doc:`MPIDiagonal` in parallel OpenSeesPy-MP:
 
 .. code-block:: python
 
+   # Basic form
    ops.integrator('ExplicitBathe', 0.54)
+
+   # With critical time-step check (flag = 1)
+   ops.integrator('ExplicitBathe', 0.54, 1)
+
+   # With local non-viscous damping (-lnvd)
+   ops.integrator('ExplicitBathe', 0.54, '-lnvd', 0.05)
+
+   # Full form (flag = 1 and -lnvd)
+   ops.integrator('ExplicitBathe', 0.54, 1, '-lnvd', 0.05)
+
+   # Typical parallel explicit setup (OpenSeesPy-MP)
+   ops.constraints('Transformation')
+   ops.numberer('ParallelRCM')
+   ops.system('MPIDiagonal')
+   ops.algorithm('Linear')
+   ops.integrator('ExplicitBathe', 0.54)
+   ops.analysis('Transient')
 
 .. [Noh2013] Noh, G., & Bathe, K.J. (2013). "An explicit time integration scheme for the analysis of wave propagations." Computers & Structures, 129, 178-193.
 

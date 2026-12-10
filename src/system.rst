@@ -24,6 +24,7 @@ The following contain information about available ``systemType``:
 #. :doc:`FullGeneral`
 #. :doc:`SparseSYM`
 #. :doc:`Diagonal`
+#. :doc:`MPIDiagonal`
 #. :ref:`PFEM-System`
 #. :doc:`Mumps`
 #. :doc:`PythonSparse`
@@ -41,6 +42,7 @@ The following contain information about available ``systemType``:
    FullGeneral
    SparseSYM
    Diagonal
+   MPIDiagonal
    Mumps
    PythonSparse
 

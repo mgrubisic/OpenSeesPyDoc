@@ -30,14 +30,18 @@ Inside the script, OpenSeesPy is still imported as
 
   import openseespy.opensees as ops
 
-Common problems:
+Common problems and parallel best practices:
 
-#. Unmatch send/recv will cause deadlock.
-#. Writing to the same files at the same from different processors will cause race conditions.
-#. Poor model decomposition will cause load imbalance problem.
+#. Unmatched ``send`` / ``recv`` will cause deadlock.
+#. Writing to the same files at the same time from different processors will cause race conditions: guard directory creation, logging, and summary output with ``if ops.getPID() == 0:``, and give every rank a unique :doc:`MPCORecorder` file (e.g. ``model.part-<pid>.mpco``) with the ``'-sync'`` flag.
+#. Poor model decomposition will cause load imbalance: tune :doc:`partition` with ``'-ufactor'`` if needed.
+#. For implicit analyses use :doc:`Mumps` with :doc:`ParallelRCMNumberer` (and hybrid MPI × OpenMP); for explicit dynamic analyses use :doc:`MPIDiagonal` with :doc:`ExplicitBathe` or :doc:`explicitDifference` in pure-MPI mode (``OMP_NUM_THREADS=1``).
+#. For static displacement control in OpenSeesPy-MP (``_PARALLEL_INTERPRETERS``), always use :doc:`ParallelDisplacementControl` (not ``DistributedDisplacementControl``).
+#. In ``mgrubisic/OpenSees-Master`` (upstream PR `#1879 <https://github.com/OpenSees/OpenSees/pull/1879>`__), ``MPI_MachineBroker`` guards ``MPI_Finalized()`` so Python scripts combining ``openseespy.opensees`` with ``mpi4py`` exit cleanly without aborting.
+#. On shared partition-boundary nodes, average kinematic results (``nodeDisp``, ``nodeVel``, ``nodeAccel``) and sum force/reaction results (``nodeReaction``) across owning ranks — handled automatically by the :doc:`opensees_stko` toolkit.
 
 
-Following are commands related to parallel computing:
+Following are commands and guides related to parallel computing:
 
 #. :doc:`getPID`
 #. :doc:`getNP`
@@ -50,8 +54,12 @@ Following are commands related to parallel computing:
 #. :doc:`ParallelPlainNumberer`
 #. :doc:`ParallelRCMNumberer`
 #. :doc:`Mumps`
+#. :doc:`MPIDiagonal`
 #. :doc:`ParallelDisplacementControl`
 #. :doc:`partition`
+#. :doc:`MPCORecorder`
+#. :doc:`compilehpc`
+#. :doc:`opensees_stko`
 
 
 
