@@ -5,7 +5,7 @@
 
 .. include:: src/sub.txt
 
-.. admonition:: Documentation maintained by
+.. admonition:: Code and documentation maintained by
    :class: note
 
    **GRIT Engineering**, Osijek, Croatia
