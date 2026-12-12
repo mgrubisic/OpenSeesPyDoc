@@ -4,18 +4,18 @@
   Change Log
 ==============
 
-* **Unreleased** (changes from 3/19/2026 to 12/10/2026)
+* **Unreleased** (changes from 3/19/2026 to 12/12/2026)
 
   * ``mgrubisic/OpenSees-Master`` HPC parallel & Python updates:
 
     * Add CMake option ``-DOPS_PARALLEL_PYTHON=ON`` to compile parallel ``OpenSeesPy`` (``_PARALLEL_INTERPRETERS``: MPI + METIS 5 + MUMPS + ScaLAPACK + HDF5), with turnkey build and PBS templates for Srce Supek (HPE Cray EX2500, Cray MPICH + Slingshot 200 Gbps, Zen 3 ``ARCH_FLAGS``, optional ``USE_MKL=1``) and Srce Padobran (OpenMPI + OpenBLAS/ScaLAPACK, optional ``USE_MKL=1``); see :doc:`compilehpc`
-    * :doc:`MPCORecorder`: add opt-in ``'-sync'`` flag to synchronize ``MODEL_STAGE[k]`` indices across MPI ranks under ``_PARALLEL_INTERPRETERS`` (`#1876 <https://github.com/OpenSees/OpenSees/pull/1876>`__)
-    * :doc:`Mumps`: fix ``OPS_MumpsSolver()`` argument-count guard and sequential ``MumpsSOE`` construction (`#1877 <https://github.com/OpenSees/OpenSees/pull/1877>`__)
+    * :doc:`MPCORecorder`: add opt-in ``'-sync'`` flag to synchronize ``MODEL_STAGE[k]`` indices across MPI ranks under ``_PARALLEL_INTERPRETERS`` (`#1876 <https://github.com/OpenSees/OpenSees/pull/1876>`__, merged upstream)
+    * :doc:`Mumps`: fix ``OPS_MumpsSolver()`` argument-count guard and sequential ``MumpsSOE`` construction (`#1877 <https://github.com/OpenSees/OpenSees/pull/1877>`__, merged upstream)
     * :doc:`partition`: fix ``'-ufactor'`` assignment and add 32-bit METIS ``idx_t`` ``static_assert`` (`#1878 <https://github.com/OpenSees/OpenSees/pull/1878>`__)
     * ``MPI_MachineBroker``: guard ``MPI_Finalized()`` for clean Python exit alongside ``mpi4py`` (`#1879 <https://github.com/OpenSees/OpenSees/pull/1879>`__)
-    * :doc:`ExplicitBathe`: register integrator in the Python interpreter, fix ``OPS_GetString()`` sentinel handling for the numeric ``flag`` option, and remove per-step ``max acceleration`` debug output (`#1880 <https://github.com/OpenSees/OpenSees/pull/1880>`__)
+    * :doc:`ExplicitBathe`: register integrator in the Python interpreter, parse numeric ``flag`` via ``OPS_GetIntInput()`` first (without checking sentinel strings), and remove per-step ``max acceleration`` debug output (`#1880 <https://github.com/OpenSees/OpenSees/pull/1880>`__)
     * CI: fix Windows CMake workflow workspace path expansion (`#1881 <https://github.com/OpenSees/OpenSees/pull/1881>`__)
-    * Add pure-Python companion package ``python_tools/opensees_stko`` (adaptive Transient/DisplacementControl/LoadControl solvers with TikZ flowcharts, incremental ``.ebal`` energy balance tracker & reader, integrated ``STKOEdpMonitor`` + ``EdpObserver`` for Code/IDA/MSA suites, validated ``MPCORecorder`` builder + pure ``h5py`` ``MPCOReader``, MPI-safe ``MonitorManager``, ``SafeModel`` wrapper, and PEP 561 ``openseespy-stubs``); see :doc:`opensees_stko`
+    * Add companion package ``python_tools/opensees_stko`` (adaptive Transient/DisplacementControl/LoadControl solvers with TikZ flowcharts, incremental ``.ebal`` energy balance tracker & reader, integrated ``STKOEdpMonitor`` + ``EdpObserver`` for Code/IDA/MSA suites, validated ``MPCORecorder`` builder + 3-level fast post-processing stack [Level 1 ``mmap``/parallel ``MPCOReader``, Level 2 ``stko-mpco-export`` Parquet ETL + Polars (Rust) lazy analytics, Level 3 native Rust ``mpco_fast`` PyO3 backend with low-RAM streaming envelopes], MPI-safe ``MonitorManager``, ``SafeModel`` wrapper, and PEP 561 ``openseespy-stubs``); see :doc:`opensees_stko`
   * Documentation: add :doc:`MPIDiagonal`, :doc:`compilehpc`, and :doc:`opensees_stko`; update :doc:`MPCORecorder`, :doc:`ExplicitBathe`, :doc:`Mumps`, :doc:`partition`, :doc:`ParallelDisplacementControl`, :doc:`TransformationMethod`, :doc:`Auto`, :doc:`eigen`, and :doc:`parallelcmds`
   * Documentation: add the Python pages of the official OpenSees documentation that were missing here, namely ``ASDPlasticMaterial3D`` (with the yield function, plastic flow, elasticity and hardening pages), ``NDTest`` and its examples, ``ShallowFoundationGen``, ``ModElasticBeam3d``, the material testing commands (``testUniaxialMaterial``, ``setStrain``, ``getStress``, ...) and ``FAM_CS`` (Tcl only, the Python variant will be available soon), together with the figures of all the pages
   * Add FAM_CS nD material, Tcl interpreter only (`#1767 <https://github.com/OpenSees/OpenSees/pull/1767>`__)

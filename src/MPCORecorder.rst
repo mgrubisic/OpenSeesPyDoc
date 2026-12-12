@@ -113,6 +113,7 @@ As Example 2, but recording a step only if at least **0.01** seconds have passed
 
    #. **ASCII-only file paths:** HDF5 cannot open paths containing non-ASCII (Unicode) characters; always use plain ASCII paths for ``fileName``.
    #. **Parallel OpenSeesPy-MP usage:** give every MPI rank its own file name (e.g. ``f'results/model.part-{ops.getPID()}.mpco'``), pass ``'-sync'`` when running multi-stage analyses or models with ``remove`` / ``domainChange()``, and write outputs to parallel scratch storage (e.g. ``/lustre`` or ``/beegfs``) rather than ``/home``. When post-processing multi-part ``.mpco`` files with ``h5py`` (or :doc:`opensees_stko` ``MPCOReader``), average kinematic quantities (displacements, velocities, accelerations) and sum force/reaction quantities on shared partition-boundary nodes.
+   #. **High-speed post-processing for large HPC models & IDA/MSA suites:** Because standard OpenSees ``MPCORecorder`` stores every ``STEP_i`` as contiguous, uncompressed ``H5T_IEEE_F64LE`` bytes, :doc:`opensees_stko` provides a 3-level accelerator stack: (1) zero-copy ``mmap`` row-selective ``MPCOReader`` + vectorized IDR/energy/envelope helpers (``mpco.py``), (2) parallel ``MPCO -> ZSTD Parquet`` ETL (``stko-mpco-export``) + **Polars (Rust)** lazy/streaming multi-record analytics (``mpco_polars.py``), and (3) an optional native **Rust + PyO3** backend (``mpco_fast``) with low-RAM streaming all-node envelopes (``reader.get_nodal_envelopes()``).
 
 Example
 ^^^^^^^

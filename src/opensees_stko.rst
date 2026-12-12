@@ -12,9 +12,13 @@ Installation
 .. code-block:: bash
 
    pip install -e python_tools
-   # Optional extras for HDF5 MPCO reading, headless plotting, and MPI:
-   pip install -e "python_tools[hdf5,plot]"
+   # Recommended: Level-1 mmap reader + Level-2 Parquet / Polars (Rust) + plotting:
+   pip install -e "python_tools[fast,plot]"
    pip install -e "python_tools[all]"
+   # Optional Level-3 native Rust (PyO3 + memmap2 + rayon) accelerator:
+   pip install maturin && pip install --no-deps --no-build-isolation python_tools/mpco_fast
+   # On HPC clusters (Srce Supek / Padobran):
+   bash hpc/build_mpco_fast.sh
 
 Installing ``python_tools`` also installs ``openseespy-stubs`` (PEP 561 ``.pyi`` stubs) into ``site-packages``, enabling IDE autocomplete and static type checking for ``import openseespy.opensees as ops`` (including parallel OpenSeesPy-MP commands) in VS Code (Pylance), PyCharm, and mypy.
 
@@ -69,12 +73,18 @@ Pure-Python translations of ASDEA STKO's adaptive convergence templates enhanced
   * Headless HPC CLI: ``stko-edp-aggregate <suite_dir> --edp IDR --collapse-drift 0.10 --plot ida.png``.
   * Standalone desktop live GUI: ``python -m opensees_stko.edp_monitor <suite_dir>``.
 
-4. ``MPCORecorder`` Builder / HDF5 Reader & MPI Monitor (``mpco``, ``monitor``)
---------------------------------------------------------------------------------
+4. ``MPCORecorder`` Builder, 3-Level Fast Post-Processing & MPI Monitor (``mpco``, ``mpco_polars``, ``mpco_fast``, ``monitor``)
+---------------------------------------------------------------------------------------------------------------------------------
 
 * ``MPCORecorderConfig`` & ``add_mpco_recorder`` — validates ASCII-only HDF5 paths and ``-N`` / ``-E`` / ``-T`` / ``-R`` keywords, automatically formats ``<base>.part-<pid>.mpco`` and appends ``'-sync'`` when ``ops.getNP() > 1``.
-* ``MPCOReader`` — pure-Python ``h5py`` reader for single or multi-partition ``.part-*.mpco`` databases with automatic partition-boundary reduction (``AVG`` for kinematics, ``SUM`` for forces/reactions).
+* **Level 1 (``opensees_stko.mpco``)** — high-performance ``MPCOReader`` for single or multi-partition ``.part-*.mpco`` databases using low-level ``h5py.h5d``/``h5a`` scanning, zero-copy ``mmap`` row-selective reads via ``H5Dget_offset`` (with sorted-hyperslab fallback for compressed ASDEA files), multi-process partition parallelism (``workers="auto"``), automatic partition-boundary reduction (``AVG`` for kinematics, ``SUM`` for forces/reactions), element result extraction (``element_headers()``, ``get_element_history()``), and vectorized ``compute_interstory_drift``, ``compute_hysteretic_energy``, ``compute_envelopes``, and ``compute_base_shear``.
+* **Level 2 (``opensees_stko.mpco_polars``, CLI ``stko-mpco-export``)** — lock-free parallel ``MPCO -> ZSTD Parquet`` ETL for single runs (``export_mpco_to_parquet``) and multi-record IDA/MSA suites of 10–500+ ground motions (``export_suite_to_parquet``, ``discover_suite_runs``, ``skip_existing=True``, optional ``float32``), paired with **Polars (Rust)** lazy/streaming analytics (``MPCOParquetAnalytics``, ``compute_drifts_polars``, ``compute_hysteretic_energy_polars``, ``join_and_compute_hysteretic_energy_polars``, ``compute_envelopes_polars``, and ``compute_ida_summary_polars``).
+* **Level 3 (``python_tools/mpco_fast/``, Rust + PyO3 + ``memmap2`` + ``rayon``)** — optional native Rust ``abi3-py39`` backend automatically detected by ``MPCOReader(..., backend="auto")`` (``HAS_RUST_BACKEND``, ``mpco_fast_info()``): reusable ``MappedFile`` handles, GIL-free parallel multi-partition reads, **low-RAM streaming all-node envelopes** (``reader.get_nodal_envelopes()`` without materializing the full ``(n_steps, n_nodes, n_comp)`` tensor), and parallel 3D hysteretic energy & inter-story drift kernels.
 * ``MonitorManager`` (``PlotMonitor``, ``StatisticsMonitor``, ``TimingMonitor``) — writes STKO-compatible ``.plt``, ``STKO_monitor_statistics.stats``, and ``STKO_time_monitor.tim`` files on rank 0 with MPI boundary ``SUM`` / ``AVG`` aggregation.
+
+.. note::
+
+   **Choosing between Levels 1, 2, and 3:** When ``mpco_fast`` is installed, ``MPCOReader(..., backend="auto")`` activates Level 3 automatically for direct ``.mpco`` reads, streaming all-node envelopes, and speeding up ``MPCO -> Parquet`` export. For multi-record IDA/MSA suites (tens or hundreds of ground motions), combine Level 3 + Level 2: export selected nodes/elements/drifts once on HPC with ``stko-mpco-export`` (shrinking multi-GB ``.mpco`` archives to compact ZSTD Parquet files), then run interactive lazy/streaming queries in Polars (Rust) in milliseconds. See ``hpc/MPCO_FAST_POSTPROCESSING.md`` in ``mgrubisic/OpenSees-Master`` for full examples, PBS/SLURM scripts, and benchmarks.
 
 5. Drop-in Safety Wrapper (``opensees_stko.safe_ops.SafeModel``)
 ----------------------------------------------------------------
