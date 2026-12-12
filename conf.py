@@ -113,6 +113,9 @@ html_theme_options = {
     'prev_next_buttons_location': 'bottom',
 }
 
+# Base URL for canonical <link> tags and SEO / Google Search Console
+html_baseurl = 'https://opensees.grit.hr/'
+
 # Add any paths that contain custom static files (such as style sheets) here,
 # relative to this directory. They are copied after the builtin static files,
 # so a file named "default.css" will overwrite the builtin "default.css".

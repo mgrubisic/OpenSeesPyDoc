@@ -44,6 +44,38 @@ jobs:
           sphinx-build -b html --keep-going -w sphinx-warnings.log . _build/html || true
           test -f _build/html/index.html
           touch _build/html/.nojekyll
+          # Generate sitemap.xml and robots.txt for Google Search Console indexing
+          python - << 'PYEOF'
+          import datetime, os
+          from xml.sax.saxutils import escape
+
+          root = "_build/html"
+          base = "https://opensees.grit.hr/"
+          today = datetime.date.today().isoformat()
+          skip = {"genindex.html", "search.html", "py-modindex.html", "404.html"}
+          urls = []
+          for dirpath, dirnames, filenames in os.walk(root):
+              dirnames[:] = sorted(d for d in dirnames if not d.startswith("_") and not d.startswith("."))
+              for fn in sorted(filenames):
+                  if not fn.endswith(".html") or fn in skip:
+                      continue
+                  rel = os.path.relpath(os.path.join(dirpath, fn), root).replace(os.sep, "/")
+                  loc = base if rel == "index.html" else f"{base}{rel}"
+                  urls.append(loc)
+
+          lines = [
+              '<?xml version="1.0" encoding="UTF-8"?>',
+              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+          ]
+          for loc in sorted(set(urls)):
+              lines.append(f"  <url><loc>{escape(loc)}</loc><lastmod>{today}</lastmod></url>")
+          lines.append("</urlset>\n")
+          with open(os.path.join(root, "sitemap.xml"), "w", encoding="utf-8") as fh:
+              fh.write("\n".join(lines))
+          with open(os.path.join(root, "robots.txt"), "w", encoding="utf-8") as fh:
+              fh.write(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n")
+          print(f"Generated sitemap.xml with {len(urls)} URLs and robots.txt")
+          PYEOF
           {
             echo "### Sphinx warnings"
             echo '```'
