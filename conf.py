@@ -24,7 +24,19 @@ import os
 import sys
 sys.path.insert(0, os.path.abspath('./src/ops_vis'))
 
-import sphinx_rtd_theme
+# Theme switch: set DEFAULT_DOCS_THEME to 'shibuya' (modern) or 'rtd' (classic
+# Read the Docs). Can also be overridden per build via the DOCS_THEME env var:
+#   DOCS_THEME=shibuya sphinx-build -b html . _build/shibuya
+#   DOCS_THEME=rtd     sphinx-build -b html . _build/rtd
+DEFAULT_DOCS_THEME = 'shibuya'
+DOCS_THEME = os.environ.get('DOCS_THEME', DEFAULT_DOCS_THEME).strip().lower()
+if DOCS_THEME not in ('shibuya', 'rtd'):
+    raise ValueError(
+        f"Unsupported DOCS_THEME={DOCS_THEME!r}; expected 'shibuya' or 'rtd'."
+    )
+
+if DOCS_THEME == 'rtd':
+    import sphinx_rtd_theme
 
 # -- General configuration ------------------------------------------------
 
@@ -87,31 +99,15 @@ exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store', 'readme.rst',
                     'src/linux.rst', 'src/windows.rst','src/collaboration.rst']
 
 # The name of the Pygments (syntax highlighting) style to use.
-pygments_style = 'sphinx'
+# Shibuya automatically pairs github-light-default / github-dark-default when
+# pygments_style is left as None; classic RTD uses 'sphinx'.
+pygments_style = None if DOCS_THEME == 'shibuya' else 'sphinx'
 
 # If true, `todo` and `todoList` produce output, else they produce nothing.
 todo_include_todos = True
 
 
 # -- Options for HTML output ----------------------------------------------
-
-# The theme to use for HTML and HTML Help pages.  See the documentation for
-# a list of builtin themes.
-#
-html_theme = 'sphinx_rtd_theme'
-html_theme_path = [sphinx_rtd_theme.get_html_theme_path()]
-
-# Theme options are theme-specific and customize the look and feel of a theme
-# further.  For a list of options available for each theme, see the
-# documentation.
-#
-html_theme_options = {
-    'sticky_navigation': False,
-    'collapse_navigation': False,
-    'display_version': True,
-    'navigation_depth': 4,
-    'prev_next_buttons_location': 'bottom',
-}
 
 # Base URL for canonical <link> tags and SEO / Google Search Console
 html_baseurl = 'https://opensees.grit.hr/'
@@ -121,20 +117,61 @@ html_baseurl = 'https://opensees.grit.hr/'
 # so a file named "default.css" will overwrite the builtin "default.css".
 html_static_path = ['_static']
 
-# Custom sidebar templates, must be a dictionary that maps document names
-# to template names.
-#
-# This is required for the alabaster theme
-# refs: http://alabaster.readthedocs.io/en/latest/installation.html#sidebars
-html_sidebars = {
-    '**': [
-        'about.html',
-        'navigation.html',
-        'relations.html',  # needs 'show_related': True theme option to display
-        'searchbox.html',
-        'donate.html',
-    ]
-}
+if DOCS_THEME == 'shibuya':
+    html_theme = 'shibuya'
+    html_theme_options = {
+        'accent_color': 'indigo',
+        'color_mode': 'light',
+        'page_layout': 'default',
+        'dark_code': False,
+        'globaltoc_expand_depth': 1,
+        'toctree_collapse': True,
+        'toctree_maxdepth': 4,
+        'toctree_titles_only': True,
+        'toctree_includehidden': True,
+        'github_url': 'https://github.com/mgrubisic/OpenSeesPyDoc',
+        'open_in_chatgpt': True,
+        'open_in_claude': True,
+        'open_in_perplexity': True,
+    }
+    html_sidebars = {
+        '**': [
+            'sidebars/localtoc.html',
+            'sidebars/repo-stats.html',
+            'sidebars/edit-this-page.html',
+        ]
+    }
+    html_context = {
+        'source_type': 'github',
+        'source_user': 'mgrubisic',
+        'source_repo': 'OpenSeesPyDoc',
+        'source_version': 'master',
+        'source_docs_path': '/',
+        'is_shibuya': True,
+    }
+    html_css_files = ['shibuya-custom.css']
+else:
+    html_theme = 'sphinx_rtd_theme'
+    html_theme_path = [sphinx_rtd_theme.get_html_theme_path()]
+    html_theme_options = {
+        'sticky_navigation': False,
+        'collapse_navigation': False,
+        'display_version': True,
+        'navigation_depth': 4,
+        'prev_next_buttons_location': 'bottom',
+    }
+    html_sidebars = {
+        '**': [
+            'about.html',
+            'navigation.html',
+            'relations.html',  # needs 'show_related': True theme option to display
+            'searchbox.html',
+            'donate.html',
+        ]
+    }
+    html_context = {
+        'is_shibuya': False,
+    }
 
 
 # -- Options for HTMLHelp output ------------------------------------------

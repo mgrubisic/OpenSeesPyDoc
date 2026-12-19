@@ -3,4 +3,5 @@ numpy
 matplotlib
 sphinx
 sphinx_rtd_theme
+shibuya
 readthedocs-sphinx-search

@@ -1,3 +1,5 @@
+:hide_ai_links: true
+
 .. OpenSeesPy documentation master file, created by
    sphinx-quickstart on Tue Sep 26 12:56:27 2017.
    You can adapt this file completely to your liking, but it should at least
@@ -101,4 +103,6 @@ A minimum script is shown below:
 
 .. raw:: html
 
-   <script type='text/javascript' id='clustrmaps' src='//cdn.clustrmaps.com/map_v2.js?cl=ffffff&w=70&t=n&d=SKQBbxa32RopNU9415W5PDNgdO0XjXnxv2wJdeH0CHw'></script>
+   <div class="clustrmaps-widget">
+     <script type="text/javascript" id="clustrmaps" src="https://cdn.clustrmaps.com/map_v2.js?cl=ffffff&w=70&t=n&d=SKQBbxa32RopNU9415W5PDNgdO0XjXnxv2wJdeH0CHw"></script>
+   </div>
