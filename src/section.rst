@@ -30,7 +30,9 @@ For example,
 The following contain information about available ``secType``:
 
 #. :doc:`elasticSection`
+#. :doc:`ElasticFrame`
 #. :doc:`fibersection`
+#. :doc:`FrameFiber`
 #. :doc:`ndfiber`
 #. :doc:`wfsection2d`
 #. :doc:`rcsection2d`
@@ -53,7 +55,9 @@ The following contain information about available ``secType``:
    :hidden:
 
    elasticSection
+   ElasticFrame
    fibersection
+   FrameFiber
    fiberThermalsection
    ndfiber
    wfsection2d

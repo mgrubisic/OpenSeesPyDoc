@@ -19,7 +19,7 @@
    | L: `linkedin.com/in/mgrubisic <https://www.linkedin.com/in/mgrubisic/>`_
    | P: `+385 95 823 15 75 <tel:+385958231575>`_
 
-   Latest updates: **December 18, 2026.**
+   Latest updates: **December 21, 2026.**
 
    For any updates, please submit a Pull Request: https://github.com/mgrubisic/OpenSeesPyDoc.
 

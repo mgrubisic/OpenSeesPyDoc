@@ -96,6 +96,11 @@ Beam-Column Elements
 #. :doc:`mixedBeamColumnAsym`
 #. :doc:`gradientInelasticBeamColumn`
 #. :doc:`MEFI`
+#. :doc:`ExactFrame3d`
+#. :doc:`ShearFrame3d`
+#. :doc:`PrismFrame3d`
+#. :doc:`ForceFrame3d`
+#. :doc:`MixedFrame3d`
 
       
 .. toctree::
@@ -119,6 +124,11 @@ Beam-Column Elements
    mixedBeamColumnAsym
    gradientInelasticBeamColumn
    MEFI
+   ExactFrame3d
+   ShearFrame3d
+   PrismFrame3d
+   ForceFrame3d
+   MixedFrame3d
 
 
 Joint Elements
@@ -212,6 +222,7 @@ Quadrilateral Elements
 #. :doc:`MVLEM_3D`
 #. :doc:`SFI_MVLEM_3D`
 #. :doc:`ASDShellQ4`
+#. :doc:`IGAShellMITC9`
 
 .. toctree::
    :maxdepth: 2
@@ -230,6 +241,7 @@ Quadrilateral Elements
    MVLEM_3D
    SFI_MVLEM_3D
    ASDShellQ4
+   IGAShellMITC9
 
 
 Triangular Elements
@@ -237,6 +249,7 @@ Triangular Elements
 
 #. :doc:`tri31`
 #. :doc:`ASDShellT3`
+#. :doc:`ShellANDeS`
 
 .. toctree::
    :maxdepth: 2
@@ -244,15 +257,19 @@ Triangular Elements
 
    tri31
    ASDShellT3
+   ShellANDeS
 
 
 Brick Elements
 --------------
 
 #. :doc:`stdBrick`
+#. :doc:`Brick02`
 #. :doc:`bbarBrick`
 #. :doc:`20NodeBrick`
 #. :doc:`SSPbrick`
+#. :doc:`TotalLagrangianFD8NodeBrick`
+#. :doc:`TotalLagrangianFD20NodeBrick`
 
 
 .. toctree::
@@ -260,9 +277,12 @@ Brick Elements
    :hidden:
 
    stdBrick
+   Brick02
    bbarBrick
    20NodeBrick
    SSPbrick
+   TotalLagrangianFD8NodeBrick
+   TotalLagrangianFD20NodeBrick
 
 
 Tetrahedron Elements
