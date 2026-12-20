@@ -7,7 +7,7 @@
 .. function:: damping('SecStiff', dampingTag, dampingFactor, '-activateTime', Ta, '-deactivateTime', Td, '-factor', tsTag)
    :noindex:
 
-   This command is used to construct a secant stiffness-proportional damping model [1]_.
+   This command is used to construct a secant stiffness-proportional damping model [1]_. Both ``'SecStiff'`` and ``'SecStif'`` are accepted as type names.
 
    =========================   ==============================================================================================================================================
    ``dampingTag`` |int|        unique tag among damping objects

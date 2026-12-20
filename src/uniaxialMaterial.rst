@@ -36,6 +36,7 @@ Steel & Reinforcing-Steel Materials
 #. :doc:`steel4`
 #. :doc:`ReinforcingSteel`
 #. :doc:`Dodd_Restrepo`
+#. :doc:`SteelDRCV`
 #. :doc:`RambergOsgoodSteel`
 #. :doc:`SteelMPF`
 #. :doc:`steel01thermal`
@@ -54,6 +55,7 @@ Steel & Reinforcing-Steel Materials
    steel4
    ReinforcingSteel
    Dodd_Restrepo
+   SteelDRCV
    RambergOsgoodSteel
    SteelMPF
    steel01thermal

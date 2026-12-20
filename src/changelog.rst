@@ -4,7 +4,7 @@
   Change Log
 ==============
 
-* **Unreleased** (changes from 3/19/2026 to 12/12/2026)
+* **Unreleased** (changes from 3/19/2026 to 12/20/2026)
 
   * ``mgrubisic/OpenSees-Master`` HPC parallel & Python updates:
 
@@ -16,7 +16,8 @@
     * :doc:`ExplicitBathe`: register integrator in the Python interpreter, parse numeric ``flag`` via ``OPS_GetIntInput()`` first (without checking sentinel strings), and remove per-step ``max acceleration`` debug output (`#1880 <https://github.com/OpenSees/OpenSees/pull/1880>`__)
     * CI: fix Windows CMake workflow workspace path expansion (`#1881 <https://github.com/OpenSees/OpenSees/pull/1881>`__)
     * Add companion package ``python_tools/opensees_stko`` (adaptive Transient/DisplacementControl/LoadControl solvers with TikZ flowcharts, incremental ``.ebal`` energy balance tracker & reader, integrated ``STKOEdpMonitor`` + ``EdpObserver`` for Code/IDA/MSA suites, validated ``MPCORecorder`` builder + 3-level fast post-processing stack [Level 1 ``mmap``/parallel ``MPCOReader``, Level 2 ``stko-mpco-export`` Parquet ETL + Polars (Rust) lazy analytics, Level 3 native Rust ``mpco_fast`` PyO3 backend with low-RAM streaming envelopes], MPI-safe ``MonitorManager``, ``SafeModel`` wrapper, and PEP 561 ``openseespy-stubs``); see :doc:`opensees_stko`
-  * Documentation: add :doc:`MPIDiagonal`, :doc:`compilehpc`, and :doc:`opensees_stko`; update :doc:`MPCORecorder`, :doc:`ExplicitBathe`, :doc:`Mumps`, :doc:`partition`, :doc:`ParallelDisplacementControl`, :doc:`TransformationMethod`, :doc:`Auto`, :doc:`eigen`, and :doc:`parallelcmds`
+  * Documentation: add :doc:`MPIDiagonal`, :doc:`compilehpc`, :doc:`opensees_stko`, :doc:`SteelDRCV`, :doc:`Chebyshev`, and :doc:`Simpson`; update :doc:`MPCORecorder`, :doc:`ExplicitBathe`, :doc:`Mumps`, :doc:`partition`, :doc:`ParallelDisplacementControl`, :doc:`TransformationMethod`, :doc:`Auto`, :doc:`eigen`, :doc:`parallelcmds`, :doc:`pdelta` (``-consistent``), :doc:`corotational` (3D offset warning & warping dispatch), :doc:`CorotationalBattini` (ObjectBroker/MP limitation & section links), :doc:`printA` (``-sparse`` / ``-binary``), :doc:`nodeRecorder` / :doc:`elementRecorder` / :doc:`nodeEnRecorder` / :doc:`elementEnRecorder` / :doc:`DriftRecorder` (``-float32`` / ``-float64``), :doc:`SecStifDamping` (``SecStif`` alias), and :doc:`corotTruss` (``localForce``)
+  * Add ``SteelDRCV`` rate-dependent uniaxial steel material with quadrant-dependent bond-slip pinching (`#1830 <https://github.com/OpenSees/OpenSees/pull/1830>`__)
   * Documentation: add the Python pages of the official OpenSees documentation that were missing here, namely ``ASDPlasticMaterial3D`` (with the yield function, plastic flow, elasticity and hardening pages), ``NDTest`` and its examples, ``ShallowFoundationGen``, ``ModElasticBeam3d``, the material testing commands (``testUniaxialMaterial``, ``setStrain``, ``getStress``, ...) and ``FAM_CS`` (Tcl only, the Python variant will be available soon), together with the figures of all the pages
   * Add FAM_CS nD material, Tcl interpreter only (`#1767 <https://github.com/OpenSees/OpenSees/pull/1767>`__)
   * Add ``GPCConcrete01`` geopolymer concrete material with optional confinement (`#1829 <https://github.com/OpenSees/OpenSees/pull/1829>`__)
@@ -84,7 +85,7 @@
 * **Version 3.7.0.6** (12/21/2024)
 
   * Add QbSandCPT and TzSandCPT models for axial response of piles in sand (`#1336 <https://github.com/OpenSees/OpenSees/pull/1336>`__, `#1531 <https://github.com/OpenSees/OpenSees/pull/1531>`__)
-  * Add new runtime layer, OpenSeesRT (`#1469 <https://github.com/OpenSees/OpenSees/pull/1469>`__)
+  * Add new runtime layer, OpenSeesRT (`#1469 <https://github.com/OpenSees/OpenSees/pull/1469>`__); note that ``SRC/runtime/`` (together with header-only ``SRC/coordTransformation/Frame/`` and ``SRC/matrix/`` Xara templates) is present in the source tree as experimental C++ infrastructure and is not compiled into standard ``OpenSeesPy`` / ``OpenSees`` builds by default
   * Recorders: add center of curvature (`#1512 <https://github.com/OpenSees/OpenSees/pull/1512>`__) and failed plate section output (`#1554 <https://github.com/OpenSees/OpenSees/pull/1554>`__); fix Node XML recorder (`#1547 <https://github.com/OpenSees/OpenSees/pull/1547>`__) and ``-closeOnWrite``
   * Add JSON output for IMK materials and ConcreteCM (`#1523 <https://github.com/OpenSees/OpenSees/pull/1523>`__, `#1524 <https://github.com/OpenSees/OpenSees/pull/1524>`__); improve messages and data output (`#1522 <https://github.com/OpenSees/OpenSees/pull/1522>`__)
   * Add points spectrum to Python (`#1525 <https://github.com/OpenSees/OpenSees/pull/1525>`__); add ``permSpec`` option for SuperLU and option to ignore initial node displacement for SP constraints

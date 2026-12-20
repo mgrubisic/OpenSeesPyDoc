@@ -5,7 +5,7 @@
 node recorder command
 =====================
 
-.. function:: recorder('Node','-file',filename,'-xml',filename,'-binary',filename,'-tcp',inetAddress,port,'-precision',nSD=6,'-timeSeries',tsTag,'-time','-dT',deltaT=0.0,'-closeOnWrite','-node',*nodeTags=[],'-nodeRange',startNode,endNode,'-region',regionTag,'-dof',*dofs=[],respType)
+.. function:: recorder('Node','-file',filename,'-xml',filename,'-binary',filename,'-float32','-float64','-tcp',inetAddress,port,'-precision',nSD=6,'-timeSeries',tsTag,'-time','-dT',deltaT=0.0,'-closeOnWrite','-node',*nodeTags=[],'-nodeRange',startNode,endNode,'-region',regionTag,'-dof',*dofs=[],respType)
    :noindex:
 
    The Node recorder type records the response of a number of nodes at every converged step.
@@ -13,6 +13,7 @@ node recorder command
    ===========================   =====================================================================================================================================================
    ``filename`` |str|            name of file to which output is sent. file output is either in xml format (``'-xml'`` option), 
                                  textual (``'-file'`` option) or binary (``'-binary'`` option) which must pre-exist.
+   ``'-float32'`` |str|          optional binary storage flag (requires ``'-binary'``): store output values (including ``'-time'``) as 32-bit floats instead of 64-bit doubles. Place before the response type; use ``'-float64'`` to select the default 64-bit double precision explicitly. Analysis calculations remain double precision.
    ``inetAddr`` |str|            ip address, "xx.xx.xx.xx", of remote machine to which data is sent. (optional)
    ``port`` |int|                port on remote machine awaiting tcp. (optional)
    ``nSD`` |int|                 number of significant digits (optional)

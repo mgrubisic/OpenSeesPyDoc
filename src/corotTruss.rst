@@ -38,7 +38,7 @@ This command is used to construct a corotational truss element object. There are
 .. note::
 
    #. When constructed with a UniaxialMaterial object, the corotational truss element considers strain-rate effects, and is thus suitable for use as a damping element.
-   #. The valid queries to a truss element when creating an ElementRecorder object are 'axialForce,' 'stiff,' deformations,' 'material matArg1 matArg2...,' 'section sectArg1 sectArg2...' There will be more queries after the interface for the methods involved have been developed further.
+   #. The valid queries to a corotational truss element when creating an ElementRecorder object include ``'axialForce'`` (and alias ``'localForce'``), ``'stiff'``, ``'deformations'``, ``'material matArg1 matArg2...'``, and ``'section sectArg1 sectArg2...'``.
    #. CorotTruss DOES NOT include Rayleigh damping by default.
 
 .. seealso::

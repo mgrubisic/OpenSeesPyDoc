@@ -89,9 +89,33 @@ Pure-Python translations of ASDEA STKO's adaptive convergence templates enhanced
 5. Drop-in Safety Wrapper (``opensees_stko.safe_ops.SafeModel``)
 ----------------------------------------------------------------
 
-Inspired by Xara's safer modeling conventions, ``SafeModel(ops, strict=True)`` catches silent OpenSeesPy errors early:
+Inspired by Xara's safer modeling conventions, ``SafeModel(ops, strict=True, auto_fix_parallel=False)`` wraps ``openseespy.opensees`` transparently (any unwrapped command delegates via ``__getattr__``) and catches silent OpenSeesPy failure modes early. In ``strict=True`` mode, unsafe calls raise ``SafeModelError``; with ``strict=False``, they emit a ``UserWarning`` on MPI rank 0 and continue.
 
-* Explicit ``pattern=`` validation on ``load()``, ``eleLoad()``, and ``sp()``.
-* Automatic detection of chained MP constraints (Issue `#1443 <https://github.com/OpenSees/OpenSees/issues/1443>`__) under :doc:`TransformationMethod`.
-* Blocks incompatible ``eigen('-fullGenLapack', ...)`` / ``'-symmBandLapack'`` calls when :doc:`Auto` or :doc:`PenaltyMethod` constraints are active.
-* Parallel OpenSeesPy-MP guards: prevents double :doc:`partition`, flags serial numberers/solvers and non-MP displacement-control integrators when ``np > 1`` (with optional ``auto_fix_parallel=True``), and checks ASCII paths on :doc:`MPCORecorder`.
+Key capabilities:
+
+* **Xara-style ``model()`` and explicit ``pattern=`` verification:** supports both ``m.model('basic', '-ndm', 3, '-ndf', 6)`` and ``m.model(ndm=3, ndf=6)``; passing ``pattern=tag`` to ``load()``, ``eleLoad()``, or ``sp()`` verifies that the referenced ``Plain`` pattern exists and is currently active (preventing silently misattached loads).
+* **Chained MP-constraint detection (Issue `#1443 <https://github.com/OpenSees/OpenSees/issues/1443>`__):** tracks ``equalDOF``, ``rigidLink``, and ``rigidDiaphragm`` edges and flags 2-hop chains ``root -> mid -> leaf`` under :doc:`TransformationMethod` (or bare ``eigen()`` calls that fall back to ``Transformation``). Call ``m.detect_mp_chains()`` directly to inspect ``(root, mid, leaf, reversed_tag_order)`` tuples.
+* **Eigenvalue / constraint guard:** blocks ``eigen('-fullGenLapack', ...)`` and ``'-symmBandLapack'`` when :doc:`Auto` or :doc:`PenaltyMethod` constraints are active (preventing spurious penalty modes at :math:`\lambda = 1.0`, :math:`T = 6.2832\ \text{s}`).
+* **Parallel OpenSeesPy-MP guards:** prevents calling :doc:`partition` more than once, flags serial solvers (``UmfPack``, ``BandGeneral``, ``BandSPD``, ``ProfileSPD``, ``SuperLU``, ``FullGeneral``, ``SparseSYM``, ``Diagonal``) when ``np > 1``, flags (or automatically upgrades when ``auto_fix_parallel=True``) ``RCM``/``Plain`` to ``ParallelRCM``/``ParallelPlain`` and ``DisplacementControl``/``DistributedDisplacementControl`` to :doc:`ParallelDisplacementControl`, checks ASCII paths on :doc:`MPCORecorder`, and warns if a parallel ``MPCORecorder`` omits ``'-sync'``.
+* **State inspection:** ``m.diagnostics()`` returns a dictionary of tracked dimensions, node/element counts, load patterns, detected MP chains, active handlers, and MPI rank/size.
+
+.. code-block:: python
+
+   import openseespy.opensees as ops
+   from opensees_stko import SafeModel, SafeModelError
+
+   m = SafeModel(ops, strict=True, auto_fix_parallel=True)
+   m.wipe()
+   m.model(ndm=3, ndf=6)
+   m.timeSeries('Linear', 1)
+   m.pattern('Plain', 1, 1)
+   m.load(10, 0.0, 0.0, -100.0, 0.0, 0.0, 0.0, pattern=1)
+   print(m.diagnostics())
+
+6. PEP 561 Type Stubs (``openseespy-stubs`` & ``py.typed``)
+-----------------------------------------------------------
+
+Inspired by Xara's typed Python interface, ``python_tools/`` ships two PEP 561 typing assets installed automatically via ``pip install -e python_tools``:
+
+* ``openseespy-stubs/opensees.pyi``: static type annotations covering core OpenSeesPy modeling, analysis, output, and parallel OpenSeesPy-MP commands (``getPID``, ``getNP``, ``barrier``, ``partition``, ``send``, ``recv``, ``Bcast``).
+* ``opensees_stko/py.typed``: PEP 561 marker enabling full static type checking of ``opensees_stko`` modules (adaptive solvers, ``SafeModel``, ``MPCOReader``, ``EnergyBalanceTracker``) in VS Code (Pylance), PyCharm, and ``mypy``.

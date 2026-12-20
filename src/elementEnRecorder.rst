@@ -5,7 +5,7 @@
 element envelope recorder command
 =================================
 
-.. function:: recorder('EnvelopeElement','-file',filename,'-xml',filename,'-binary',filename,'-precision',nSD=6,'-timeSeries',tsTag,'-time','-dT',deltaT=0.0,'-closeOnWrite','-ele',*eleTags=[],'-eleRange',startEle,endEle,'-region',regionTag,*args)
+.. function:: recorder('EnvelopeElement','-file',filename,'-xml',filename,'-binary',filename,'-float32','-float64','-precision',nSD=6,'-timeSeries',tsTag,'-time','-dT',deltaT=0.0,'-closeOnWrite','-ele',*eleTags=[],'-eleRange',startEle,endEle,'-region',regionTag,*args)
    :noindex:
 
    The Envelope Element recorder type records the response of a number of elements at every converged step. The response recorded is element-dependent and also depends on the arguments which are passed to the setResponse() element method. When the object is terminated, through the use of a wipe, exit, or remove the object will output the min, max and absolute max values on 3 seperate lines of the output file for each quantity.
@@ -13,6 +13,7 @@ element envelope recorder command
    ===========================   =====================================================================================================================================================
    ``filename`` |str|            name of file to which output is sent. file output is either in xml format (``'-xml'`` option), 
                                  textual (``'-file'`` option) or binary (``'-binary'`` option) which must pre-exist.
+   ``'-float32'`` |str|          optional binary storage flag (requires ``'-binary'``): store output values (including ``'-time'``) as 32-bit floats instead of 64-bit doubles. Place before the response arguments; use ``'-float64'`` to select the default 64-bit double precision explicitly. Analysis calculations remain double precision.
    ``nSD`` |int|                 number of significant digits (optional)
    ``'-time'`` |str|             using this option places domain time in first entry of each data line, default is to have time ommitted, (optional)
    ``'-closeOnWrite'`` |str|     using this option will instruct the recorder to invoke a close on the data handler after every timestep. 

@@ -8,7 +8,7 @@
 
    A wide range of numerical integration options are available in OpenSees to represent distributed plasticity or non-prismatic section details in beam–column elements, i.e. along the element domain :math:`[0, L]`.
 
-   For **distributed** rules such as :doc:`Lobatto`, :doc:`Legendre`, :doc:`Radau`, :doc:`NewtonCotes`, :doc:`Trapezoidal`, and :doc:`CompositeSimpson`, two forms are supported: **prismatic** (one ``secTag`` and point count ``N``) and **non-prismatic** (``N`` then ``N`` section tags, node *I* to *J*). See :ref:`Lobatto-BeamIntegration`.
+   For **distributed** rules such as :doc:`Lobatto`, :doc:`Legendre`, :doc:`Chebyshev`, :doc:`Radau`, :doc:`NewtonCotes`, :doc:`Trapezoidal`, :doc:`CompositeSimpson`, and :doc:`Simpson`, two forms are supported: **prismatic** (one ``secTag`` and point count ``N``) and **non-prismatic** (``N`` then ``N`` section tags, node *I* to *J*). See :ref:`Lobatto-BeamIntegration`.
 
 Following are beamIntegration types available in the OpenSees:
 
@@ -19,10 +19,12 @@ length.
 
 #. :doc:`Lobatto`
 #. :doc:`Legendre`
+#. :doc:`Chebyshev`
 #. :doc:`NewtonCotes`
 #. :doc:`Radau`
 #. :doc:`Trapezoidal`
 #. :doc:`CompositeSimpson`
+#. :doc:`Simpson`
 #. :doc:`userDefined`
 #. :doc:`FixedLocation`
 #. :doc:`LowOrder`
@@ -35,10 +37,12 @@ length.
 
    Lobatto
    Legendre
+   Chebyshev
    NewtonCotes
    Radau
    Trapezoidal
    CompositeSimpson
+   Simpson
    userDefined
    FixedLocation
    LowOrder
@@ -53,7 +57,6 @@ Plastic Hinge Integration Methods. Plastic hinge integration methods confine mat
 #. :doc:`HingeMidpoint`
 #. :doc:`HingeRadau`
 #. :doc:`HingeRadauTwo`
-#. :doc:`HingeEndpoint`
 #. :doc:`HingeEndpoint`
 #. :doc:`ConcentratedPlasticity`
 #. :doc:`ConcentratedCurvature`

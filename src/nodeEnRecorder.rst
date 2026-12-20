@@ -5,14 +5,15 @@
 node envelope recorder command
 ==============================
 
-.. function:: recorder('EnvelopeNode','-file',filename,'-xml',filename,'-precision',nSD=6,'-timeSeries',tsTag,'-time','-dT',deltaT=0.0,'-closeOnWrite','-node',*nodeTags=[],'-nodeRange',startNode,endNode,'-region',regionTag,'-dof',*dofs=[],respType)
+.. function:: recorder('EnvelopeNode','-file',filename,'-xml',filename,'-binary',filename,'-float32','-float64','-precision',nSD=6,'-timeSeries',tsTag,'-time','-dT',deltaT=0.0,'-closeOnWrite','-node',*nodeTags=[],'-nodeRange',startNode,endNode,'-region',regionTag,'-dof',*dofs=[],respType)
    :noindex:
 
    The EnvelopeNode recorder type records the min, max and absolute max of a number of nodal response quantaties.
 
    ===========================   =====================================================================================================================================================
-   ``filename`` |str|            name of file to which output is sent. file output is either in xml format (``'-xml'`` option), or
-                                 textual (``'-file'`` option) which must pre-exist.
+   ``filename`` |str|            name of file to which output is sent. file output is either in xml format (``'-xml'`` option),
+                                 textual (``'-file'`` option), or binary (``'-binary'`` option).
+   ``'-float32'`` |str|          optional binary storage flag (requires ``'-binary'``): store output values (including ``'-time'``) as 32-bit floats instead of 64-bit doubles. Place before the response type; use ``'-float64'`` to select the default 64-bit double precision explicitly. Analysis calculations remain double precision.
    ``nSD`` |int|                 number of significant digits (optional)
    ``'-time'`` |str|             using this option places domain time in first entry of each data line, default is to have time ommitted, (optional)
    ``'-closeOnWrite'`` |str|     using this option will instruct the recorder to invoke a close on the data handler after every timestep. 

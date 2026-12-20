@@ -15,9 +15,9 @@ This command constructs a 3D corotational coordinate transformation (Corot3DBatt
 ================================   ===============================================================================================================================================================================================
 ``transfTag`` |int|                integer tag identifying the transformation
 ``vecxzX vecxzY vecxzZ`` |float|   X, Y and Z components of vecxz, a vector in the local x-z plane, given in global coordinates. Required in 3D only. See :doc:`previous <geomTransf>`.
-``dXi dYi dZi`` |float|            rigid joint offset from node i to element end i, in global coordinates (optional; see :doc:`Rigid Joint Offsets <CorotationalBattini>`)
+``dXi dYi dZi`` |float|            rigid joint offset from node i to element end i, in global coordinates (optional; see :ref:`CorotationalBattini-Offsets`)
 ``dXj dYj dZj`` |float|            rigid joint offset from node j to element end j, in global coordinates (optional)
-``-symmetric`` |str|               optional: return the symmetric part :math:`(\mathbf{K}+\mathbf{K}^T)/2` of the tangent so that symmetric solvers can be used (see :doc:`Tangent Symmetry and Solvers <CorotationalBattini>`)
+``-symmetric`` |str|               optional: return the symmetric part :math:`(\mathbf{K}+\mathbf{K}^T)/2` of the tangent so that symmetric solvers can be used (see :ref:`CorotationalBattini-Solvers`)
 ================================   ===============================================================================================================================================================================================
 
 .. note::
@@ -90,6 +90,8 @@ and the basic deformations are
 
 with the inverse tangent of the exponential map, :math:`\delta\boldsymbol{\theta}_i = \mathbf{J}^{-1}(\boldsymbol{\theta}_i)\,\mathbf{E}^T(\delta\boldsymbol{\omega}_i - \delta\boldsymbol{\varepsilon})`. The geometric stiffness :math:`\mathbf{K}_g` is computed analytically from directional derivatives of these expressions. This consistent tangent was derived for this implementation rather than taken from the formulas of the references; it has been verified against finite differences of the resisting force to about :math:`10^{-10}` for local rotations above 2 rad.
 
+.. _CorotationalBattini-Offsets:
+
 Rigid Joint Offsets
 ^^^^^^^^^^^^^^^^^^^
 
@@ -102,6 +104,8 @@ Joint offsets are given, as for all transformations, as vectors in global coordi
    \mathbf{K}_{node} = \mathbf{A}^T\mathbf{K}_{end}\mathbf{A} + \mathbf{K}_{off},
 
 where the moment at each node gains :math:`\mathbf{v}\times\mathbf{f}_{end}` and :math:`\mathbf{K}_{off}` adds :math:`\mathbf{v}\mathbf{f}^T - (\mathbf{v}\cdot\mathbf{f})\mathbf{I}` to the rotational block of each node (:math:`\mathbf{f}` the end force). This treatment is exact for large rotations, unlike the small-rotation offsets of the 2D transformations. The tangent with offsets has been verified against finite differences (to about :math:`10^{-10}`), and results match the ``Corotational03`` transformation of xara with the same offsets to all printed digits for tip rotations above 2 rad (test script ``Offsets3D.tcl``). For small loads the results coincide with Linear using the same offsets.
+
+.. _CorotationalBattini-Solvers:
 
 Tangent Symmetry and Solvers
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -132,6 +136,7 @@ Limitations
 * The element frame is undefined if the mean nodal y-axis becomes parallel to the element chord (about 90 degrees of rotation of both ends about the local z axis within one element); the analysis step then fails with an error message. Refine the mesh.
 * ``getBasicTrialAccel`` returns :math:`\mathbf{B}\mathbf{a}`, neglecting the :math:`\dot{\mathbf{B}}\mathbf{v}` term.
 * Response sensitivity (DDM) is not implemented.
+* Although ``Corot3DBattini`` implements ``sendSelf``/``recvSelf``, its class tag is not yet registered in ``FEM_ObjectBrokerAllClasses::getNewCrdTransf()``; consequently, parallel domain partitioning (``OpenSeesMP`` / ``partition()``) and database ``save``/``restore`` are not yet supported for ``CorotationalBattini``.
 * Initial displacements present at the nodes when the element is created are treated as stress free.
 
 Examples
