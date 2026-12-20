@@ -136,8 +136,12 @@ Limitations
 * The element frame is undefined if the mean nodal y-axis becomes parallel to the element chord (about 90 degrees of rotation of both ends about the local z axis within one element); the analysis step then fails with an error message. Refine the mesh.
 * ``getBasicTrialAccel`` returns :math:`\mathbf{B}\mathbf{a}`, neglecting the :math:`\dot{\mathbf{B}}\mathbf{v}` term.
 * Response sensitivity (DDM) is not implemented.
-* Although ``Corot3DBattini`` implements ``sendSelf``/``recvSelf``, its class tag is not yet registered in ``FEM_ObjectBrokerAllClasses::getNewCrdTransf()``; consequently, parallel domain partitioning (``OpenSeesMP`` / ``partition()``) and database ``save``/``restore`` are not yet supported for ``CorotationalBattini``.
 * Initial displacements present at the nodes when the element is created are treated as stress free.
+
+Parallel & Database Support
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+``Corot3DBattini`` implements ``sendSelf``/``recvSelf`` and is registered in ``FEM_ObjectBrokerAllClasses``, so models using ``CorotationalBattini`` (with or without ``-jntOffset`` and ``-symmetric``) support database ``save``/``restore`` and parallel ``OpenSeesMP`` partitioning.
 
 Examples
 ^^^^^^^^

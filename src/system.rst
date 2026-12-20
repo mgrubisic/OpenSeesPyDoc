@@ -21,6 +21,7 @@ The following contain information about available ``systemType``:
 #. :doc:`ProfileSPD`
 #. :doc:`SuperLU`
 #. :doc:`UmfPack`
+#. :doc:`UmfPack02`
 #. :doc:`FullGeneral`
 #. :doc:`SparseSYM`
 #. :doc:`Diagonal`
@@ -39,6 +40,7 @@ The following contain information about available ``systemType``:
    ProfileSPD
    SuperLU
    UmfPack
+   UmfPack02
    FullGeneral
    SparseSYM
    Diagonal

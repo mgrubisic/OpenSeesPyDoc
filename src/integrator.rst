@@ -28,6 +28,7 @@ Static integrator objects
 
 #. :doc:`loadControl`
 #. :doc:`displacementControl`
+#. :doc:`DisplacementPath`
 #. :doc:`ParallelDisplacementControl`
 #. :doc:`minUnbalDispNorm`
 #. :doc:`arcLength`
@@ -39,6 +40,7 @@ Static integrator objects
 
    loadControl
    displacementControl
+   DisplacementPath
    ParallelDisplacementControl
    minUnbalDispNorm
    arcLength
@@ -51,6 +53,7 @@ Transient integrator objects
 #. :doc:`newmark`
 #. :doc:`hht`
 #. :doc:`generalizedAlpha`
+#. :doc:`GS4`
 #. :doc:`trbdf2`
 #. :doc:`explicitDifference`
 #. :doc:`AlphaOS`
@@ -73,6 +76,7 @@ Transient integrator objects
    newmark
    hht
    generalizedAlpha
+   GS4
    trbdf2
    explicitDifference
    AlphaOS
