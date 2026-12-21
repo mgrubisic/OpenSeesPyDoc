@@ -222,3 +222,102 @@ Every solver returns an :class:`AnalysisResult` dataclass with the fields:
 * ``algorithm_counts`` (``dict[str, int]``): count of converged steps solved by each algorithm.
 * ``message`` (``str``): ``"SUCCESS"`` or diagnostic failure message.
 * ``history`` (``list[StepState]``): per-step snapshots when ``record_history=True``.
+
+
+Parallel HPC / MPI Execution (Supek & Padobran)
+===============================================
+
+When running parallel ``OpenSeesPy`` (``-DOPS_PARALLEL_PYTHON=ON`` /
+``_PARALLEL_INTERPRETERS`` on Linux HPC clusters such as Srce Supek or
+Padobran; see :doc:`compilehpc`), control MPI behavior explicitly with
+``parallel_mode`` (and optional ``mpi_comm``):
+
+.. list-table::
+   :header-rows: 1
+   :widths: 18 82
+
+   * - ``parallel_mode``
+     - Behavior
+   * - ``"auto"`` *(default)*
+     - Uses ``"distributed"`` when ``ops.getNP() > 1`` and ``"serial"`` when ``np == 1``.
+   * - ``"distributed"``
+     - For **one partitioned model** spread across MPI ranks (``ops.partition()``, ``Mumps``,
+       ``ParallelNumberer``). Synchronizes step status ``ok``, iteration count ``num_iter``,
+       and ``on_after_step`` error signals across all ranks on every step using
+       ``mpi4py.MPI.COMM_WORLD.allreduce`` (or built-in ``ops.send`` / ``ops.recv`` /
+       ``ops.Bcast`` when ``mpi4py`` is absent), preventing MPI deadlocks even when a
+       callback or convergence failure occurs asymmetrically on a single rank. Automatically
+       selects ``ParallelDisplacementControl`` and logs only on rank 0. Degrades cleanly to
+       ``"serial"`` when run with 1 process.
+   * - ``"independent"``
+     - For **embarrassingly parallel IDA / MSA / Monte Carlo sweeps** where each MPI rank
+       runs its own complete, unpartitioned model (no ``ops.partition()``). Disables all
+       inter-rank MPI collectives, keeps serial ``DisplacementControl``, allows
+       :func:`analyze_arc_length`, and prefixes logs with ``[rank k]``.
+   * - ``"serial"``
+     - Forces single-rank behavior without any MPI calls.
+
+.. note::
+
+   OpenSees does not provide distributed C++ implementations of
+   ``MinUnbalDispNorm``, ``ArcLength``, ``ArcLength1``, or ``HSConstraint``.
+   Attempting to run :func:`analyze_arc_length` in ``parallel_mode="distributed"``
+   with ``np > 1`` therefore raises an explicit ``RuntimeError`` rather than
+   silently hanging. Use :func:`analyze_displacement_control` for partitioned
+   models, or ``parallel_mode="independent"`` for per-rank parametric sweeps.
+
+Partitioned Model Example (Supek / Padobran, Domain Decomposition)
+------------------------------------------------------------------
+
+.. code-block:: python
+
+   import openseespy.opensees as ops
+   from openseespy.units.kN_m import m, mm, kN, s
+   from openseespy.solvers import analyze_load_control, analyze_displacement_control, analyze_transient
+
+   # Build model on all ranks, then partition with METIS
+   ops.partition()
+   ops.system("Mumps")
+   ops.numberer("ParallelPlain")
+   ops.constraints("Transformation")
+   ops.test("NormDispIncr", 1.0e-6, 25)
+   ops.algorithm("Newton")
+
+   # 1. Gravity (lock-step MPI sync across all ranks)
+   ops.analysis("Static")
+   res_g = analyze_load_control(1.0, initial_num_incr=10, parallel_mode="distributed")
+
+   # 2. Pushover (automatically uses ParallelDisplacementControl + MPI sync)
+   res_p = analyze_displacement_control(
+       control_node=top_node,
+       control_dof=1,
+       target_disps=[0.0, 120.0 * mm],
+       trial_disp_incr=1.0 * mm,
+       parallel_mode="distributed",
+   )
+
+   # 3. Nonlinear dynamic time-history (lock-step dt across all ranks)
+   ops.analysis("Transient")
+   res_t = analyze_transient(
+       total_duration=25.0 * s,
+       initial_dt=0.005 * s,
+       integrator=("Newmark", 0.5, 0.25),
+       parallel_mode="distributed",
+   )
+
+Embarrassingly Parallel IDA / MSA Sweep Example (1 Record per Rank)
+-------------------------------------------------------------------
+
+.. code-block:: python
+
+   pid = ops.getPID()
+   np = ops.getNP()
+
+   for idx in range(pid, len(ground_motions), np):
+       build_single_rank_model(ground_motions[idx])
+       res = analyze_transient(
+           total_duration=30.0 * s,
+           initial_dt=0.01 * s,
+           parallel_mode="independent",  # zero inter-rank MPI sync
+       )
+
