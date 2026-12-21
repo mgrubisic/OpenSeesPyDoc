@@ -94,6 +94,7 @@ A minimum script is shown below:
    src/reliabilitycmds
    src/parallelcmds
    src/opensees_stko
+   src/units
    src/preprocessing
    src/postprocessing
    src/examples
