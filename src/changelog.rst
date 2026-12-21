@@ -4,7 +4,7 @@
   Change Log
 ==============
 
-* **Unreleased** (changes from 3/19/2026 to 12/21/2026)
+* **Version 3.8.7.1** (12/21/2026)
 
   * ``mgrubisic/OpenSees-Master`` HPC parallel & Python updates:
 
