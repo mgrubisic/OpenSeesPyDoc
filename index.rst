@@ -95,6 +95,7 @@ A minimum script is shown below:
    src/parallelcmds
    src/opensees_stko
    src/units
+   src/solvers
    src/preprocessing
    src/postprocessing
    src/examples
