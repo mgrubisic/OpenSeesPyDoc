@@ -179,6 +179,7 @@ Bearing Elements
 #. :doc:`YamamotoBiaxialHDR`
 #. :doc:`ElastomericX`
 #. :doc:`LeadRubberX`
+#. :doc:`LeadRubberY`
 #. :doc:`HDR`
 #. :doc:`RJWatsonEqsBearing`
 #. :doc:`FPBearingPTV`
@@ -200,6 +201,7 @@ Bearing Elements
    YamamotoBiaxialHDR
    ElastomericX
    LeadRubberX
+   LeadRubberY
    HDR
    RJWatsonEqsBearing
    FPBearingPTV

@@ -89,6 +89,7 @@ Concrete Materials
 #. :doc:`ASDConcrete1D`
 #. :doc:`GPCConcrete01`
 #. :doc:`CreepShrinkageACI209`
+#. :doc:`CreepMaterial`
 #. :doc:`GMG_CyclicReinforcedConcrete`
 
       
@@ -115,6 +116,7 @@ Concrete Materials
    ASDConcrete1D
    GPCConcrete01
    CreepShrinkageACI209
+   CreepMaterial
    GMG_CyclicReinforcedConcrete
 
 
@@ -228,6 +230,7 @@ Other Uniaxial Materials
 #. :doc:`SelfCentering`
 #. :doc:`Viscous`
 #. :doc:`BoucWen`
+#. :doc:`BoucWenMG`
 #. :doc:`BWBN`
 #. :doc:`KikuchiAikenHDR`
 #. :doc:`KikuchiAikenLRB`
@@ -244,6 +247,7 @@ Other Uniaxial Materials
 #. :doc:`HertzDamp`
 #. :doc:`JankowskiImpact`
 #. :doc:`ViscoelasticGap`
+#. :doc:`UniaxialDamage`
 
 
 .. toctree::
@@ -281,6 +285,7 @@ Other Uniaxial Materials
    SelfCentering
    Viscous
    BoucWen
+   BoucWenMG
    BWBN
    KikuchiAikenHDR
    KikuchiAikenLRB
@@ -297,6 +302,7 @@ Other Uniaxial Materials
    HertzDamp
    JankowskiImpact
    ViscoelasticGap
+   UniaxialDamage
 
 
 Material Testing

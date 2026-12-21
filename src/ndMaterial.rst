@@ -45,6 +45,8 @@ The following contain information about available ``matType``:
 #. :doc:`StressDensityModel`
 #. :doc:`AcousticMedium`
 #. :doc:`ASDConcrete3D`
+#. :doc:`FariaPlasticDamage`
+#. :doc:`MultiSurfCrack2D`
 #. :doc:`ASDPlasticMaterial3D`
 #. :doc:`BeamFiber`
 #. :doc:`J2BeamFiber`
@@ -78,6 +80,8 @@ The following contain information about available ``matType``:
    StressDensityModel
    AcousticMedium
    ASDConcrete3D
+   FariaPlasticDamage
+   MultiSurfCrack2D
    ASDPlasticMaterial3D
    BeamFiber
    J2BeamFiber

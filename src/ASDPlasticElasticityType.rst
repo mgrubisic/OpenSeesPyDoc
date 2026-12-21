@@ -89,3 +89,23 @@ Where :math:`E_{ref}` (dimensionless) specifies the Young's modulus at reference
    
        ops.recorder('Node', '-file', 'pressure.out', '-time', '-node', 1, '-dof', 1, 'PStress')
        ops.recorder('Node', '-file', 'j2_stress.out', '-time', '-node', 1, '-dof', 1, 'J2Stress')
+
+NoTensionLinearIsotropic3D_EL
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+A no-tension linear isotropic 3D elasticity model (ported from Xara to the modern Eigen3 ``ASDPlasticMaterial3D`` framework) intended for unreinforced masonry, concrete, and granular soils that cannot sustain tensile mean stress.
+
+When the mean compressive stress :math:`p = -(\sigma_{11} + \sigma_{22} + \sigma_{33})/3 \ge 0`, the standard isotropic Lamé elastic stiffness matrix is returned. When :math:`p < 0` (hydrostatic tension), the elastic stiffness matrix is scaled by :math:`10^{-5}` to suppress tensile load carrying while preserving numerical conditioning.
+
+.. admonition:: Parameters required
+
+   =================   ======   ===========   ==================================================
+   Parameter name      Type     Symbol        Description
+   =================   ======   ===========   ==================================================
+   ``YoungsModulus``   scalar   :math:`E`     Young's modulus in compression
+   ``PoissonsRatio``   scalar   :math:`\nu`   Poisson's ratio (dimensionless)
+   =================   ======   ===========   ==================================================
+
+.. admonition:: Registered combinations in ASDPlasticMaterial3D
+
+   Available with ``VonMises_YF``/``VonMises_PF``, ``DruckerPrager_YF``/``DruckerPrager_PF``, ``MohrCoulomb_YF``/``MohrCoulomb_PF``, and ``RoundedMohrCoulomb_YF``/``ConstantDilatancy_PF``.

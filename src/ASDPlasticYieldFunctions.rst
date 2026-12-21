@@ -103,3 +103,32 @@ Where all symbols are as before. In this case note that :math:`k`, defines the s
    
        ops.recorder('Node', '-file', 'p_stress.out', '-time', '-node', 1, '-dof', 1, 'PStress')
        ops.recorder('Node', '-file', 'j2_stress.out', '-time', '-node', 1, '-dof', 1, 'J2Stress')
+
+RoundedMohrCoulomb_YF
+^^^^^^^^^^^^^^^^^^^^^
+
+Defines a smooth, corner-free Willam-Warnke rounded Mohr-Coulomb yield surface (enabled in ``ASDPlasticMaterial3D`` with apex detection and return support):
+
+.. math::
+   f(\vec{\sigma}) = q \left(1 + \dfrac{q}{q_a}\right)^m g(\theta, e) - \eta (p + p_c)
+
+where :math:`p = -\mathrm{tr}(\vec{\sigma})/3` is mean compressive pressure, :math:`q = \sqrt{3 J_2}` is von Mises deviatoric stress, :math:`\theta` is the Lode angle, and :math:`g(\theta, e)` is the Willam-Warnke elliptic deviatoric shape function parameterized by eccentricity :math:`e \in (0.5, 1.0]`.
+
+.. admonition:: Internal variables defined
+
+   ==========================   ======   =============   =====================================================================
+   IV Name                      Type     Symbol          Description
+   ==========================   ======   =============   =====================================================================
+   ``ScalarInternalVariable``   Scalar   :math:`\eta`    Friction slope parameter (supports ``ScalarLinearHardeningFunction`` or ``NullHardeningScalarFunction``)
+   ==========================   ======   =============   =====================================================================
+
+.. admonition:: Parameters required
+
+   ===========   ======   ============   =========================================================
+   Parameter     Type     Symbol         Description
+   ===========   ======   ============   =========================================================
+   ``RMC_m``     Scalar   :math:`m`      Meridian curvature exponent (``0.0`` for linear meridian)
+   ``RMC_qa``    Scalar   :math:`q_a`    Reference deviatoric stress scale
+   ``RMC_pc``    Scalar   :math:`p_c`    Cohesive tensile intercept (apex pressure)
+   ``RMC_e``     Scalar   :math:`e`      Willam-Warnke deviatoric eccentricity (:math:`0.5 < e \le 1.0`)
+   ===========   ======   ============   =========================================================
