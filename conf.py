@@ -117,6 +117,12 @@ html_baseurl = 'https://opensees.grit.hr/'
 # so a file named "default.css" will overwrite the builtin "default.css".
 html_static_path = ['_static']
 
+# GRIT sign shown in the browser tab
+html_favicon = '_static/grit/grit-favicon.png'
+
+# Lets the pages use ".. only:: shibuya" (e.g. for the dark mode logo in index.rst)
+tags.add(DOCS_THEME)
+
 if DOCS_THEME == 'shibuya':
     html_theme = 'shibuya'
     html_theme_options = {

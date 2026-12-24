@@ -10,6 +10,20 @@
 .. admonition:: The latest OpenSees-GRIT build and its associated documentation are maintained by
    :class: note
 
+   .. image:: _static/grit/grit-logo-light.png
+      :class: light-only grit-logo
+      :alt: GRIT Engineering
+      :target: https://grit.hr
+      :width: 320px
+
+   .. only:: shibuya
+
+      .. image:: _static/grit/grit-logo-dark.png
+         :class: dark-only grit-logo
+         :alt: GRIT Engineering
+         :target: https://grit.hr
+         :width: 320px
+
    **GRIT Engineering**, Osijek, Croatia
 
    Prof. **Marin Grubišić**, MEng, PhD

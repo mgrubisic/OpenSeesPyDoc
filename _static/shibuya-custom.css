@@ -34,6 +34,38 @@
   }
 }
 
+/* GRIT sign in the header and footer: takes the text colour, so it suits light and dark mode */
+.grit-head-subtitle::before,
+.sy-foot-copyright > p:first-child::before {
+  content: "";
+  display: inline-block;
+  width: 1.15em;
+  height: 1.0em;
+  margin-right: 0.5em;
+  vertical-align: -0.12em;
+  background-color: currentColor;
+  -webkit-mask: url("grit/grit-mark.png") center / contain no-repeat;
+  mask: url("grit/grit-mark.png") center / contain no-repeat;
+}
+
+/* Full GRIT Engineering logo on the homepage */
+article.yue img.grit-logo {
+  max-width: 100%;
+  height: auto;
+  margin: 0.6rem 0 0.9rem;
+}
+
+/* One logo per mode: also hide the link around the other one, so it leaves no gap */
+article.yue a:has(> img.grit-logo) {
+  display: block;
+  width: fit-content;
+}
+
+html.light article.yue a:has(> img.dark-only),
+html.dark article.yue a:has(> img.light-only) {
+  display: none;
+}
+
 /* Footer: larger, bold "GRIT Engineering - Marin Grubišić" */
 .sy-foot-copyright > p:first-child {
   font-size: 1.08rem;
