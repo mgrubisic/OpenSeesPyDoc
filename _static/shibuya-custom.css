@@ -48,19 +48,39 @@
   mask: url("grit/grit-mark.png") center / contain no-repeat;
 }
 
-/* Full GRIT Engineering logo on the homepage */
+/* Full GRIT Engineering logo on the homepage: top right of its box */
 article.yue img.grit-logo {
   max-width: 100%;
   height: auto;
-  margin: 0.6rem 0 0.9rem;
+  margin: 0;
 }
 
-/* One logo per mode: also hide the link around the other one, so it leaves no gap */
 article.yue a:has(> img.grit-logo) {
   display: block;
   width: fit-content;
+  max-width: 100%;
+  margin: 0.6rem 0 0.9rem auto;
 }
 
+/* Wide screens: the text runs beside the logo (the theme's boxes are flex, which ignores float) */
+@media (min-width: 1024px) {
+  article.yue .admonition:has(img.grit-logo) {
+    display: block;
+  }
+
+  article.yue a:has(> img.grit-logo) {
+    float: right;
+    margin-left: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  article.yue img.grit-logo {
+    width: 240px !important;
+  }
+}
+
+/* One logo per mode: also hide the link around the other one, so it leaves no gap */
 html.light article.yue a:has(> img.dark-only),
 html.dark article.yue a:has(> img.light-only) {
   display: none;
