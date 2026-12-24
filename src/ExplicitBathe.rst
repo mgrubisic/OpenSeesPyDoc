@@ -6,19 +6,22 @@
 
 .. note::
 
-   **Availability in OpenSeesPy (``mgrubisic/OpenSees-Master`` / ``openseespy-grit`` > 3.8.6):**
+   **Availability in OpenSeesPy**
+
    In version 3.8.6, ``ExplicitBathe`` was registered only in the Tcl interpreter.
-   In ``mgrubisic/OpenSees-Master`` (upstream PR `#1880 <https://github.com/OpenSees/OpenSees/pull/1880>`__),
+   In ``mgrubisic/OpenSees-Master`` and ``openseespy-grit`` 3.8.7.1 (upstream PR `#1880 <https://github.com/OpenSees/OpenSees/pull/1880>`__),
    ``ExplicitBathe`` is registered in the Python interpreter with full support for all
    four call signatures (including the numeric ``flag`` argument and ``'-lnvd'``), and
    per-step ``max acceleration`` debug output has been removed.
+
+   In 3.8.7.1 give ``flag`` as an integer (``0`` or ``1``); a float such as ``1.0`` raises an error.
 
 .. function:: integrator('ExplicitBathe', p, flag, '-lnvd', alphaLnvd)
    :noindex:
 
    =====================   ============================================================================================================================================================================================================================================================
-   ``p`` |float|           damping parameter, :math:`0 < p < 1`, typically 0.54
-   ``flag`` |int|          if 1, compute the critical time step (optional: default = 0)
+   ``p`` |float|           sub-step parameter, :math:`0 < p < 1`, typically 0.54; use :math:`p \ge 0.5` (see Discussion)
+   ``flag`` |int|          if 1, compute and print the critical time step; the time step used is not changed (optional: default = 0)
    ``alphaLnvd`` |float|   local non-viscous damping coefficient, :math:`0 \le \alpha < 1`, for pseudo-static analysis: the acceleration at each equation is reduced by :math:`\alpha \left| a \right|` in the direction of the velocity (optional: default = 0, i.e. no local damping)
    =====================   ============================================================================================================================================================================================================================================================
 
@@ -30,7 +33,7 @@ This command is used to construct an ExplicitBathe integrator [Noh2013]_, for a 
 1. First step: :math:`t \rightarrow t + p\Delta t`
 2. Second step: :math:`t + p\Delta t \rightarrow t + \Delta t`
 
-The integration coefficients are computed from the damping parameter p:
+The integration coefficients are computed from the parameter :math:`p`:
 
 .. math::
 
@@ -40,15 +43,34 @@ The integration coefficients are computed from the damping parameter p:
 
    q_0 = -q_1 - q_2 + 0.5
 
-The method offers enhanced stability compared to standard central difference, with a critical time step approximately twice as large. The parameter p controls numerical damping, with higher values providing more damping but reduced accuracy.
+The parameter :math:`p` controls both the stability limit and the numerical damping. For an undamped linear system the stability limit is approximately
+
+.. math::
+
+   \Delta t_{cr} \approx \frac{2}{p \, \omega_{max}}, \qquad 0.5 \le p < 1
+
+while for the central difference method it is :math:`2/\omega_{max}`:
+
+=============   ===========================================   ==============================================================
+:math:`p`       :math:`\omega_{max} \Delta t_{cr}`            numerical damping
+=============   ===========================================   ==============================================================
+0.50            4.0                                           none
+0.54            3.7                                           small at low frequencies, strong near the stability limit
+0.65            3.5                                           close to the largest at low frequencies
+0.80            2.5                                           moderate
+0.95            2.1                                           very small
+=============   ===========================================   ==============================================================
+
+The formula is on the safe side for :math:`p` around 0.6 to 0.7, where the actual limit in the table is higher.
+
+For :math:`p < 0.5` the undamped response grows at any time step, although such values are accepted.
 
 .. note::
 
    #. The method is second order accurate and explicit. Use it with the LinearAlgorithm algorithm.
    #. Only the mass matrix is assembled; no tangent stiffness matrix is required.
-   #. The critical time step is approximately twice that of the central difference method.
-   #. For stability, :math:`\Delta t \leq \frac{2}{\omega_{max}}`.
-   #. Typical values of :math:`p` are 0.54 to 0.95, for optimal numerical damping.
+   #. With :math:`p = 0.54` the critical time step is almost twice that of the central difference method, but each step has two sub-steps, so the cost per step is also about twice as large.
+   #. The recommended value is :math:`p` = 0.54.
    #. The **-lnvd** local damping is the "simple" law of the :doc:`ExplicitDifferenceStatic` integrator.
 
 Example
