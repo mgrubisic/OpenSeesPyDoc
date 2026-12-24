@@ -59,7 +59,7 @@ article.yue a:has(> img.grit-logo) {
   display: block;
   width: fit-content;
   max-width: 100%;
-  margin: 0.6rem 0 0.9rem auto;
+  margin: 0.6rem 2% 0.9rem auto;
 }
 
 /* Wide screens: the text runs beside the logo (the theme's boxes are flex, which ignores float) */
