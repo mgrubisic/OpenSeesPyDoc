@@ -36,6 +36,34 @@
 
    For any updates, please submit a Pull Request: https://github.com/mgrubisic/OpenSeesPyDoc.
 
+.. Holiday animation, shown until the end of January 6, 2027 (Croatian time). The script picks the file of the
+   active theme mode, so only that one is downloaded, and nothing after that date. This whole part, its rules in
+   shibuya-custom.css and the two WebP files can then be deleted.
+
+.. raw:: html
+
+   <a id="holiday-animation" title="Open the animation in full size" hidden>
+   <img width="1440" height="900" alt="Christmas tree finite element model in OpenSeesPy under the Tabas earthquake: front view, top view and ground motion">
+   </a>
+   <script>
+   (function () {
+     if (Date.now() >= Date.parse("2027-01-07T00:00:00+01:00")) return;
+     var root = document.documentElement;
+     var link = document.getElementById("holiday-animation");
+     var img = link.querySelector("img");
+     function update() {
+       var mode = root.classList.contains("dark") ? "Dark" : "White";
+       var file = "_static/grit/Christmas_Tree_6_FE_Model_" + mode + ".webp";
+       if (link.getAttribute("href") === file) return;
+       link.setAttribute("href", file);
+       img.setAttribute("src", file);
+     }
+     update();
+     link.hidden = false;
+     new MutationObserver(update).observe(root, { attributes: true, attributeFilter: ["class"] });
+   })();
+   </script>
+
 .. important::
 
    **openseespy-grit 3.8.7.1** (``OPS_VERSION 3.8.7.1-grit``) is an OpenSeesPy build made from the fork

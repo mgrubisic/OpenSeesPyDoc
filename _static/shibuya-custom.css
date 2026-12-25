@@ -86,6 +86,23 @@ html.dark article.yue a:has(> img.light-only) {
   display: none;
 }
 
+/* Holiday animation on the homepage (until January 6, 2027): full width of the text column */
+#holiday-animation:not([hidden]) {
+  display: block;
+  margin: 1.25rem 0;
+}
+
+article.yue #holiday-animation img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 1px solid var(--sy-c-border);
+  border-radius: 6px;
+}
+
 /* Footer: larger, bold "GRIT Engineering - Marin Grubišić" */
 .sy-foot-copyright > p:first-child {
   font-size: 1.08rem;
