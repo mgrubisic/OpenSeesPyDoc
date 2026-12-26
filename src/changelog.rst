@@ -9,7 +9,7 @@
   * **Built-in Adaptive Solvers (``openseespy.solvers``):** bundle STKO-style adaptive static and dynamic solvers directly inside ``openseespy-grit`` wheels (:func:`analyze_load_control` / :class:`AdaptiveLoadControl`, :func:`analyze_displacement_control` / :class:`AdaptiveDisplacementControl`, :func:`analyze_transient` / :class:`AdaptiveTransient`, and :func:`analyze_arc_length` / :class:`AdaptiveArcLength` supporting ``MinUnbalDispNorm -detCumulative``, ``ArcLength``, ``ArcLength1``, and ``HSConstraint``) with presets (``stko``, ``aggressive``, ``strict``, ``fixed``), multi-algorithm fallback recovery, temporary test-tolerance relaxation, callback hooks, and HPC MPI ``parallel_mode`` (``auto`` / ``distributed`` lock-step MPI sync via ``mpi4py`` or ``ops.send``/``recv``/``Bcast`` + ``ParallelDisplacementControl``, and ``independent`` for per-rank IDA/MSA sweeps on Supek and Padobran); see :doc:`solvers`
   * CI / Wheels: update Windows ``Verify OpenSeesPy`` check in ``build_test.yml`` to accept ``python3.dll`` (Python stable ABI ``abi3``)
   * Documentation: add :doc:`solvers`
-  * Documentation: add :doc:`MCFTBeamFiber2d`, a reinforced concrete fiber material with shear, yielding stirrups, dowel action, catenary action and fracture of the longitudinal bars. The material is in the branch ``mcft-beam-fiber`` of ``mgrubisic/OpenSees-Master`` and not in the released wheels
+  * Documentation: add :doc:`MCFTBeamFiber2d`, a reinforced concrete fiber material with shear, yielding stirrups, dowel action, catenary action, joint yielding and fracture of the longitudinal bars. The material is in the branch ``mcft-beam-fiber`` of ``mgrubisic/OpenSees-Master`` and not in the released wheels
 
 * **Version 3.8.7.1** (12/21/2026)
 

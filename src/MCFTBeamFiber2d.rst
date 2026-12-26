@@ -10,7 +10,7 @@ This command constructs a reinforced concrete material for 2D fiber sections wit
 
    This material is part of the branch ``mcft-beam-fiber`` of the fork `mgrubisic/OpenSees-Master <https://github.com/mgrubisic/OpenSees-Master/tree/mcft-beam-fiber>`__. It is **not** included in the released ``openseespy`` or ``openseespy-grit`` wheels.
 
-.. function:: nDMaterial('MCFTBeamFiber2d', matTag, fc, epsc0, Ec, ft, rhoy, Ey, fyy, by, <'-epscu', epscu>, <'-fcres', fcres>, <'-epsft', epsft>, <'-rhox', rhox, Ex, fyx, bx>, <'-softening', type>, <'-noSoftening'>, <'-dowel', Gd, taud>, <'-dowelAxial'>, <'-dowelSoft', gams, ratio>, <'-dowelCyclic', chi>, <'-barCatenary', lam>, <'-barFracture', gfr>, <'-crackSlip', lag, Cs>, <'-rho', rho>)
+.. function:: nDMaterial('MCFTBeamFiber2d', matTag, fc, epsc0, Ec, ft, rhoy, Ey, fyy, by, <'-epscu', epscu>, <'-fcres', fcres>, <'-epsft', epsft>, <'-rhox', rhox, Ex, fyx, bx>, <'-softening', type>, <'-noSoftening'>, <'-dowel', Gd, taud>, <'-dowelAxial'>, <'-dowelSoft', gams, ratio>, <'-dowelCyclic', chi>, <'-barCatenary', lam>, <'-barFracture', gfr>, <'-barInteraction'>, <'-crackSlip', lag, Cs>, <'-rho', rho>)
    :noindex:
 
    =====================================   ===========================================================================
@@ -33,6 +33,7 @@ This command constructs a reinforced concrete material for 2D fiber sections wit
    ``chi`` |float|                         cyclic dowel law with pinching: stress at zero slip on reloading, relative to the stress at the largest previous slip (``0 <= chi <= 1``); needs ``'-dowel'``
    ``lam`` |float|                         catenary action: distance between the two plastic hinges of the bar, relative to the length over which the slip is smeared (``lam > 0``); needs ``'-rhox'``
    ``gfr`` |float|                         shear strain at which the longitudinal bar fractures (``gfr > 0``); needs ``'-rhox'``
+   ``'-barInteraction'`` |str|             joint yielding of axial force and dowel action with associated flow, see below; needs ``'-dowel'`` and ``'-rhox'``, replaces ``'-dowelAxial'``, and cannot be used with ``'-dowelCyclic'``
    ``lag, Cs`` |float|                     crack slip: rotation lag in degrees (``0 < lag <= 22.5``) and factor in the softening expression (``0 < Cs <= 1``; ``Cs < 1`` needs ``type`` 2 or 3)
    ``rho`` |float|                         mass density (optional, default ``0``)
    =====================================   ===========================================================================
@@ -87,11 +88,19 @@ With ``'-barCatenary'`` a bar that crosses a sliding crack is treated as incline
 
 There is one bar with one force, and the stresses are work-conjugate to the strains. Dowel action is a separate term; with ``'-dowelAxial'`` it vanishes as the bar yields.
 
-With ``'-barFracture'`` the bar is lost for good once :math:`|\gamma_{12}| \ge` ``gfr``: its axial, dowel and catenary forces are zero from the next step on, in compression too. If the elongation per hinge at fracture is :math:`\delta`, then ``gfr`` :math:`= \sqrt{(L + 2\delta)^2 - L^2}/L_e`. The two options can be used separately.
+With ``'-barInteraction'`` the axial stress :math:`f_{sx}` (less the back stress :math:`\alpha` of the kinematic hardening) and the dowel stress :math:`\tau` share one yield surface,
+
+.. math::
+
+   \left(\frac{f_{sx} - \alpha}{f_{yx}}\right)^2 + \left(\frac{\tau}{\tau_d}\right)^2 = 1
+
+with associated plastic flow, and :math:`\tau_d` softens as given by ``'-dowelSoft'``. ``'-dowelAxial'`` uses the same expression for the strength, but the axial stress is then independent of the dowel: with ``'-barCatenary'`` the bar yields axially at a small slip, dowel action vanishes, and the shear force drops before the inclination of the bar can replace it. With associated flow the axial force develops gradually with the slip and there is no such drop. The option has no parameters. The difference between the two laws depends on the dowel strength. In the members analyzed with a strength limited by cover splitting (8 to 39 % of that of a bar in the core) the first displacement peaks were nearly the same; with the strength of a bar in the core the peak of a column failing in shear was about 9 % smaller. For pure tension and for pure slip without ``'-barCatenary'`` both laws are the same.
+
+With ``'-barFracture'`` the bar is lost for good once :math:`|\gamma_{12}| \ge` ``gfr``: its axial, dowel and catenary forces are zero from the next step on, in compression too. If the elongation per hinge at fracture is :math:`\delta`, then ``gfr`` :math:`= \sqrt{(L + 2\delta)^2 - L^2}/L_e`. ``'-barCatenary'`` and ``'-barFracture'`` can be used separately.
 
 .. note::
 
-   Both parameters depend on the element length and must be given for each bar layer. For a bar in the core, :math:`L = 2 d \sqrt{f_y/(3 c f_c)}` with ``c`` = 5 and :math:`\delta` = 3 mm (8 mm bars) follow Sørensen et al. (2017). For an anchored 20 mm bar tested by Pejatović and Muttoni (2022) this gives fracture at a slip of 1.15 bar diameters (measured 1.10), whereas :math:`\delta = 0.375 d` gives 1.90, with a force at fracture about 30 % too high. With :math:`\delta` = 3 mm the force at fracture was 13 to 24 % too low. Between about 0.2 and 0.8 diameters the force was clearly underestimated (by more than half at 0.5 diameters). A bar that pushes against a thin cover is held only by the stirrups; its hinge distance is much longer and has to be estimated separately. The fracture limit can decide whether a structure survives, so its influence should be checked.
+   Both parameters depend on the element length and must be given for each bar layer. For a bar in the core, :math:`L = 2 d \sqrt{f_y/(3 c f_c)}` with ``c`` = 5 and :math:`\delta` = 3 mm (8 mm bars) follow Sørensen et al. (2017). For an anchored 20 mm bar tested by Pejatović and Muttoni (2022) this gives fracture at a slip of 1.15 bar diameters (measured 1.10), whereas :math:`\delta = 0.375 d` gives 1.90, with a force at fracture at least 30 % too high. These slips do not depend on ``'-barInteraction'``. With it, the force was 21, 18 and 9 % too low at 0.3, 0.5 and 0.8 diameters and 2 to 13 % too high at fracture (:math:`\delta` = 3 mm; the hardening part of the force depends on the element length). With ``'-dowelAxial'`` the force was more than half too low at 0.5 diameters and 13 to 24 % too low at fracture. A bar that pushes against a thin cover is held only by the stirrups; its hinge distance is much longer and has to be estimated separately. The fracture limit can decide whether a structure survives, so its influence should be checked.
 
 With ``'-crackSlip'`` the direction of the principal stresses follows that of the principal strains with a constant lag, as in the Disturbed Stress Field Model (Vecchio, 2000), but in a continuous form.
 
