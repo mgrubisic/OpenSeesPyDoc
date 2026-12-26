@@ -10,7 +10,7 @@ This command constructs a reinforced concrete material for 2D fiber sections wit
 
    This material is part of the branch ``mcft-beam-fiber`` of the fork `mgrubisic/OpenSees-Master <https://github.com/mgrubisic/OpenSees-Master/tree/mcft-beam-fiber>`__. It is **not** included in the released ``openseespy`` or ``openseespy-grit`` wheels.
 
-.. function:: nDMaterial('MCFTBeamFiber2d', matTag, fc, epsc0, Ec, ft, rhoy, Ey, fyy, by, <'-epscu', epscu>, <'-fcres', fcres>, <'-epsft', epsft>, <'-rhox', rhox, Ex, fyx, bx>, <'-softening', type>, <'-noSoftening'>, <'-dowel', Gd, taud>, <'-dowelAxial'>, <'-dowelSoft', gams, ratio>, <'-crackSlip', lag, Cs>, <'-rho', rho>)
+.. function:: nDMaterial('MCFTBeamFiber2d', matTag, fc, epsc0, Ec, ft, rhoy, Ey, fyy, by, <'-epscu', epscu>, <'-fcres', fcres>, <'-epsft', epsft>, <'-rhox', rhox, Ex, fyx, bx>, <'-softening', type>, <'-noSoftening'>, <'-dowel', Gd, taud>, <'-dowelAxial'>, <'-dowelSoft', gams, ratio>, <'-dowelCyclic', chi>, <'-crackSlip', lag, Cs>, <'-rho', rho>)
    :noindex:
 
    =====================================   ===========================================================================
@@ -30,6 +30,7 @@ This command constructs a reinforced concrete material for 2D fiber sections wit
    ``Gd, taud`` |float|                    stiffness and strength of dowel action, as shear stress over the fiber area (optional, default none)
    ``'-dowelAxial'`` |str|                 multiply the dowel strength by :math:`\sqrt{1 - (f_{sx}/f_{yx})^2}`; needs ``'-dowel'`` and ``'-rhox'``
    ``gams, ratio`` |float|                 decay shear strain and residual ratio of the dowel strength after splitting; needs ``'-dowel'`` and ``Gd*gams > (1 - ratio)*taud``
+   ``chi`` |float|                         cyclic dowel law with pinching: stress at zero slip on reloading, relative to the stress at the largest previous slip (``0 <= chi <= 1``); needs ``'-dowel'``
    ``lag, Cs`` |float|                     crack slip: rotation lag in degrees (``0 < lag <= 22.5``) and factor in the softening expression (``0 < Cs <= 1``; ``Cs < 1`` needs ``type`` 2 or 3)
    ``rho`` |float|                         mass density (optional, default ``0``)
    =====================================   ===========================================================================
@@ -59,12 +60,24 @@ Dowel action is an elastic-plastic relation between shear stress and shear strai
 
 where :math:`\kappa` is the accumulated plastic shear strain, :math:`r_d` is ``ratio`` and :math:`\gamma_s` is ``gams``. The parameters depend on the element length, because slip equals shear strain times the length over which it is smeared.
 
+Without ``'-dowelCyclic'`` the stress reverses to the full strength of the opposite direction at once, and slip in either direction weakens both. Tests on dowels do not show this. With ``'-dowelCyclic'`` the stress is an elastic increment confined between two bounds:
+
+* each direction has its own envelope, which is the monotonic law above with the plastic slip of that direction only;
+* reloading follows a straight line from ``chi`` times :math:`\tau_m` at zero slip to the point :math:`(\gamma_m, \tau_m)` of the largest previous slip in the same direction;
+* the bound of one direction vanishes at the residual slip of the other direction.
+
+The response to monotonic loading is the same with and without the option. Closed cycles do not generate energy as long as the axial stress of the bar is constant.
+
+.. note::
+
+   For the reversed and repeated dowel tests in Moradi et al. (2012), which include tests by Vintzeleou and Tassios (1987), ``chi`` = 0.08 was obtained from two specimens and compared with the others, without changing it. The area of the largest loop was 73 and 79 % of the measured one. The residual slip had a mean error of 17 % of the largest slip, somewhat more than the 15 % aimed at. In all these tests the unloading stiffness was roughly 5 to 10 times :math:`E_s I \lambda^3`, a common estimate for dowels (beam on elastic foundation), so ``Gd`` should not be taken from that expression without checking. The tests reached slips of 2.5 mm (reversed) and 4 mm (repeated). Strength loss with the number of cycles at constant slip is not modeled.
+
 With ``'-crackSlip'`` the direction of the principal stresses follows that of the principal strains with a constant lag, as in the Disturbed Stress Field Model (Vecchio, 2000), but in a continuous form.
 
 Response
 --------
 
-``eleResponse(eleTag, 'section', secNum, 'fiber', y, z, 'state')`` (without ``secNum`` for ``zeroLengthSection``) returns 17 values:
+``eleResponse(eleTag, 'section', secNum, 'fiber', y, z, 'state')`` (without ``secNum`` for ``zeroLengthSection``) returns 19 values:
 
    ===========   ===========================================================================
    Index         Quantity
@@ -80,6 +93,7 @@ Response
    14            direction of the principal stresses (radians)
    15            slip strain
    16            accumulated plastic shear strain of the dowel
+   17, 18        largest dowel slip strain in the positive and negative direction (only with ``'-dowelCyclic'``)
    ===========   ===========================================================================
 
 Example
@@ -135,3 +149,5 @@ Units are kN and m.
 * Vecchio, F.J. and Collins, M.P. (1986). The modified compression-field theory for reinforced concrete elements subjected to shear. *ACI Journal*, 83(2), 219-231.
 * Vecchio, F.J. and Collins, M.P. (1993). Compression response of cracked reinforced concrete. *Journal of Structural Engineering*, 119(12), 3590-3610.
 * Vecchio, F.J. (2000). Disturbed stress field model for reinforced concrete: formulation. *Journal of Structural Engineering*, 126(9), 1070-1077.
+* Vintzeleou, E.N. and Tassios, T.P. (1987). Behavior of dowels under cyclic deformations. *ACI Structural Journal*, 84(1), 18-30.
+* Moradi, A.R., Soltani, M. and Tasnimi, A.A. (2012). A simplified constitutive model for dowel action across RC cracks. *Journal of Advanced Concrete Technology*, 10(8), 264-277.
