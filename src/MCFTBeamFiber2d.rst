@@ -46,7 +46,7 @@ The compressive strength is reduced by the factor :math:`\beta`, which depends o
 
 .. warning::
 
-   Types 1 and 2 use the current transverse strain. Strength is therefore regained when that strain is reduced, and **closed strain cycles can generate energy**. Prefer type 3 for cyclic loading and free vibration. While the principal strains grow, types 2 and 3 are the same. The drawback of type 3 is that the strength also remains reduced for compression across a crack that has closed.
+   Types 1 and 2 use the current transverse strain. Strength is therefore regained when that strain is reduced, and **closed strain cycles can generate energy**. Type 3 removes this energy generation (checked without ``'-crackSlip'``). It does not by itself make the response in later cycles independent of the mesh, see the notes below. While the principal strains grow, types 2 and 3 are the same. The drawback of type 3 is that the strength also remains reduced for compression across a crack that has closed.
 
 Dowel action and crack slip
 ---------------------------
@@ -124,7 +124,7 @@ Units are kN and m.
    #. Rupture of the stirrups, buckling of the longitudinal bars and strain-rate effects are not modeled. Check the transverse strain (index 1 of ``state``) against the rupture strain of the stirrups.
    #. ``sendSelf``/``recvSelf`` are supported, including ``database`` ``save``/``restore``.
    #. ``'-crackSlip'`` has been verified numerically, but results with it depended strongly on the mesh. It is experimental and not recommended.
-   #. The material has been compared with tests up to the first displacement peak. The response in later cycles and residual displacements are **not** validated.
+   #. The material has been compared with tests up to the first displacement peak. The response in later cycles and residual displacements are **not** validated, and with ``'-dowelSoft'`` they depended on the mesh in the cases tested, with softening types 2 and 3.
 
 .. seealso::
 
