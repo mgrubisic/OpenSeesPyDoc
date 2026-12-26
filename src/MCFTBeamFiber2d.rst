@@ -10,7 +10,7 @@ This command constructs a reinforced concrete material for 2D fiber sections wit
 
    This material is part of the branch ``mcft-beam-fiber`` of the fork `mgrubisic/OpenSees-Master <https://github.com/mgrubisic/OpenSees-Master/tree/mcft-beam-fiber>`__. It is **not** included in the released ``openseespy`` or ``openseespy-grit`` wheels.
 
-.. function:: nDMaterial('MCFTBeamFiber2d', matTag, fc, epsc0, Ec, ft, rhoy, Ey, fyy, by, <'-epscu', epscu>, <'-fcres', fcres>, <'-epsft', epsft>, <'-rhox', rhox, Ex, fyx, bx>, <'-softening', type>, <'-noSoftening'>, <'-dowel', Gd, taud>, <'-dowelAxial'>, <'-dowelSoft', gams, ratio>, <'-dowelCyclic', chi>, <'-crackSlip', lag, Cs>, <'-rho', rho>)
+.. function:: nDMaterial('MCFTBeamFiber2d', matTag, fc, epsc0, Ec, ft, rhoy, Ey, fyy, by, <'-epscu', epscu>, <'-fcres', fcres>, <'-epsft', epsft>, <'-rhox', rhox, Ex, fyx, bx>, <'-softening', type>, <'-noSoftening'>, <'-dowel', Gd, taud>, <'-dowelAxial'>, <'-dowelSoft', gams, ratio>, <'-dowelCyclic', chi>, <'-barCatenary', lam>, <'-barFracture', gfr>, <'-crackSlip', lag, Cs>, <'-rho', rho>)
    :noindex:
 
    =====================================   ===========================================================================
@@ -31,6 +31,8 @@ This command constructs a reinforced concrete material for 2D fiber sections wit
    ``'-dowelAxial'`` |str|                 multiply the dowel strength by :math:`\sqrt{1 - (f_{sx}/f_{yx})^2}`; needs ``'-dowel'`` and ``'-rhox'``
    ``gams, ratio`` |float|                 decay shear strain and residual ratio of the dowel strength after splitting; needs ``'-dowel'`` and ``Gd*gams > (1 - ratio)*taud``
    ``chi`` |float|                         cyclic dowel law with pinching: stress at zero slip on reloading, relative to the stress at the largest previous slip (``0 <= chi <= 1``); needs ``'-dowel'``
+   ``lam`` |float|                         catenary action: distance between the two plastic hinges of the bar, relative to the length over which the slip is smeared (``lam > 0``); needs ``'-rhox'``
+   ``gfr`` |float|                         shear strain at which the longitudinal bar fractures (``gfr > 0``); needs ``'-rhox'``
    ``lag, Cs`` |float|                     crack slip: rotation lag in degrees (``0 < lag <= 22.5``) and factor in the softening expression (``0 < Cs <= 1``; ``Cs < 1`` needs ``type`` 2 or 3)
    ``rho`` |float|                         mass density (optional, default ``0``)
    =====================================   ===========================================================================
@@ -72,12 +74,31 @@ The response to monotonic loading is the same with and without the option. Close
 
    For the reversed and repeated dowel tests in Moradi et al. (2012), which include tests by Vintzeleou and Tassios (1987), ``chi`` = 0.08 was obtained from two specimens and compared with the others, without changing it. The area of the largest loop was 73 and 79 % of the measured one. The residual slip had a mean error of 17 % of the largest slip, somewhat more than the 15 % aimed at. In all these tests the unloading stiffness was roughly 5 to 10 times :math:`E_s I \lambda^3`, a common estimate for dowels (beam on elastic foundation), so ``Gd`` should not be taken from that expression without checking. The tests reached slips of 2.5 mm (reversed) and 4 mm (repeated). Strength loss with the number of cycles at constant slip is not modeled.
 
+Catenary action and bar fracture
+--------------------------------
+
+With ``'-barCatenary'`` a bar that crosses a sliding crack is treated as inclined between two plastic hinges at the distance :math:`L`. For the slip :math:`s = \gamma_{12} L_e`, where :math:`L_e` is the length over which the slip is smeared, and :math:`\lambda = L/L_e` (``lam``):
+
+.. math::
+
+   \varepsilon_{sx} = \varepsilon_{11} + \sqrt{\lambda^2 + \gamma_{12}^2} - \lambda, \qquad
+   \sigma_{11} \mathrel{+}= \rho_x f_{sx}, \qquad
+   \sigma_{12} \mathrel{+}= \rho_x f_{sx} \frac{\gamma_{12}}{\sqrt{\lambda^2 + \gamma_{12}^2}}
+
+There is one bar with one force, and the stresses are work-conjugate to the strains. Dowel action is a separate term; with ``'-dowelAxial'`` it vanishes as the bar yields.
+
+With ``'-barFracture'`` the bar is lost for good once :math:`|\gamma_{12}| \ge` ``gfr``: its axial, dowel and catenary forces are zero from the next step on, in compression too. If the elongation per hinge at fracture is :math:`\delta`, then ``gfr`` :math:`= \sqrt{(L + 2\delta)^2 - L^2}/L_e`. The two options can be used separately.
+
+.. note::
+
+   Both parameters depend on the element length and must be given for each bar layer. For a bar in the core, :math:`L = 2 d \sqrt{f_y/(3 c f_c)}` with ``c`` = 5 and :math:`\delta` = 3 mm (8 mm bars) follow Sørensen et al. (2017). For an anchored 20 mm bar tested by Pejatović and Muttoni (2022) this gives fracture at a slip of 1.15 bar diameters (measured 1.10), whereas :math:`\delta = 0.375 d` gives 1.90, with a force at fracture about 30 % too high. With :math:`\delta` = 3 mm the force at fracture was 13 to 24 % too low. Between about 0.2 and 0.8 diameters the force was clearly underestimated (by more than half at 0.5 diameters). A bar that pushes against a thin cover is held only by the stirrups; its hinge distance is much longer and has to be estimated separately. The fracture limit can decide whether a structure survives, so its influence should be checked.
+
 With ``'-crackSlip'`` the direction of the principal stresses follows that of the principal strains with a constant lag, as in the Disturbed Stress Field Model (Vecchio, 2000), but in a continuous form.
 
 Response
 --------
 
-``eleResponse(eleTag, 'section', secNum, 'fiber', y, z, 'state')`` (without ``secNum`` for ``zeroLengthSection``) returns 19 values:
+``eleResponse(eleTag, 'section', secNum, 'fiber', y, z, 'state')`` (without ``secNum`` for ``zeroLengthSection``) returns 20 values:
 
    ===========   ===========================================================================
    Index         Quantity
@@ -94,6 +115,7 @@ Response
    15            slip strain
    16            accumulated plastic shear strain of the dowel
    17, 18        largest dowel slip strain in the positive and negative direction (only with ``'-dowelCyclic'``)
+   19            1 if the longitudinal bar has fractured, otherwise 0
    ===========   ===========================================================================
 
 Example
@@ -138,7 +160,8 @@ Units are kN and m.
    #. Rupture of the stirrups, buckling of the longitudinal bars and strain-rate effects are not modeled. Check the transverse strain (index 1 of ``state``) against the rupture strain of the stirrups.
    #. ``sendSelf``/``recvSelf`` are supported, including ``database`` ``save``/``restore``.
    #. ``'-crackSlip'`` has been verified numerically, but results with it depended strongly on the mesh. It is experimental and not recommended.
-   #. The material has been compared with tests up to the first displacement peak. The response in later cycles and residual displacements are **not** validated, and with ``'-dowelSoft'`` they depended on the mesh in the cases tested, with softening types 2 and 3. ``'-dowelCyclic'`` did not remove this dependence. The law has no loss of strength in repeated cycles of the same amplitude (about 25 % after five cycles in the tests of Vintzeleou and Tassios, 1987), no catenary action and no fracture of the bar, so slips of the order of the bar diameter are outside its range.
+   #. The material has been compared with tests up to the first displacement peak. The response in later cycles and residual displacements are **not** validated, and with ``'-dowelSoft'`` they depended on the mesh in the cases tested, with softening types 2 and 3. ``'-dowelCyclic'`` did not remove this dependence. The law has no loss of strength in repeated cycles of the same amplitude (about 25 % after five cycles in the tests of Vintzeleou and Tassios, 1987), and, without ``'-barCatenary'`` and ``'-barFracture'``, no catenary action and no fracture of the bar, so slips of the order of the bar diameter are then outside its range.
+   #. With ``'-barFracture'``, the slip at the critical section, and so the fracture of the bar, depended on the mesh in the column test and in the frames analyzed. The first displacement peak was much less sensitive, except close to failure, where one case survived on one mesh and failed on a finer one. The fracture limit does not depend on the strain rate or on the axial force.
 
 .. seealso::
 
@@ -150,4 +173,6 @@ Units are kN and m.
 * Vecchio, F.J. and Collins, M.P. (1993). Compression response of cracked reinforced concrete. *Journal of Structural Engineering*, 119(12), 3590-3610.
 * Vecchio, F.J. (2000). Disturbed stress field model for reinforced concrete: formulation. *Journal of Structural Engineering*, 126(9), 1070-1077.
 * Vintzeleou, E.N. and Tassios, T.P. (1987). Behavior of dowels under cyclic deformations. *ACI Structural Journal*, 84(1), 18-30.
+* Sørensen, J.H., Hoang, L.C., Olesen, J.F. and Fischer, G. (2017). Testing and modeling dowel and catenary action in rebars crossing shear joints in RC. *Engineering Structures*, 145, 234-245.
+* Pejatović, M. and Muttoni, A. (2022). Experimental investigation of dowel action using advanced measurement techniques. *14th fib International PhD Symposium in Civil Engineering*, Rome, 573-580.
 * Moradi, A.R., Soltani, M. and Tasnimi, A.A. (2012). A simplified constitutive model for dowel action across RC cracks. *Journal of Advanced Concrete Technology*, 10(8), 264-277.
