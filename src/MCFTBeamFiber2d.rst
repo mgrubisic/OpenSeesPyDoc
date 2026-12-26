@@ -138,7 +138,7 @@ Units are kN and m.
    #. Rupture of the stirrups, buckling of the longitudinal bars and strain-rate effects are not modeled. Check the transverse strain (index 1 of ``state``) against the rupture strain of the stirrups.
    #. ``sendSelf``/``recvSelf`` are supported, including ``database`` ``save``/``restore``.
    #. ``'-crackSlip'`` has been verified numerically, but results with it depended strongly on the mesh. It is experimental and not recommended.
-   #. The material has been compared with tests up to the first displacement peak. The response in later cycles and residual displacements are **not** validated, and with ``'-dowelSoft'`` they depended on the mesh in the cases tested, with softening types 2 and 3.
+   #. The material has been compared with tests up to the first displacement peak. The response in later cycles and residual displacements are **not** validated, and with ``'-dowelSoft'`` they depended on the mesh in the cases tested, with softening types 2 and 3. ``'-dowelCyclic'`` did not remove this dependence.
 
 .. seealso::
 
