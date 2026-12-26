@@ -63,6 +63,10 @@ Dowel action is an elastic-plastic relation between shear stress and shear strai
 
 where :math:`\kappa` is the accumulated plastic shear strain, :math:`r_d` is ``ratio`` and :math:`\gamma_s` is ``gams``. The parameters depend on the element length, because slip equals shear strain times the length over which it is smeared.
 
+.. note::
+
+   Set ``taud`` and ``'-dowelSoft'`` for each bar layer according to the direction in which its bars push. Bars pushing towards a thin cover can split it off, so their strength is limited by splitting and drops afterwards. Bars pushing into the core can reach a strength of about :math:`1.3 d^2 \sqrt{f_c f_y}` per bar (Vintzeleou and Tassios, 1987). Anchored bars perpendicular to the crack showed no drop; a 14 mm bar crossing the crack at 45° lost about 20 % up to a slip of 0.4 diameters and then recovered (Pejatović and Muttoni, 2022). Treat the core value as an upper bound for thick bars that are not confined by stirrups: in the same tests, which had no stirrups, two 18 mm bars with a side cover of 40 mm reached roughly 25 % less (the yield strength is not reported there and was assumed as 420 to 500 MPa). The direction reverses when the member moves back, which constant parameters do not represent. In the frames analyzed this choice changed the first displacement peak by up to about 40 % and decided whether some columns failed in the first stroke, so both limits should be checked.
+
 Without ``'-dowelCyclic'`` the stress reverses to the full strength of the opposite direction at once, and slip in either direction weakens both. Tests on dowels do not show the immediate reversal; for bars close to a thin cover, however, the direction towards the cover was weaker (Vintzeleou and Tassios, 1987). With ``'-dowelCyclic'`` the stress is an elastic increment confined between two bounds:
 
 * each direction has its own envelope, which is the monotonic law above with the plastic slip of that direction only;
