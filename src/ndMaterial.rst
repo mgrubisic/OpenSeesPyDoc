@@ -46,6 +46,7 @@ The following contain information about available ``matType``:
 #. :doc:`AcousticMedium`
 #. :doc:`ASDConcrete3D`
 #. :doc:`FariaPlasticDamage`
+#. :doc:`MCFTBeamFiber2d`
 #. :doc:`MultiSurfCrack2D`
 #. :doc:`ASDPlasticMaterial3D`
 #. :doc:`BeamFiber`
@@ -81,6 +82,7 @@ The following contain information about available ``matType``:
    AcousticMedium
    ASDConcrete3D
    FariaPlasticDamage
+   MCFTBeamFiber2d
    MultiSurfCrack2D
    ASDPlasticMaterial3D
    BeamFiber
