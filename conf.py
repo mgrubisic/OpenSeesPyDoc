@@ -135,7 +135,6 @@ if DOCS_THEME == 'shibuya':
         'toctree_maxdepth': 4,
         'toctree_titles_only': True,
         'toctree_includehidden': True,
-        'github_url': 'https://github.com/mgrubisic/OpenSeesPyDoc',
         'open_in_chatgpt': True,
         'open_in_claude': True,
         'open_in_perplexity': True,
@@ -143,8 +142,6 @@ if DOCS_THEME == 'shibuya':
     html_sidebars = {
         '**': [
             'sidebars/localtoc.html',
-            'sidebars/repo-stats.html',
-            'sidebars/edit-this-page.html',
         ]
     }
     html_context = {
