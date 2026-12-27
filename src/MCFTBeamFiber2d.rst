@@ -8,7 +8,7 @@ This command constructs a reinforced concrete material for 2D fiber sections wit
 
 .. important::
 
-   This material is part of the branch ``mcft-beam-fiber`` of the fork `mgrubisic/OpenSees-Master <https://github.com/mgrubisic/OpenSees-Master/tree/mcft-beam-fiber>`__. It is **not** included in the released ``openseespy`` or ``openseespy-grit`` wheels.
+   This material is under development for the OpenSees-GRIT build. It is **not** included in the released ``openseespy`` or ``openseespy-grit`` wheels.
 
 .. function:: nDMaterial('MCFTBeamFiber2d', matTag, fc, epsc0, Ec, ft, rhoy, Ey, fyy, by, <'-epscu', epscu>, <'-fcres', fcres>, <'-epsft', epsft>, <'-rhox', rhox, Ex, fyx, bx>, <'-softening', type>, <'-noSoftening'>, <'-dowel', Gd, taud>, <'-dowelAxial'>, <'-dowelSoft', gams, ratio>, <'-dowelCyclic', chi>, <'-barCatenary', lam>, <'-barFracture', gfr>, <'-barInteraction'>, <'-crackSlip', lag, Cs>, <'-rho', rho>)
    :noindex:

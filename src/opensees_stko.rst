@@ -4,7 +4,13 @@
  Companion Python Toolkit (Local & HPC)
 =============================================================
 
-The `mgrubisic/OpenSees-Master <https://github.com/mgrubisic/OpenSees-Master>`_ repository includes the pure-Python package ``opensees-stko`` under ``python_tools/`` (zero ``PyMpc`` / STKO dependency, serial and MPI-safe for both workstations and HPC clusters), plus PEP 561 IDE type stubs (``openseespy-stubs``).
+.. important::
+
+   **Not publicly available.** ``python_tools/`` (``opensees-stko``, ``openseespy-stubs`` and ``mpco_fast``) and ``hpc/`` are part of
+   the OpenSees-GRIT source code, which is currently not public, and they are not in the released ``openseespy-grit`` wheels.
+   The installation commands below need that source code.
+
+The OpenSees-GRIT source code includes the pure-Python package ``opensees-stko`` under ``python_tools/`` (zero ``PyMpc`` / STKO dependency, serial and MPI-safe for both workstations and HPC clusters), plus PEP 561 IDE type stubs (``openseespy-stubs``).
 
 Installation
 ------------
@@ -84,7 +90,7 @@ Pure-Python translations of ASDEA STKO's adaptive convergence templates enhanced
 
 .. note::
 
-   **Choosing between Levels 1, 2, and 3:** When ``mpco_fast`` is installed, ``MPCOReader(..., backend="auto")`` activates Level 3 automatically for direct ``.mpco`` reads, streaming all-node envelopes, and speeding up ``MPCO -> Parquet`` export. For multi-record IDA/MSA suites (tens or hundreds of ground motions), combine Level 3 + Level 2: export selected nodes/elements/drifts once on HPC with ``stko-mpco-export`` (shrinking multi-GB ``.mpco`` archives to compact ZSTD Parquet files), then run interactive lazy/streaming queries in Polars (Rust) in milliseconds. See ``hpc/MPCO_FAST_POSTPROCESSING.md`` in ``mgrubisic/OpenSees-Master`` for full examples, PBS/SLURM scripts, and benchmarks.
+   **Choosing between Levels 1, 2, and 3:** When ``mpco_fast`` is installed, ``MPCOReader(..., backend="auto")`` activates Level 3 automatically for direct ``.mpco`` reads, streaming all-node envelopes, and speeding up ``MPCO -> Parquet`` export. For multi-record IDA/MSA suites (tens or hundreds of ground motions), combine Level 3 + Level 2: export selected nodes/elements/drifts once on HPC with ``stko-mpco-export`` (shrinking multi-GB ``.mpco`` archives to compact ZSTD Parquet files), then run interactive lazy/streaming queries in Polars (Rust) in milliseconds. Full examples, PBS/SLURM scripts, and benchmarks are in ``hpc/MPCO_FAST_POSTPROCESSING.md`` (not publicly available).
 
 5. Drop-in Safety Wrapper (``opensees_stko.safe_ops.SafeModel``)
 ----------------------------------------------------------------

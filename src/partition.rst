@@ -25,7 +25,7 @@
 .. note::
 
    #. Call ``ops.partition()`` **once**, after building the identical model (nodes, materials, sections, elements, masses, restraints, and constraints) on all MPI ranks and **before** creating recorders, linear systems, numberers, or analyses.
-   #. In ``mgrubisic/OpenSees-Master`` (upstream PR `#1878 <https://github.com/OpenSees/OpenSees/pull/1878>`__), ``'-ufactor'`` parsing was fixed to assign the METIS imbalance tolerance properly and a compile-time ``static_assert`` verifies 32-bit METIS ``idx_t`` compatibility with ``MPI_INT``.
+   #. In the OpenSees-GRIT build (upstream PR `#1878 <https://github.com/OpenSees/OpenSees/pull/1878>`__), ``'-ufactor'`` parsing was fixed to assign the METIS imbalance tolerance properly and a compile-time ``static_assert`` verifies 32-bit METIS ``idx_t`` compatibility with ``MPI_INT``.
 
 Example
 ^^^^^^^

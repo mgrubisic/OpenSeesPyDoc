@@ -29,7 +29,7 @@
 
 .. note::
 
-   #. In ``mgrubisic/OpenSees-Master`` (upstream PR `#1877 <https://github.com/OpenSees/OpenSees/pull/1877>`__), argument parsing in ``OPS_MumpsSolver()`` was fixed so option pairs such as ``ops.system('Mumps', '-ICNTL14', 80)`` are always parsed reliably, and sequential builds construct the proper ``MumpsSOE`` object.
+   #. In the OpenSees-GRIT build (upstream PR `#1877 <https://github.com/OpenSees/OpenSees/pull/1877>`__), argument parsing in ``OPS_MumpsSolver()`` was fixed so option pairs such as ``ops.system('Mumps', '-ICNTL14', 80)`` are always parsed reliably, and sequential builds construct the proper ``MumpsSOE`` object.
    #. In parallel OpenSeesPy-MP (``_PARALLEL_INTERPRETERS``), ``Mumps`` is the recommended implicit solver for static and transient analyses, typically paired with hybrid MPI + OpenMP (e.g., 16--32 MPI ranks × 4 OpenMP threads per HPC node) and :doc:`ParallelRCMNumberer`.
 
 Example

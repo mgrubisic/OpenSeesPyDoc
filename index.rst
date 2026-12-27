@@ -66,8 +66,8 @@
 
 .. important::
 
-   **openseespy-grit 3.8.7.1** (``OPS_VERSION 3.8.7.1-grit``) is an OpenSeesPy build made from the fork
-   `mgrubisic/OpenSees-Master <https://github.com/mgrubisic/OpenSees-Master>`_ (tag `v3.8.7.1 <https://github.com/mgrubisic/OpenSees-Master/releases/tag/v3.8.7.1>`_).
+   **openseespy-grit 3.8.7.1** (``OPS_VERSION 3.8.7.1-grit``) is an OpenSeesPy build with additional features, developed by GRIT Engineering
+   from the `OpenSees <https://github.com/OpenSees/OpenSees>`_ source code. The released packages are public; the source code of the additional features is currently not publicly available.
 
    * **Platforms:** Windows (x86_64) and Linux (manylinux_2_28, x86_64).
    * **Python:** 3.11, 3.12, 3.13, 3.14 and 3.15.

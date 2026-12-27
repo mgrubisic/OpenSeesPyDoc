@@ -56,4 +56,4 @@ Example
    beta = 0.25 * (1.0 + alphaM - alphaF) ** 2
    ops.integrator('GS4', gamma, beta, alphaF, alphaM)
 
-Code Ported from: `OpenSees/xara <https://xara.dev>`__ (Claudio M. Perez) into ``mgrubisic/OpenSees-Master``.
+Code Ported from: `OpenSees/xara <https://xara.dev>`__ (Claudio M. Perez) into the OpenSees-GRIT build.

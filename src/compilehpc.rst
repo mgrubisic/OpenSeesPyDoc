@@ -4,9 +4,15 @@
  Compiling Parallel OpenSeesPy-MP on Linux HPC
 ================================================
 
-In `mgrubisic/OpenSees-Master <https://github.com/mgrubisic/OpenSees-Master>`_, the CMake build system supports building a parallel MPI-enabled ``OpenSeesPy`` extension (``_PARALLEL_INTERPRETERS``) via the option ``-DOPS_PARALLEL_PYTHON=ON`` (linking MPI, METIS 5 with 32-bit ``idx_t``, MUMPS 5.5.1, ScaLAPACK/BLAS, OpenMP, and HDF5 for :doc:`MPCORecorder`).
+.. important::
 
-Turnkey build scripts and OpenPBS job templates are provided in ``hpc/`` of ``OpenSees-Master`` for two Srce HPC clusters:
+   **Not publicly available.** The build option ``-DOPS_PARALLEL_PYTHON=ON`` and the scripts and guides in ``hpc/`` are part of
+   the OpenSees-GRIT source code, which is currently not public. They are not in the official OpenSees repository, and the released
+   ``openseespy-grit`` wheels are serial.
+
+In the OpenSees-GRIT source code, the CMake build system supports building a parallel MPI-enabled ``OpenSeesPy`` extension (``_PARALLEL_INTERPRETERS``) via the option ``-DOPS_PARALLEL_PYTHON=ON`` (linking MPI, METIS 5 with 32-bit ``idx_t``, MUMPS 5.5.1, ScaLAPACK/BLAS, OpenMP, and HDF5 for :doc:`MPCORecorder`).
+
+Turnkey build scripts and OpenPBS job templates are provided in ``hpc/`` for two Srce HPC clusters:
 
 * **Srce Supek** (HPE Cray EX2500, 2× AMD EPYC 7763 Zen 3 / 128 physical cores per node, HPE Cray Slingshot 200 Gbps, Cray MPICH 8.1.26, Cray LibSci, Cray HDF5 1.14.3.5):
   ``hpc/build_supek_mp.sh``, ``hpc/run_supek_mp.pbs``, ``hpc/SUPEK_MP.md``.
@@ -41,4 +47,4 @@ Cluster-Specific Execution Notes
    * **Supek (SMT=2 core binding):** Always specify ``:mpiprocs=<PPN>:ompthreads=<OMP_NT>`` in ``#PBS -l select=...`` (and ``-l place=scatter`` for multi-node jobs) together with ``mpiexec -n ${MPI_NP} --ppn ${PPN} --depth ${OMP_NT} --cpu-bind depth``.
    * **Padobran (Lmod & ``set -u``):** Wrap ``source /etc/profile`` and ``module load`` inside ``set +u ... set -u`` in strict bash scripts.
    * **Recommended layouts:** Hybrid MPI × OpenMP (``32×4`` on a 128-core Supek node, ``16×4`` on 64 Padobran cores) for implicit :doc:`Mumps`; pure MPI (``OMP_NUM_THREADS=1``) for explicit :doc:`MPIDiagonal` + :doc:`ExplicitBathe`.
-   * **Serial-to-parallel migration guide:** See ``hpc/LLM_MIGRATION_GUIDE_HPC_PARALLEL.md`` in ``mgrubisic/OpenSees-Master``.
+   * **Serial-to-parallel migration guide:** See ``hpc/LLM_MIGRATION_GUIDE_HPC_PARALLEL.md`` (not publicly available).

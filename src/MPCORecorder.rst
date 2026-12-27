@@ -22,7 +22,7 @@
    ``regionTag`` |int|                         record only the nodes and elements of this :doc:`region` (optional: default = the whole model). **-R** can be given more than once to record several regions
    ``deltaT`` |float|                          record only when at least this much time has passed since the last record (optional: default = record every step)
    ``numSteps`` |int|                          record every **numSteps** steps (optional: default = record every step)
-   ``'-sync'`` |str|                           **(Parallel OpenSeesPy-MP / ``_PARALLEL_INTERPRETERS``)** opt-in flag that synchronizes ``MODEL_STAGE[k]`` creation across all MPI ranks via ``MPI_Allreduce`` whenever ``domainChange()``, ``wipeAnalysis()``, or element removal occurs asymmetrically across partitions (optional; available in ``mgrubisic/OpenSees-Master``, upstream PR `#1876 <https://github.com/OpenSees/OpenSees/pull/1876>`__)
+   ``'-sync'`` |str|                           **(Parallel OpenSeesPy-MP / ``_PARALLEL_INTERPRETERS``)** opt-in flag that synchronizes ``MODEL_STAGE[k]`` creation across all MPI ranks via ``MPI_Allreduce`` whenever ``domainChange()``, ``wipeAnalysis()``, or element removal occurs asymmetrically across partitions (optional; available in the OpenSees-GRIT build, upstream PR `#1876 <https://github.com/OpenSees/OpenSees/pull/1876>`__)
    =========================================   ============================================================================================================================================================
 
 .. note::

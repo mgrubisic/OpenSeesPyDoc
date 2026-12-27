@@ -28,4 +28,4 @@
 
 .. note::
 
-   In ``mgrubisic/OpenSees-Master``, ``NormDispOrUnbalance`` accepts 3, 4, 5, or 6 arguments cleanly and is registered in ``FEM_ObjectBrokerAllClasses`` for ``OpenSeesMP`` and ``save``/``restore``.
+   In the OpenSees-GRIT build, ``NormDispOrUnbalance`` accepts 3, 4, 5, or 6 arguments cleanly and is registered in ``FEM_ObjectBrokerAllClasses`` for ``OpenSeesMP`` and ``save``/``restore``.

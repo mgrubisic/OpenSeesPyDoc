@@ -9,7 +9,7 @@
    **Availability in OpenSeesPy**
 
    In version 3.8.6, ``ExplicitBathe`` was registered only in the Tcl interpreter.
-   In ``mgrubisic/OpenSees-Master`` and ``openseespy-grit`` 3.8.7.1 (upstream PR `#1880 <https://github.com/OpenSees/OpenSees/pull/1880>`__),
+   In the OpenSees-GRIT build (``openseespy-grit`` 3.8.7.1; upstream PR `#1880 <https://github.com/OpenSees/OpenSees/pull/1880>`__),
    ``ExplicitBathe`` is registered in the Python interpreter with full support for all
    four call signatures (including the numeric ``flag`` argument and ``'-lnvd'``), and
    per-step ``max acceleration`` debug output has been removed.

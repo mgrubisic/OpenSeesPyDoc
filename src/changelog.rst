@@ -4,16 +4,21 @@
   Change Log
 ==============
 
+.. note::
+
+   The items under *Unreleased*, the HPC build scripts (``hpc/``), the companion package ``opensees_stko`` (``python_tools/``)
+   and the source code of the additional OpenSees-GRIT features are currently not publicly available.
+
 * **Unreleased** (after v3.8.7.1, 12/21/2026)
 
   * **Built-in Adaptive Solvers (``openseespy.solvers``):** bundle STKO-style adaptive static and dynamic solvers directly inside ``openseespy-grit`` wheels (:func:`analyze_load_control` / :class:`AdaptiveLoadControl`, :func:`analyze_displacement_control` / :class:`AdaptiveDisplacementControl`, :func:`analyze_transient` / :class:`AdaptiveTransient`, and :func:`analyze_arc_length` / :class:`AdaptiveArcLength` supporting ``MinUnbalDispNorm -detCumulative``, ``ArcLength``, ``ArcLength1``, and ``HSConstraint``) with presets (``stko``, ``aggressive``, ``strict``, ``fixed``), multi-algorithm fallback recovery, temporary test-tolerance relaxation, callback hooks, and HPC MPI ``parallel_mode`` (``auto`` / ``distributed`` lock-step MPI sync via ``mpi4py`` or ``ops.send``/``recv``/``Bcast`` + ``ParallelDisplacementControl``, and ``independent`` for per-rank IDA/MSA sweeps on Supek and Padobran); see :doc:`solvers`
   * CI / Wheels: update Windows ``Verify OpenSeesPy`` check in ``build_test.yml`` to accept ``python3.dll`` (Python stable ABI ``abi3``)
   * Documentation: add :doc:`solvers`
-  * Documentation: add :doc:`MCFTBeamFiber2d`, a reinforced concrete fiber material with shear, yielding stirrups, dowel action, catenary action, joint yielding and fracture of the longitudinal bars. The material is in the branch ``mcft-beam-fiber`` of ``mgrubisic/OpenSees-Master`` and not in the released wheels
+  * Documentation: add :doc:`MCFTBeamFiber2d`, a reinforced concrete fiber material with shear, yielding stirrups, dowel action, catenary action, joint yielding and fracture of the longitudinal bars. The material is under development and not in the released wheels
 
 * **Version 3.8.7.1** (12/21/2026)
 
-  * ``mgrubisic/OpenSees-Master`` HPC parallel & Python updates:
+  * OpenSees-GRIT HPC parallel & Python updates:
 
     * Add CMake option ``-DOPS_PARALLEL_PYTHON=ON`` to compile parallel ``OpenSeesPy`` (``_PARALLEL_INTERPRETERS``: MPI + METIS 5 + MUMPS + ScaLAPACK + HDF5), with turnkey build and PBS templates for Srce Supek (HPE Cray EX2500, Cray MPICH + Slingshot 200 Gbps, Zen 3 ``ARCH_FLAGS``, optional ``USE_MKL=1``) and Srce Padobran (OpenMPI + OpenBLAS/ScaLAPACK, optional ``USE_MKL=1``); see :doc:`compilehpc`
     * :doc:`MPCORecorder`: add opt-in ``'-sync'`` flag to synchronize ``MODEL_STAGE[k]`` indices across MPI ranks under ``_PARALLEL_INTERPRETERS`` (`#1876 <https://github.com/OpenSees/OpenSees/pull/1876>`__, merged upstream)

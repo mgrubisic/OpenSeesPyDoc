@@ -43,4 +43,4 @@ References
 
 #. Hsu, T.T.C. and Mo, Y.L. (2010). *Unified Theory of Concrete Structures*. John Wiley & Sons.
 
-Code Written by: **J. Zhong**, ported from `OpenSees/xara <https://xara.dev>`__ into ``mgrubisic/OpenSees-Master``.
+Code Written by: **J. Zhong**, ported from `OpenSees/xara <https://xara.dev>`__ into the OpenSees-GRIT build.

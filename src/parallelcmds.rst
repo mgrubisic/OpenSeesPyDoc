@@ -37,7 +37,7 @@ Common problems and parallel best practices:
 #. Poor model decomposition will cause load imbalance: tune :doc:`partition` with ``'-ufactor'`` if needed.
 #. For implicit analyses use :doc:`Mumps` with :doc:`ParallelRCMNumberer` (and hybrid MPI × OpenMP); for explicit dynamic analyses use :doc:`MPIDiagonal` with :doc:`ExplicitBathe` or :doc:`explicitDifference` in pure-MPI mode (``OMP_NUM_THREADS=1``).
 #. For static displacement control in OpenSeesPy-MP (``_PARALLEL_INTERPRETERS``), always use :doc:`ParallelDisplacementControl` (not ``DistributedDisplacementControl``).
-#. In ``mgrubisic/OpenSees-Master`` (upstream PR `#1879 <https://github.com/OpenSees/OpenSees/pull/1879>`__), ``MPI_MachineBroker`` guards ``MPI_Finalized()`` so Python scripts combining ``openseespy.opensees`` with ``mpi4py`` exit cleanly without aborting.
+#. In the OpenSees-GRIT build (upstream PR `#1879 <https://github.com/OpenSees/OpenSees/pull/1879>`__), ``MPI_MachineBroker`` guards ``MPI_Finalized()`` so Python scripts combining ``openseespy.opensees`` with ``mpi4py`` exit cleanly without aborting.
 #. On shared partition-boundary nodes, average kinematic results (``nodeDisp``, ``nodeVel``, ``nodeAccel``) and sum force/reaction results (``nodeReaction``) across owning ranks — handled automatically by the :doc:`opensees_stko` toolkit.
 
 

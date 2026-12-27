@@ -28,4 +28,4 @@
 
 .. note::
 
-   In ``mgrubisic/OpenSees-Master``, ``NormDispAndUnbalance`` accepts 3, 4, 5, or 6 arguments cleanly (fixing the upstream parser bug that required 4 arguments and overwrote ``iter``/``pFlag`` when 6 arguments were supplied) and is registered in ``FEM_ObjectBrokerAllClasses`` for ``OpenSeesMP`` and ``save``/``restore``.
+   In the OpenSees-GRIT build, ``NormDispAndUnbalance`` accepts 3, 4, 5, or 6 arguments cleanly (fixing the upstream parser bug that required 4 arguments and overwrote ``iter``/``pFlag`` when 6 arguments were supplied) and is registered in ``FEM_ObjectBrokerAllClasses`` for ``OpenSeesMP`` and ``save``/``restore``.

@@ -35,4 +35,4 @@ Example
    # Equivalent alias with custom 64 MiB scatter cache
    ops.system('SparseGenCSC', '-det', '-maxScatterBytes', 64 * 1024 * 1024)
 
-Code Ported from: `OpenSees/xara <https://xara.dev>`__ into ``mgrubisic/OpenSees-Master``.
+Code Ported from: `OpenSees/xara <https://xara.dev>`__ into the OpenSees-GRIT build.

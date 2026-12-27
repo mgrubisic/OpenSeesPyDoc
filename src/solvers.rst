@@ -4,6 +4,11 @@
 Adaptive Solvers (``openseespy.solvers``)
 ================================================
 
+.. important::
+
+   **Not yet publicly available.** ``openseespy.solvers`` was added after ``openseespy-grit`` 3.8.7.1, so the released wheels
+   do not include it.
+
 The built-in :mod:`openseespy.solvers` package bundled with ``openseespy-grit``
 provides STKO-style adaptive static and dynamic analysis drivers directly inside
 the wheel, requiring no external dependencies.
