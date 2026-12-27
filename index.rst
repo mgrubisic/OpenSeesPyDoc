@@ -7,6 +7,10 @@
 
 .. include:: src/sub.txt
 
+=====================
+ GRIT OpenSees Build
+=====================
+
 .. admonition:: The latest OpenSees-GRIT build and its associated documentation are maintained by
    :class: note
 
@@ -90,9 +94,9 @@
    `github issues <https://github.com/mgrubisic/OpenSeesPyDoc/issues>`_.
 
 
-========================
- The OpenSeesPy Library
-========================
+The OpenSeesPy Library
+======================
+
 `OpenSeesPy`_ is a `Python 3`_ interpreter of `OpenSees`_.
 A minimum script is shown below:
 
