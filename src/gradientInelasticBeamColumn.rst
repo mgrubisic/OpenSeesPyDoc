@@ -44,7 +44,9 @@ NOTES:
 
     #. The beam integration method shall be trapezoidal, Simpson's, or Newton-Cotes.
     #. The total number of integration points is recommended to exceed (1.5L ⁄ lc + 1) when Simpson's and Newton-Cotes integration methods are used, and (3L ⁄ lc + 1) when trapezoidal integration method is used (L = beam length and lc = characteristic length).
-    #. The element does not support :func:`eleLoad`. Element loads are ignored **without a warning**: ``analyze`` returns 0, but the load has no effect. Apply distributed loads as equivalent loads at the nodes.
+    #. **Element loads.** Up to and including v3.8.7.1 the element ignores :func:`eleLoad` **without a warning**: ``analyze`` returns 0, but the load has no effect. With these versions apply distributed loads as equivalent loads at the nodes. The development version supports uniform, partial (trapezoidal) and point loads in 2D and 3D; other load types give a warning.
+    #. With element loads (development version) use a convergence test on the unbalance, e.g. :doc:`normUnbalance`. A load on a member with rotationally free ends gives no unbalance before the first element update, so :doc:`normDispIncr` can accept the step at once, with zero rotations. The same applies to :doc:`forceBeamColumn`.
+    #. With ``lc`` > 0 the deflections under distributed loads differ from beam theory by design, because the curvature is averaged over ``lc``. The element reduces to the classical force-based element for ``lc`` = 0.
     #. The element has no mass. Define the mass at the nodes with :func:`mass`.
 
 **ELEMENT RECORDERS**
