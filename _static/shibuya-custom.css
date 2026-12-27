@@ -103,6 +103,11 @@ article.yue #holiday-animation img {
   border-radius: 6px;
 }
 
+/* "Home" is for the side menu only, not for the contents list on the homepage itself */
+article.yue .toctree-wrapper li:has(> a[href="#"]) {
+  display: none;
+}
+
 /* Footer: larger, bold "GRIT Engineering - Marin Grubišić" */
 .sy-foot-copyright > p:first-child {
   font-size: 1.08rem;
