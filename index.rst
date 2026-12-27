@@ -34,8 +34,6 @@
 
    Latest updates: **December 21, 2026.**
 
-   For any updates, please submit a Pull Request: https://github.com/mgrubisic/OpenSeesPyDoc.
-
 .. Holiday animation, shown until the end of January 6, 2027 (Croatian time). The script picks the file of the
    active theme mode, so only that one is downloaded, and nothing after that date. This whole part, its rules in
    shibuya-custom.css and the two WebP files can then be deleted.
@@ -66,7 +64,7 @@
 
 .. important::
 
-   **openseespy-grit 3.8.7.1** (``OPS_VERSION 3.8.7.1-grit``) is an OpenSeesPy build with additional features, developed by GRIT Engineering
+   **openseespy-grit 3.8.7.1** (``OPS_VERSION 3.8.7.1-grit``) is an OpenSeesPy build with additional features, developed by **GRIT Engineering**
    from the `OpenSees <https://github.com/OpenSees/OpenSees>`_ source code. The source code of the additional features is currently not publicly available.
 
    * **Platforms:** Windows (x86_64) and Linux (manylinux_2_28, x86_64).
