@@ -44,6 +44,8 @@ NOTES:
 
     #. The beam integration method shall be trapezoidal, Simpson's, or Newton-Cotes.
     #. The total number of integration points is recommended to exceed (1.5L ⁄ lc + 1) when Simpson's and Newton-Cotes integration methods are used, and (3L ⁄ lc + 1) when trapezoidal integration method is used (L = beam length and lc = characteristic length).
+    #. The element does not support :func:`eleLoad`. Element loads are ignored **without a warning**: ``analyze`` returns 0, but the load has no effect. Apply distributed loads as equivalent loads at the nodes.
+    #. The element has no mass. Define the mass at the nodes with :func:`mass`.
 
 **ELEMENT RECORDERS**
    
