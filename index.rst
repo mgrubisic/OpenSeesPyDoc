@@ -67,16 +67,11 @@
 .. important::
 
    **openseespy-grit 3.8.7.1** (``OPS_VERSION 3.8.7.1-grit``) is an OpenSeesPy build with additional features, developed by GRIT Engineering
-   from the `OpenSees <https://github.com/OpenSees/OpenSees>`_ source code. The released packages are public; the source code of the additional features is currently not publicly available.
+   from the `OpenSees <https://github.com/OpenSees/OpenSees>`_ source code. The source code of the additional features is currently not publicly available.
 
    * **Platforms:** Windows (x86_64) and Linux (manylinux_2_28, x86_64).
    * **Python:** 3.11, 3.12, 3.13, 3.14 and 3.15.
-   * **Package:** ``openseespy-grit``. It will be available on PyPI; it is currently being tested on `TestPyPI <https://test.pypi.org/project/openseespy-grit/>`_:
-
-   .. code-block:: bash
-
-      pip install -i https://test.pypi.org/simple/ openseespy-grit
-
+   * **Package:** ``openseespy-grit``.
    * The package uses the same import name (``openseespy``) as the official ``openseespy`` package, so do not install both in the same environment.
 
 
