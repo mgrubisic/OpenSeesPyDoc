@@ -15,7 +15,7 @@
   * CI / Wheels: update Windows ``Verify OpenSeesPy`` check in ``build_test.yml`` to accept ``python3.dll`` (Python stable ABI ``abi3``)
   * :doc:`gradientInelasticBeamColumn`: support element loads (:func:`eleLoad`) in 2D and 3D, which were silently ignored, and correct the sign of ``Vz`` in the ``localForce`` response of the 3D element (development branch, not in the released wheels)
   * Documentation: add :doc:`solvers`
-  * Documentation: add :doc:`MCFTBeamFiber2d`, a reinforced concrete fiber material with shear, yielding stirrups, dowel action, catenary action, joint yielding and fracture of the longitudinal bars. The material is under development and not in the released wheels
+  * Documentation: add :doc:`MCFTBeamFiber2d`, a reinforced concrete fiber material with shear, yielding stirrups, dowel action, catenary action, joint yielding, fracture and yielding supports (stirrups) of the longitudinal bars. The material is under development and not in the released wheels
 
 * **Version 3.8.7.1** (12/21/2026)
 

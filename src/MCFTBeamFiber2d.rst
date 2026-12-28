@@ -10,7 +10,7 @@ This command constructs a reinforced concrete material for 2D fiber sections wit
 
    This material is under development for the OpenSees-GRIT build. It is **not** included in the released ``openseespy`` or ``openseespy-grit`` wheels.
 
-.. function:: nDMaterial('MCFTBeamFiber2d', matTag, fc, epsc0, Ec, ft, rhoy, Ey, fyy, by, <'-epscu', epscu>, <'-fcres', fcres>, <'-epsft', epsft>, <'-rhox', rhox, Ex, fyx, bx>, <'-softening', type>, <'-noSoftening'>, <'-dowel', Gd, taud>, <'-dowelAxial'>, <'-dowelSoft', gams, ratio>, <'-dowelCyclic', chi>, <'-barCatenary', lam>, <'-barFracture', gfr>, <'-barInteraction'>, <'-crackSlip', lag, Cs>, <'-rho', rho>)
+.. function:: nDMaterial('MCFTBeamFiber2d', matTag, fc, epsc0, Ec, ft, rhoy, Ey, fyy, by, <'-epscu', epscu>, <'-fcres', fcres>, <'-epsft', epsft>, <'-rhox', rhox, Ex, fyx, bx>, <'-softening', type>, <'-noSoftening'>, <'-dowel', Gd, taud>, <'-dowelAxial'>, <'-dowelSoft', gams, ratio>, <'-dowelCyclic', chi>, <'-barCatenary', lam>, <'-barFracture', gfr>, <'-barInteraction'>, <'-barSupport', tauw>, <'-crackSlip', lag, Cs>, <'-rho', rho>)
    :noindex:
 
    =====================================   ===========================================================================
@@ -34,6 +34,7 @@ This command constructs a reinforced concrete material for 2D fiber sections wit
    ``lam`` |float|                         catenary action: distance between the two plastic hinges of the bar, relative to the length over which the slip is smeared (``lam > 0``); needs ``'-rhox'``
    ``gfr`` |float|                         shear strain at which the longitudinal bar fractures (``gfr > 0``); needs ``'-rhox'``
    ``'-barInteraction'`` |str|             joint yielding of axial force and dowel action with associated flow, see below; needs ``'-dowel'`` and ``'-rhox'``, replaces ``'-dowelAxial'``, and cannot be used with ``'-dowelCyclic'``
+   ``tauw`` |float|                        strength of a yielding support (stirrup) of the longitudinal bar, as shear stress over the fiber area (``tauw > 0``), see below; needs ``'-barInteraction'`` and ``'-barCatenary'``
    ``lag, Cs`` |float|                     crack slip: rotation lag in degrees (``0 < lag <= 22.5``) and factor in the softening expression (``0 < Cs <= 1``; ``Cs < 1`` needs ``type`` 2 or 3)
    ``rho`` |float|                         mass density (optional, default ``0``)
    =====================================   ===========================================================================
@@ -102,16 +103,24 @@ with associated plastic flow, and :math:`\tau_d` softens as given by ``'-dowelSo
 
 With ``'-barFracture'`` the bar is lost for good once :math:`|\gamma_{12}| \ge` ``gfr``: its axial, dowel and catenary forces are zero from the next step on, in compression too. If the elongation per hinge at fracture is :math:`\delta`, then ``gfr`` :math:`= \sqrt{(L + 2\delta)^2 - L^2}/L_e`. ``'-barCatenary'`` and ``'-barFracture'`` can be used separately.
 
+With ``'-barSupport'`` the bar is not held rigidly but by a stirrup that yields. This describes a bar that pushes against the cover: after the cover has split, the bar bends in two plastic hinges and is held by the next stirrup only, which limits its force. The slip is split in series, :math:`\gamma_{12} = \gamma_b + \gamma_w`. Only :math:`\gamma_b` acts on the bar (dowel and catenary action, joint yielding, fracture), so it replaces :math:`\gamma_{12}` in the expressions above, and :math:`\gamma_w` is the plastic displacement of the stirrup, a rigid-plastic slider with
+
+.. math::
+
+   \left| \tau + \rho_x f_{sx} \frac{\gamma_b}{\sqrt{\lambda^2 + \gamma_b^2}} \right| \le \tau_w
+
+The support dissipates :math:`\tau_w |\dot\gamma_w| \ge 0`. The limit is the same in both directions. If :math:`n` bars of area :math:`A_b` share a stirrup of force :math:`A_{sw} f_{yw}`, then :math:`\tau_w = A_{sw} f_{yw}/(n A_b)` for :math:`\rho_x` = 1. A consistent dowel strength for hinges at the distance :math:`L` is :math:`\tau_d = 2 M_p/(L A_b)` with :math:`M_p = d^3 f_y/6`, without ``'-dowelSoft'``.
+
 .. note::
 
-   Both parameters depend on the element length and must be given for each bar layer. For a bar in the core, :math:`L = 2 d \sqrt{f_y/(3 c f_c)}` with ``c`` = 5 and :math:`\delta` = 3 mm (8 mm bars) follow Sørensen et al. (2017). For an anchored 20 mm bar tested by Pejatović and Muttoni (2022) this gives fracture at a slip of 1.15 bar diameters (measured 1.10), whereas :math:`\delta = 0.375 d` gives 1.90, with a force at fracture at least 30 % too high. These slips do not depend on ``'-barInteraction'``. With it, the force was 21, 18 and 9 % too low at 0.3, 0.5 and 0.8 diameters and 2 to 13 % too high at fracture (:math:`\delta` = 3 mm; the hardening part of the force depends on the element length). With ``'-dowelAxial'`` the force was more than half too low at 0.5 diameters and 13 to 24 % too low at fracture. A bar that pushes against a thin cover is held only by the stirrups; its hinge distance is much longer and has to be estimated separately. The fracture limit can decide whether a structure survives, so its influence should be checked.
+   Both parameters depend on the element length and must be given for each bar layer. For a bar in the core, :math:`L = 2 d \sqrt{f_y/(3 c f_c)}` with ``c`` = 5 and :math:`\delta` = 3 mm (8 mm bars) follow Sørensen et al. (2017). For an anchored 20 mm bar perpendicular to the crack (Pejatović and Muttoni, 2024) :math:`\delta = 0.375 d` gives fracture at a slip 13 % smaller than measured (2.2 bar diameters), and :math:`\delta` = 3 mm at one 48 % smaller; the catenary force at fracture was on average 39 % too high in five tests. When the crack opens at the same time the bar breaks earlier. A bar that pushes against a thin cover is held only by the stirrups; its hinge distance is longer and has to be estimated separately, see ``'-barSupport'``. The fracture limit can decide whether a structure survives, so its influence should be checked.
 
 With ``'-crackSlip'`` the direction of the principal stresses follows that of the principal strains with a constant lag, as in the Disturbed Stress Field Model (Vecchio, 2000), but in a continuous form.
 
 Response
 --------
 
-``eleResponse(eleTag, 'section', secNum, 'fiber', y, z, 'state')`` (without ``secNum`` for ``zeroLengthSection``) returns 20 values:
+``eleResponse(eleTag, 'section', secNum, 'fiber', y, z, 'state')`` (without ``secNum`` for ``zeroLengthSection``) returns 21 values:
 
    ===========   ===========================================================================
    Index         Quantity
@@ -129,6 +138,7 @@ Response
    16            accumulated plastic shear strain of the dowel
    17, 18        largest dowel slip strain in the positive and negative direction (only with ``'-dowelCyclic'``)
    19            1 if the longitudinal bar has fractured, otherwise 0
+   20            plastic slip strain of the yielding support (only with ``'-barSupport'``)
    ===========   ===========================================================================
 
 Example
@@ -175,6 +185,7 @@ Units are kN and m.
    #. ``'-crackSlip'`` has been verified numerically, but results with it depended strongly on the mesh. It is experimental and not recommended.
    #. The material has been compared with tests up to the first displacement peak. The response in later cycles and residual displacements are **not** validated, and with ``'-dowelSoft'`` they depended on the mesh in the cases tested, with softening types 2 and 3. ``'-dowelCyclic'`` did not remove this dependence. The law has no loss of strength in repeated cycles of the same amplitude (about 25 % after five cycles in the tests of Vintzeleou and Tassios, 1987), and, without ``'-barCatenary'`` and ``'-barFracture'``, no catenary action and no fracture of the bar, so slips of the order of the bar diameter are then outside its range.
    #. With ``'-barFracture'``, the slip at the critical section, and so the fracture of the bar, depended on the mesh in the column test and in the frames analyzed. The first displacement peak was much less sensitive, except close to failure, where one case survived on one mesh and failed on a finer one. The fracture limit does not depend on the strain rate or on the axial force.
+   #. ``'-barSupport'``: with a rigid support, the measured crack length and ``taud`` from :math:`2 M_p/L`, the force at a slip of 10 mm was 0.97 to 1.46 times the measured one in the ten groups of tests of Autrup et al. (2023) on bars pushing against the cover; at 4 mm the scatter was much larger. The limit set by the stirrup itself has been verified numerically but **not** validated. The support has unlimited ductility, and the smeared stirrups of the same fiber are a separate part of the model: if they yield as well, the strength of the stirrup is counted twice. ``tauw`` should then be reduced, or the result taken as an upper bound of the force.
 
 .. seealso::
 
@@ -187,5 +198,6 @@ Units are kN and m.
 * Vecchio, F.J. (2000). Disturbed stress field model for reinforced concrete: formulation. *Journal of Structural Engineering*, 126(9), 1070-1077.
 * Vintzeleou, E.N. and Tassios, T.P. (1987). Behavior of dowels under cyclic deformations. *ACI Structural Journal*, 84(1), 18-30.
 * Sørensen, J.H., Hoang, L.C., Olesen, J.F. and Fischer, G. (2017). Testing and modeling dowel and catenary action in rebars crossing shear joints in RC. *Engineering Structures*, 145, 234-245.
-* Pejatović, M. and Muttoni, A. (2022). Experimental investigation of dowel action using advanced measurement techniques. *14th fib International PhD Symposium in Civil Engineering*, Rome, 573-580.
+* Pejatović, M. and Muttoni, A. (2024). Experimental investigation of dowel action in reinforcing bars using refined measurements. *Structural Concrete*, 25, 2732-2758.
+* Autrup, F., Jørgensen, H.B. and Hoang, L.C. (2023). Dowel action of the tensile reinforcement in RC beams without shear reinforcement: Novel experimental investigation and mechanical modelling. *Engineering Structures*, 279, 115471.
 * Moradi, A.R., Soltani, M. and Tasnimi, A.A. (2012). A simplified constitutive model for dowel action across RC cracks. *Journal of Advanced Concrete Technology*, 10(8), 264-277.
