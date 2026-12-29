@@ -4,13 +4,13 @@
 MCFTBeamFiber2d nDMaterial
 ==========================
 
-This command constructs a reinforced concrete material for 2D fiber sections with shear (``MCFTBeamFiber2d``). Concrete is a rotating-crack material in the spirit of the Modified Compression Field Theory, and the transverse reinforcement (stirrups) is smeared in the fiber. The transverse normal stress is condensed out in every fiber (:math:`\sigma_{22} = 0`, including the stirrups), so the stirrups can yield and the transverse strain is part of the solution. It is used in the :doc:`ndfiber` section with a shear-flexible element such as ``timoshenkoBeamColumn``.
+This command constructs a reinforced concrete material for 2D fiber sections with shear (``MCFTBeamFiber2d``). Concrete is a rotating-crack material that follows the Modified Compression Field Theory (MCFT, Vecchio and Collins, 1986) when the options of the section `Complete MCFT`_ are used, and the transverse reinforcement (stirrups) is smeared in the fiber. The transverse normal stress is condensed out in every fiber (:math:`\sigma_{22} = 0`, including the stirrups), so the stirrups can yield and the transverse strain is part of the solution. It is used in the :doc:`ndfiber` section with a shear-flexible element such as ``timoshenkoBeamColumn``.
 
 .. important::
 
    This material is under development for the OpenSees-GRIT build. It is **not** included in the released ``openseespy`` or ``openseespy-grit`` wheels.
 
-.. function:: nDMaterial('MCFTBeamFiber2d', matTag, fc, epsc0, Ec, ft, rhoy, Ey, fyy, by, <'-epscu', epscu>, <'-fcres', fcres>, <'-epsft', epsft>, <'-rhox', rhox, Ex, fyx, bx>, <'-softening', type>, <'-noSoftening'>, <'-dowel', Gd, taud>, <'-dowelAxial'>, <'-dowelSoft', gams, ratio>, <'-dowelCyclic', chi>, <'-barCatenary', lam>, <'-barFracture', gfr>, <'-barInteraction'>, <'-barSupport', tauw>, <'-crackSlip', lag, Cs>, <'-crackCheck', vc, ax, ay, cl>, <'-rho', rho>)
+.. function:: nDMaterial('MCFTBeamFiber2d', matTag, fc, epsc0, Ec, ft, rhoy, Ey, fyy, by, <'-epscu', epscu>, <'-fcres', fcres>, <'-epsft', epsft>, <'-rhox', rhox, Ex, fyx, bx>, <'-softening', type>, <'-noSoftening'>, <'-dowel', Gd, taud>, <'-dowelAxial'>, <'-dowelSoft', gams, ratio>, <'-dowelCyclic', chi>, <'-barCatenary', lam>, <'-barFracture', gfr>, <'-barInteraction'>, <'-barSupport', tauw>, <'-crackSlip', lag, Cs>, <'-tensionStiffening', c>, <'-crackCheck', vc, ax, ay, cl>, <'-crackBars', rhoc, Exc, fyc>, <'-rho', rho>)
    :noindex:
 
    =====================================   ===========================================================================
@@ -36,8 +36,10 @@ This command constructs a reinforced concrete material for 2D fiber sections wit
    ``'-barInteraction'`` |str|             joint yielding of axial force and dowel action with associated flow, see below; needs ``'-dowel'`` and ``'-rhox'``, replaces ``'-dowelAxial'``, and cannot be used with ``'-dowelCyclic'``
    ``tauw`` |float|                        strength of a yielding support (stirrup) of the longitudinal bar, as shear stress over the fiber area (``tauw > 0``), see below; needs ``'-barInteraction'`` and ``'-barCatenary'``
    ``lag, Cs`` |float|                     crack slip: rotation lag in degrees (``0 < lag <= 22.5``) and factor in the softening expression (``0 < Cs <= 1``; ``Cs < 1`` needs ``type`` 2 or 3)
+   ``c`` |float|                           average tension between cracks, :math:`f_t/(1 + \sqrt{c\,\varepsilon_1})` (``c > 0``; 200 or 500), see below (optional, default none)
    ``vc, ax, ay`` |float|                  check of the tension across a crack: largest shear stress on a closed crack and crack spacing parameters in x and y (all ``> 0``), see below
-   ``cl`` |int|                            crack check: ``0`` limit from the stirrups only, ``1`` also from the longitudinal steel of the fiber
+   ``cl`` |int|                            crack check: ``0`` limit from the stirrups only, ``1`` also from the longitudinal steel, ``2`` also with the compressive stress on the crack surface (the 1986 theory)
+   ``rhoc, Exc, fyc`` |float|              ratio, modulus and yield strength of the longitudinal bars that cross the crack at the fiber (all ``> 0``); used by the crack check only, they carry no force; needs ``cl`` 1 or 2
    ``rho`` |float|                         mass density (optional, default ``0``)
    =====================================   ===========================================================================
 
@@ -119,22 +121,77 @@ The support dissipates :math:`\tau_w |\dot\gamma_w| \ge 0`. The limit is the sam
 
 With ``'-crackSlip'`` the direction of the principal stresses follows that of the principal strains with a constant lag, as in the Disturbed Stress Field Model (Vecchio, 2000), but in a continuous form.
 
-Crack check
------------
+Tension between cracks
+----------------------
 
-With ``'-crackCheck'`` the principal tension of cracked concrete is limited to what the reinforcement and the shear on the crack can transmit (Vecchio and Collins, 1986; Bentz, 2000):
+Bond with the reinforcement keeps the concrete between cracks in tension. With ``'-tensionStiffening'`` the principal tension after cracking is
 
 .. math::
 
-   \sigma_1 \le Y + v_{ci} \frac{\cos\theta}{\sin\theta}, \qquad v_{ci} = \frac{v_c}{1 + \varepsilon_1 / (\cos\theta/a_x + \sin\theta/a_y)}
+   \sigma_1 = \max\left( \frac{f_t}{1 + \sqrt{c\,\varepsilon_1}},\; f_t\, e^{-(\varepsilon_1 - f_t/E_c)/\varepsilon_{ft}} \right)
 
-where :math:`\theta` is the angle between the principal tension and the x axis and :math:`Y` is the reserve of the stirrups up to yielding, ``rhoy`` times the difference between the yield stress (with hardening) and the present stress. With ``cl`` = 1 the limits :math:`X + v_{ci} \sin\theta/\cos\theta` and :math:`X \cos^2\theta + Y \sin^2\theta` are added, with :math:`X` the same reserve for ``'-rhox'``; in a fiber without ``'-rhox'`` :math:`X = 0`. The limit is introduced linearly while the largest tensile strain grows from :math:`f_t/E_c` to twice that value.
+The first term is the average tension of the MCFT, and the second is the softening of the crack itself (``epsft``). The larger of the two is used, so the stress is continuous at cracking. The coefficient ``c`` has no units:
 
-In MPa and mm, :math:`v_c = 0.18\sqrt{f_c}/0.31` and :math:`a_i = 24 s_i/(0.31 (a + 16))`, with the crack spacing :math:`s_i` and the aggregate size :math:`a`. ``vc`` must be given in the units of ``fc``.
+* 200: Vecchio and Collins (1986), from panels of 890 x 890 x 70 mm;
+* 500: Collins and Mitchell (1987), for larger elements;
+* :math:`3.6 \cdot 0.6\, m` with :math:`1/m = \sum 4 \rho_i |\cos(\theta - \alpha_i)|/d_{b,i}` (:math:`m` in mm): depends on the amount and diameter of the reinforcement (Bentz model, as given in Wong et al., 2013). The value must be calculated for an estimated direction, because the material keeps ``c`` constant.
+
+The average tension exists only near reinforcement. A common estimate is a distance of 7.5 bar diameters (Wong et al., 2013); use a material without the option for concrete farther away. Unloading and reloading follow the secant to the origin.
 
 .. warning::
 
-   The check was derived for the **average tension between cracks** (tension stiffening). When ``epsft`` follows from the fracture energy, the tension is transmitted by the crack itself and the check is a deliberately severe assumption. Use it to study the sensitivity of the results, not as a correction. With ``cl`` = 0 and softening type 3, closed strain cycles generated a small amount of energy (up to 6 % of ``ft`` times the strain amplitude), which did not occur without the check.
+   Use ``'-tensionStiffening'`` together with ``'-crackCheck'``. Without the check, the average tension is added to reinforcement that already yields at the crack, and the strength of elements governed by yielding is overestimated (by 16 to 23 % for five of the panels described below).
+
+Crack check
+-----------
+
+With ``'-crackCheck'`` the principal tension of cracked concrete is limited to what the reinforcement and the shear on the crack can transmit. :math:`\theta` is the angle between the principal tension and the x axis. :math:`X` and :math:`Y` are the reserves of the longitudinal and transverse reinforcement up to yielding: the ratio times the difference between the yield stress (with hardening) and the present stress. The largest shear stress without compression on the crack is
+
+.. math::
+
+   v_{ci} = \frac{v_c}{1 + \varepsilon_1 / (\cos\theta/a_x + \sin\theta/a_y)}
+
+* ``cl`` = 0: :math:`\sigma_1 \le Y + v_{ci} \cos\theta/\sin\theta`;
+* ``cl`` = 1: also :math:`\sigma_1 \le X + v_{ci} \sin\theta/\cos\theta` and :math:`\sigma_1 \le X \cos^2\theta + Y \sin^2\theta` (Bentz, 2000);
+* ``cl`` = 2: as 1, but a compressive stress :math:`f_{ci}` on the crack surface may increase the shear, as in the original theory (Vecchio and Collins, 1986, Eq. 28), with :math:`v_{ci,max} = v_{ci}/0.18`:
+
+.. math::
+
+   v = 0.18\, v_{ci,max} + 1.64 f_{ci} - 0.82 \frac{f_{ci}^2}{v_{ci,max}}
+
+The limit is then the largest :math:`\sigma_1` for which some :math:`f_{ci} \ge 0` satisfies equilibrium on the crack. It has a closed form and needs no iteration.
+
+In MPa and mm, :math:`v_c = 0.18\sqrt{f_c}/0.31` and :math:`a_i = 24 s_i/(0.31 (a + 16))`, with the crack spacing :math:`s_i` and the aggregate size :math:`a`. ``vc`` must be given in the units of ``fc``.
+
+:math:`X` follows from ``'-rhox'``. In the usual fiber section the longitudinal bars are in separate fibers, so a concrete fiber has :math:`X = 0`, and with ``cl`` 1 or 2 it would lose its tension. Give such fibers the bars that cross the crack with ``'-crackBars'``. Their strain is that of the fiber, they are elastic-perfectly plastic, and they add neither stress nor stiffness. After ``'-barFracture'`` the longitudinal reserve is zero.
+
+The limit is introduced linearly while the largest tensile strain grows from :math:`f_t/E_c` to twice that value. It reduces the secant stiffness in tension permanently: tension that was lost, for example because the bars yielded at the crack, is not regained on unloading or when the direction of the principal stress changes.
+
+.. note::
+
+   The check was derived for the average tension between cracks. Without ``'-tensionStiffening'``, when ``epsft`` follows from the fracture energy, the tension is transmitted by the crack itself and the check is a deliberately severe assumption.
+
+Complete MCFT
+-------------
+
+The constitutive relations and the crack equilibrium of the 1986 theory are obtained with
+
+.. code-block:: python
+
+   # MPa and mm; s1, s2: crack spacings controlled by the x and y reinforcement, a: aggregate size
+   vc = 0.18*fc**0.5/0.31
+   ax, ay = (24.0*s/(0.31*(a + 16.0)) for s in (s1, s2))
+   ops.nDMaterial('MCFTBeamFiber2d', 1, fc, epsc0, 2.0*fc/epsc0, 0.33*fc**0.5, rhoy, Es, fyy, 1e-4,
+                  '-softening', 1, '-epsft', 1e-6, '-tensionStiffening', 200.0,
+                  '-crackCheck', vc, ax, ay, 2, '-crackBars', rhox, Es, fyx)
+
+With ``Ec*epsc0`` = ``2*fc`` the compression curve is the parabola of the theory, and the very small ``epsft`` removes the softening branch. For a panel with smeared reinforcement in both directions, use ``'-rhox'`` in place of ``'-crackBars'``.
+
+The following is **not** part of the 1986 theory: the condition :math:`\sigma_{22} = 0` in each fiber, the behavior in unloading and reloading, the permanent effect of the crack check, the softening branch, ``'-crackBars'``, the linear introduction of the limit, the descending branch after ``epsc0``, softening types 2 and 3, and all options for dowel action, catenary action and crack slip. Tension stiffening in the original theory applies to elements with distributed reinforcement in both directions.
+
+.. note::
+
+   The implementation was compared with the panels of Vecchio and Collins (1986). For PV20 it reproduces the published calculation (their Table 2) over the whole loading: the strength is 4.52 MPa, against 4.55 MPa in the table and 4.26 MPa in the test. For 17 panels (``c`` = 500, softening type 1) the calculated strength was on average 0.95 of the measured one, with a mean absolute error of 8 %. Softening type 1 and ``c`` = 200 were derived from these panels, so this is not an independent validation. The panels are loaded monotonically; the cyclic behavior was verified numerically only.
 
 Response
 --------
@@ -215,9 +272,13 @@ Units are kN and m.
 * Vecchio, F.J. and Collins, M.P. (1986). The modified compression-field theory for reinforced concrete elements subjected to shear. *ACI Journal*, 83(2), 219-231.
 * Vecchio, F.J. and Collins, M.P. (1993). Compression response of cracked reinforced concrete. *Journal of Structural Engineering*, 119(12), 3590-3610.
 * Vecchio, F.J. (2000). Disturbed stress field model for reinforced concrete: formulation. *Journal of Structural Engineering*, 126(9), 1070-1077.
+* Collins, M.P. and Mitchell, D. (1987). *Prestressed concrete basics*. Canadian Prestressed Concrete Institute, Ottawa.
 * Bentz, E.C. (2000). *Sectional analysis of reinforced concrete members*. PhD thesis, University of Toronto.
+* Wong, P.S., Vecchio, F.J. and Trommels, H. (2013). *VecTor2 & FormWorks user's manual*, 2nd edition. University of Toronto.
 * Vintzeleou, E.N. and Tassios, T.P. (1987). Behavior of dowels under cyclic deformations. *ACI Structural Journal*, 84(1), 18-30.
 * Sørensen, J.H., Hoang, L.C., Olesen, J.F. and Fischer, G. (2017). Testing and modeling dowel and catenary action in rebars crossing shear joints in RC. *Engineering Structures*, 145, 234-245.
 * Pejatović, M. and Muttoni, A. (2024). Experimental investigation of dowel action in reinforcing bars using refined measurements. *Structural Concrete*, 25, 2732-2758.
 * Autrup, F., Jørgensen, H.B. and Hoang, L.C. (2023). Dowel action of the tensile reinforcement in RC beams without shear reinforcement: Novel experimental investigation and mechanical modelling. *Engineering Structures*, 279, 115471.
 * Moradi, A.R., Soltani, M. and Tasnimi, A.A. (2012). A simplified constitutive model for dowel action across RC cracks. *Journal of Advanced Concrete Technology*, 10(8), 264-277.
+
+Code Developed by: Marin Grubišić (UNIOS, GrAFOS & GRIT Engineering, Osijek, Croatia).
