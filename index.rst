@@ -36,7 +36,7 @@
    | W: `maringrubisic.com <https://maringrubisic.com>`_
    | L: `linkedin.com/in/mgrubisic <https://www.linkedin.com/in/mgrubisic/>`_
 
-   Latest updates: **December 27, 2026.**
+   Latest updates: **December 30, 2026.**
 
 .. Holiday animation, shown until the end of January 6, 2027 (Croatian time). The script picks the file of the
    active theme mode, so only that one is downloaded, and nothing after that date. This whole part, its rules in

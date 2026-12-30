@@ -36,6 +36,7 @@
 
 /* GRIT sign in the header and footer: takes the text colour, so it suits light and dark mode */
 .grit-head-subtitle::before,
+.grit-site-link::before,
 .sy-foot-copyright > p:first-child::before {
   content: "";
   display: inline-block;
@@ -106,6 +107,43 @@ article.yue #holiday-animation img {
 /* "Home" is for the side menu only, not for the contents list on the homepage itself */
 article.yue .toctree-wrapper li:has(> a[href="#"]) {
   display: none;
+}
+
+/* Link back to www.grit.hr, top right in the header (in the menu on phones): GRIT sign + address */
+.grit-site-link {
+  display: inline-flex;
+  align-items: center;
+  height: 2.1rem;
+  margin-left: 0.6rem;
+  padding: 0 0.7rem;
+  border: 1px solid var(--sy-c-divider);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--sy-c-heading);
+  white-space: nowrap;
+}
+
+.grit-site-link:hover {
+  color: var(--sy-c-link-hover);
+  background-color: var(--sy-c-surface);
+}
+
+@media (max-width: 767px) {
+  .grit-site-link {
+    margin: 0.75rem 0 0;
+  }
+}
+
+/* Narrow windows: only the sign, there is no room for the address */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .grit-site-link span {
+    display: none;
+  }
+
+  .grit-site-link::before {
+    margin-right: 0;
+  }
 }
 
 /* Footer: larger, bold "GRIT Engineering - Marin Grubišić" */
