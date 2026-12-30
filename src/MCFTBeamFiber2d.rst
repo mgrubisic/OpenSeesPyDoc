@@ -6,6 +6,13 @@ MCFTBeamFiber2d nDMaterial
 
 This command constructs a reinforced concrete material for 2D fiber sections with shear (``MCFTBeamFiber2d``). Concrete is a rotating-crack material that follows the Modified Compression Field Theory (MCFT, Vecchio and Collins, 1986) when the options of the section `Complete MCFT`_ are used, and the transverse reinforcement (stirrups) is smeared in the fiber. The transverse normal stress is condensed out in every fiber (:math:`\sigma_{22} = 0`, including the stirrups), so the stirrups can yield and the transverse strain is part of the solution. It is used in the :doc:`ndfiber` section with a shear-flexible element such as ``timoshenkoBeamColumn``.
 
+.. figure:: /_static/MCFTBeamFiber2d/model.svg
+   :align: center
+   :width: 100%
+   :alt: Fiber section with shear, cracked concrete, principal stress curves and a bar crossing a crack
+
+   Parts of the model: (a) section with constant shear strain and one fiber; (b) average stresses of the cracked concrete and equilibrium at the crack; (c) principal stresses of the concrete, with the options that change them (tension enlarged); (d) bar crossing a crack with the slip :math:`s`.
+
 .. important::
 
    This material is under development for the OpenSees-GRIT build. It is **not** included in the released ``openseespy`` or ``openseespy-grit`` wheels.
@@ -20,11 +27,11 @@ This command constructs a reinforced concrete material for 2D fiber sections wit
    ``Ec`` |float|                          initial modulus of concrete
    ``ft`` |float|                          tensile strength of concrete
    ``rhoy`` |float|                        transverse reinforcement ratio; ``0`` for no stirrups
-   ``Ey, fyy, by`` |float|                 modulus, yield strength and hardening ratio of the transverse reinforcement
-   ``epscu`` |float|                       strain at the end of linear compression softening (optional, default ``2.5*epsc0``)
+   ``Ey, fyy, by`` |float|                 modulus, yield strength and hardening ratio (``0 <= by < 1``) of the transverse reinforcement
+   ``epscu`` |float|                       strain at the end of linear compression softening, larger than ``epsc0`` (optional, default ``2.5*epsc0``)
    ``fcres`` |float|                       residual compressive strength as a ratio of ``fc`` (optional, default ``0.1``)
    ``epsft`` |float|                       decay strain of exponential tension softening (optional, default ``10*ft/Ec``)
-   ``rhox, Ex, fyx, bx`` |float|           ratio, modulus, yield strength and hardening ratio of smeared longitudinal reinforcement (optional, default none)
+   ``rhox, Ex, fyx, bx`` |float|           ratio, modulus, yield strength and hardening ratio (``0 <= bx < 1``) of smeared longitudinal reinforcement (optional, default none)
    ``type`` |int|                          compression softening due to transverse tensile strain, see below (optional, default ``1``)
    ``'-noSoftening'`` |str|                the same as ``'-softening', 0``
    ``Gd, taud`` |float|                    stiffness and strength of dowel action, as shear stress over the fiber area (optional, default none)
@@ -42,6 +49,33 @@ This command constructs a reinforced concrete material for 2D fiber sections wit
    ``rhoc, Exc, fyc`` |float|              ratio, modulus and yield strength of the longitudinal bars that cross the crack at the fiber (all ``> 0``); used by the crack check only, they carry no force; needs ``cl`` 1 or 2
    ``rho`` |float|                         mass density (optional, default ``0``)
    =====================================   ===========================================================================
+
+The same arguments apply to the Tcl command ``nDMaterial MCFTBeamFiber2d``. Inadmissible or incomplete input is rejected with a message.
+
+Formulation
+-----------
+
+The element gives the axial strain :math:`\varepsilon_{11}` and the shear strain :math:`\gamma_{12}` of the fiber. The steps in each fiber are:
+
+#. The principal strains :math:`\varepsilon_1 \ge \varepsilon_2` and their direction :math:`\theta` follow from :math:`\varepsilon_{11}`, :math:`\varepsilon_{22}` and :math:`\gamma_{12}`. The cracks rotate, so the principal stresses have the same direction (except with ``'-crackSlip'``).
+#. In compression, with :math:`\eta = |\varepsilon_2|/\varepsilon_{c0}` and :math:`K = E_c \varepsilon_{c0}/f_c`, the stress rises as
+
+   .. math::
+
+      \sigma_2 = -f_c \frac{K\eta - \eta^2}{1 + (K - 2)\eta}
+
+   up to :math:`\varepsilon_{c0}` and then falls linearly to ``fcres*fc`` at ``epscu``. For :math:`K = 2` this is the parabola of the MCFT. Transverse tension reduces the strength, see `Compression softening`_.
+#. In tension, the stress is linear up to :math:`f_t` and then falls, see `Tension between cracks`_ and `Crack check`_.
+#. The smeared reinforcement is bilinear with kinematic hardening. Dowel and catenary action of the longitudinal bars are added to the shear stress.
+#. The transverse strain :math:`\varepsilon_{22}` is found from the equilibrium of the concrete and the stirrups,
+
+   .. math::
+
+      \sigma_{22} = \sigma_{c,22} + \rho_y f_{sy} = 0
+
+   This function is not monotonic after cracking. The root is therefore bracketed by marching from the last converged transverse strain and then refined by a safeguarded secant method. If there is no solution, the analysis step fails.
+
+The tangent is the condensed algorithmic tangent, computed with central differences.
 
 Compression softening
 ---------------------
@@ -70,7 +104,7 @@ where :math:`\kappa` is the accumulated plastic shear strain, :math:`r_d` is ``r
 
 .. note::
 
-   Set ``taud`` and ``'-dowelSoft'`` for each bar layer according to the direction in which its bars push. Bars pushing towards a thin cover can split it off, so their strength is limited by splitting and drops afterwards. Bars pushing into the core can reach a strength of about :math:`1.3 d^2 \sqrt{f_c f_y}` per bar (Vintzeleou and Tassios, 1987). Anchored bars perpendicular to the crack showed no drop; a 14 mm bar crossing the crack at 45° lost about 20 % up to a slip of 0.4 diameters and then recovered (Pejatović and Muttoni, 2022). Treat the core value as an upper bound for thick bars that are not confined by stirrups: in the same tests, which had no stirrups, two 18 mm bars with a side cover of 40 mm reached roughly 25 % less (the yield strength is not reported there and was assumed as 420 to 500 MPa). The direction reverses when the member moves back, which constant parameters do not represent. In the frames analyzed this choice changed the first displacement peak by up to about 40 % and decided whether some columns failed in the first stroke, so both limits should be checked.
+   Set ``taud`` and ``'-dowelSoft'`` for each bar layer according to the direction in which its bars push. Bars pushing towards a thin cover can split it off, so their strength is limited by splitting and drops afterwards. Bars pushing into the core can reach a strength of about :math:`1.3 d^2 \sqrt{f_c f_y}` per bar (Vintzeleou and Tassios, 1987). Anchored bars perpendicular to the crack showed no drop; a 14 mm bar crossing the crack at 45° lost about 20 % up to a slip of 0.8 diameters and then recovered (Pejatović and Muttoni, 2022 and 2024; the slip is from the later paper, which corrects the axis of the earlier one). Treat the core value as an upper bound for thick bars that are not confined by stirrups: in the same tests, which had no stirrups, two 18 mm bars with a side cover of 40 mm reached roughly 25 % less (the yield strength is not reported there and was assumed as 420 to 500 MPa). The direction reverses when the member moves back, which constant parameters do not represent. In the frames analyzed this choice changed the first displacement peak by up to about 40 % and decided whether some columns failed in the first stroke, so both limits should be checked.
 
 Without ``'-dowelCyclic'`` the stress reverses to the full strength of the opposite direction at once, and slip in either direction weakens both. Tests on dowels do not show the immediate reversal; for bars close to a thin cover, however, the direction towards the cover was weaker (Vintzeleou and Tassios, 1987). With ``'-dowelCyclic'`` the stress is an elastic increment confined between two bounds:
 
@@ -217,38 +251,72 @@ Response
    20            plastic slip strain of the yielding support (only with ``'-barSupport'``)
    ===========   ===========================================================================
 
-Example
--------
+The responses ``'stress'`` and ``'strain'`` return the two components of the section, :math:`(\sigma_{11}, \sigma_{12})` and :math:`(\varepsilon_{11}, \gamma_{12})`. ``printModel('-JSON')`` lists the parameters of the material.
 
-Units are kN and m.
+Choice of the input
+-------------------
 
-.. code-block:: python
+Several parameters depend on the size of the element or on the arrangement of the bars. The expressions below are in N, mm and MPa and are used in the column example. They are common estimates, not part of the material, and should be replaced by test data where available. :math:`L_e` is the length of the element with one integration point.
 
-   import openseespy.opensees as ops
+   =======================   =======================================================================================================
+   Parameter                 Estimate
+   =======================   =======================================================================================================
+   ``Ec, ft``                :math:`E_c = 2 f_c/\varepsilon_{c0}`, :math:`f_t = 0.33\sqrt{f_c}` (Vecchio and Collins, 1986)
+   ``rhoy``                  :math:`A_{sw}/(b s)`, with the area :math:`A_{sw}` of all legs of a stirrup and the stirrup spacing :math:`s`
+   ``epscu``                 :math:`\varepsilon_{c0} + 2 G_{fc}/[(1 + r) f_c L_e]`, :math:`G_{fc} = 8.8\sqrt{f_c}` N/mm (Nakamura and Higai, 2001), :math:`r` = ``fcres``
+   ``epsft``                 :math:`G_f/(f_t l_c)`, :math:`G_f = 0.073 f_c^{0.18}` N/mm (*fib* Model Code 2010); :math:`l_c`: length over which the crack is smeared, for inclined cracks about the effective depth
+   ``vc, ax, ay``            see `Crack check`_
+   ``Gd``                    :math:`k_d L_e/A`, :math:`k_d = n E_s I \lambda_d^3`, :math:`\lambda_d = [k_f d/(4 E_s I)]^{1/4}`, :math:`k_f = 127 \cdot 0.8 \sqrt{f_c}/d^{2/3}` (He and Kwan, 2001)
+   ``taud``                  :math:`V_d/A`, for bars that push into the core :math:`V_d = 1.27\, n d^2 \sqrt{f_c f_y}` (He and Kwan, 2001); smaller for bars that push against the cover
+   ``lam, gfr``              see `Catenary action and bar fracture`_
+   =======================   =======================================================================================================
 
-   ops.wipe()
-   ops.model('basic', '-ndm', 2, '-ndf', 3)
-   ops.node(1, 0.0, 0.0)
-   ops.node(2, 0.1, 0.0)
-   ops.fix(1, 1, 1, 1)
+Here :math:`n` bars of diameter :math:`d` and second moment of area :math:`I` belong to a fiber of area :math:`A`. If the bar layer is a separate fiber with ``rhox`` = 1, :math:`A` is the area of the bars.
 
-   ops.nDMaterial('MCFTBeamFiber2d', 1, 39.0e3, 0.0021, 31.0e6, 2.6e3,
-                  0.0025, 200.0e6, 550.0e3, 0.01,
-                  '-epscu', 0.006, '-softening', 3)
-   # longitudinal bars: smeared in the fibers of the bar layers
-   ops.nDMaterial('MCFTBeamFiber2d', 2, 39.0e3, 0.0021, 31.0e6, 2.6e3,
-                  0.0025, 200.0e6, 550.0e3, 0.01,
-                  '-epscu', 0.006, '-softening', 3,
-                  '-rhox', 0.05, 200.0e6, 550.0e3, 0.01)
+Example 1: panel in pure shear
+------------------------------
 
-   ops.section('NDFiber', 1)
-   ops.patch('rect', 1, 10, 1, -0.12, -0.15, 0.12, 0.15)
-   ops.patch('rect', 2, 1, 1, -0.16, -0.15, -0.12, 0.15)
-   ops.patch('rect', 2, 1, 1, 0.12, -0.15, 0.16, 0.15)
+One fiber represents panel PV20 of Vecchio and Collins (1986), with the options for the complete MCFT. The example needs no assumption about an element and is a good first check of the installation. (:download:`mcft_panel.py </_static/MCFTBeamFiber2d/mcft_panel.py>`)
 
-   ops.beamIntegration('Legendre', 1, 1, 1)
-   ops.geomTransf('Linear', 1)
-   ops.element('timoshenkoBeamColumn', 1, 1, 2, 1, 1)
+.. literalinclude:: /_static/MCFTBeamFiber2d/mcft_panel.py
+   :language: python
+   :start-at: import math
+
+Output::
+
+   strength 4.52 MPa (Vecchio and Collins: calculated 4.55 MPa, test 4.26 MPa)
+   transverse steel yields at 3.95 MPa, shear strain 3.54e-3
+
+Example 2: pushover of a short column
+-------------------------------------
+
+A column of 350 x 350 mm with a clear height of 1.2 m is fixed at both ends and pushed sideways under a constant axial force. The example shows how the input is derived, how the concrete and the bar layers are modeled as separate fibers, and how the state of a fiber is recorded. It compares two stirrup spacings, with and without dowel action. The column is not a tested specimen. (:download:`mcft_column.py </_static/MCFTBeamFiber2d/mcft_column.py>`)
+
+.. literalinclude:: /_static/MCFTBeamFiber2d/mcft_column.py
+   :language: python
+   :start-at: import math
+
+.. figure:: /_static/MCFTBeamFiber2d/examples.svg
+   :align: center
+   :width: 100%
+   :alt: Shear stress and strain of panel PV20, and shear force and displacement of the column
+
+   Results of the examples: (a) panel PV20; (b) column.
+
+   ================   ============   ===============   ======================   ========================
+   Stirrup spacing    Dowel action   Peak force        Displacement at peak     Force at 24 mm
+   ================   ============   ===============   ======================   ========================
+   250 mm             no             273 kN            4.7 mm                   214 kN
+   250 mm             yes            388 kN            24.0 mm (still rising)   388 kN
+   100 mm             no             389 kN            7.0 mm                   351 kN
+   100 mm             yes            438 kN            16.7 mm                  431 kN
+   ================   ============   ===============   ======================   ========================
+
+Without dowel action the shear strain concentrates in the two end elements, where the stirrups yield: at 24 mm the slip there is 9.3 mm with the wider and 5.4 mm with the closer spacing, against at most 0.4 mm in the other elements. With dowel action the slip at the ends is smaller (2 to 3 mm). With the wider spacing the stirrups then yield over the whole height.
+
+.. warning::
+
+   The dowel action in this example is an upper estimate: the full strength of bars in the core, without softening, catenary action or fracture. It hides the shear failure of the column with the wider stirrup spacing. Always compare it with an analysis without dowel action or with a lower strength. The response after the peak depends on the mesh: with 12 instead of 8 elements the first peak is 280 kN instead of 273 kN, and the analysis with a spacing of 250 mm and dowel action stops at 7.6 mm (327 kN).
 
 .. note::
 
@@ -257,6 +325,8 @@ Units are kN and m.
    #. ``epscu`` and ``epsft`` should follow from the fracture energy and the length of the element, otherwise the results depend on the mesh. This does not regularize shear softening.
    #. Concrete has no plastic strain and unloads along the secant to the origin. Residual deformations come from the reinforcement only.
    #. Rupture of the stirrups, buckling of the longitudinal bars and strain-rate effects are not modeled. Check the transverse strain (index 1 of ``state``) against the rupture strain of the stirrups.
+   #. The material works only in 2D fiber sections (type ``BeamFiber2d``). It has no ``parameter``/``updateParameter`` commands and no sensitivities.
+   #. The initial tangent contains the uncracked concrete, the smeared longitudinal bars and the elastic dowel stiffness. After cracking, use the current tangent (``Newton``, ``KrylovNewton`` or ``NewtonLineSearch``) with small steps or the :doc:`solvers`.
    #. ``sendSelf``/``recvSelf`` are supported, including ``database`` ``save``/``restore``.
    #. ``'-crackSlip'`` has been verified numerically, but results with it depended strongly on the mesh. It is experimental and not recommended.
    #. The material has been compared with tests up to the first displacement peak. The response in later cycles and residual displacements are **not** validated, and with ``'-dowelSoft'`` they depended on the mesh in the cases tested, with softening types 2 and 3. ``'-dowelCyclic'`` did not remove this dependence. The law has no loss of strength in repeated cycles of the same amplitude (about 25 % after five cycles in the tests of Vintzeleou and Tassios, 1987), and, without ``'-barCatenary'`` and ``'-barFracture'``, no catenary action and no fracture of the bar, so slips of the order of the bar diameter are then outside its range.
@@ -277,8 +347,12 @@ Units are kN and m.
 * Wong, P.S., Vecchio, F.J. and Trommels, H. (2013). *VecTor2 & FormWorks user's manual*, 2nd edition. University of Toronto.
 * Vintzeleou, E.N. and Tassios, T.P. (1987). Behavior of dowels under cyclic deformations. *ACI Structural Journal*, 84(1), 18-30.
 * Sørensen, J.H., Hoang, L.C., Olesen, J.F. and Fischer, G. (2017). Testing and modeling dowel and catenary action in rebars crossing shear joints in RC. *Engineering Structures*, 145, 234-245.
+* He, X.G. and Kwan, A.K.H. (2001). Modeling dowel action of reinforcement bars for finite element analysis of concrete structures. *Computers & Structures*, 79(6), 595-604.
+* Nakamura, H. and Higai, T. (2001). Compressive fracture energy and fracture zone length of concrete. In *Modeling of Inelastic Behavior of RC Structures under Seismic Loads*, ASCE, 471-487.
+* *fib* (2013). *fib Model Code for Concrete Structures 2010*. Ernst & Sohn, Berlin.
+* Pejatović, M. and Muttoni, A. (2022). Experimental investigation of dowel action using advanced measurement techniques. *14th fib International PhD Symposium in Civil Engineering*, Rome, 573-580.
 * Pejatović, M. and Muttoni, A. (2024). Experimental investigation of dowel action in reinforcing bars using refined measurements. *Structural Concrete*, 25, 2732-2758.
 * Autrup, F., Jørgensen, H.B. and Hoang, L.C. (2023). Dowel action of the tensile reinforcement in RC beams without shear reinforcement: Novel experimental investigation and mechanical modelling. *Engineering Structures*, 279, 115471.
 * Moradi, A.R., Soltani, M. and Tasnimi, A.A. (2012). A simplified constitutive model for dowel action across RC cracks. *Journal of Advanced Concrete Technology*, 10(8), 264-277.
 
-Code Developed by: Marin Grubišić (UNIOS, GrAFOS & GRIT Engineering, Osijek, Croatia).
+Code Developed by: **Marin Grubišić** (University of Osijek, GRIT Engineering, Osijek, Croatia; marin.grubisic@gfos.hr).

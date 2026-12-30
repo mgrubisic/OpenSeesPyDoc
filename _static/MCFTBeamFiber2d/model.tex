@@ -1,0 +1,97 @@
+% Figure of MCFTBeamFiber2d. Build: pdflatex model.tex, then pdftocairo -svg model.pdf model.svg
+% Marin Grubišić (University of Osijek, GRIT Engineering, Osijek, Croatia)
+\documentclass[tikz,border=2mm]{standalone}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{amsmath}\usepackage{helvet}\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{arrows.meta,calc,patterns}
+\definecolor{blue1}{HTML}{1C4F8F}\definecolor{blue2}{HTML}{2A78D6}\definecolor{pale}{HTML}{DBE8F8}\definecolor{acc}{HTML}{D9541E}\definecolor{ink}{HTML}{2B2B2A}\definecolor{conc}{HTML}{F1F0EC}\definecolor{mute}{HTML}{6B6A66}
+\pagecolor{white}
+\tikzset{every node/.append style={font=\fontsize{8}{9.6}\selectfont,text=ink},line cap=round,line join=round,
+ head/.style={font=\fontsize{9}{11}\selectfont\bfseries,anchor=west,inner sep=0pt},
+ dim/.style={{Latex[length=1.5mm,width=1mm]}-{Latex[length=1.5mm,width=1mm]},line width=.35pt,ink},
+ frc/.style={-{Latex[length=1.9mm,width=1.3mm]},line width=.9pt},ax/.style={-{Latex[length=1.6mm,width=1.1mm]},line width=.6pt,ink},
+ bar/.style={line width=2.6pt,ink},lead/.style={line width=.35pt,mute}}
+\begin{document}\begin{tikzpicture}[x=1mm,y=1mm]
+% ---------------------------------------------------------------- (a) section and fibers
+\node[head] at (0,64) {(a) Fiber section with shear};
+\fill[conc] (6,8) rectangle (34,56);
+\foreach \i in {1,...,11} \draw[mute,line width=.25pt] (6,{8+4*\i})--(34,{8+4*\i});
+\fill[pale] (6,36) rectangle (34,40);
+\draw[ink,line width=.7pt] (6,8) rectangle (34,56);
+\draw[blue2,line width=.9pt,rounded corners=1mm] (8.5,10.5) rectangle (31.5,53.5);
+\foreach \y in {13,51}\foreach \x in {11,17,23,29}\fill[ink] (\x,\y) circle(1.25);
+\foreach \x in {11,29}\fill[ink] (\x,32) circle(1.25);
+\node[anchor=north] at (20,7) {section, $\gamma_{12}$ constant};
+\draw[lead] (31.5,45)--(40,56) node[anchor=west,align=left,text=blue2]{stirrups: \texttt{rhoy}\\in every fiber};
+\draw[lead] (29,13)--(40,12) node[anchor=west,align=left]{bars: \texttt{-rhox}\\in the bar layers};
+\draw[lead] (34,38)--(47,34);
+\begin{scope}[shift={(55,34)}]
+ \fill[pale] (-7,-7) rectangle (7,7);\draw[ink,line width=.7pt] (-7,-7) rectangle (7,7);
+ \draw[frc,blue1] (7.8,0)--(14,0) node[anchor=west,inner sep=1pt]{$\sigma_{11}$};\draw[frc,blue1] (-7.8,0)--(-12.6,0);
+ \draw[frc,blue1] (-5,8.6)--(5,8.6) node[anchor=south,pos=.5]{$\sigma_{12}$};\draw[frc,blue1] (5,-8.6)--(-5,-8.6);
+ \node at (0,0) {$\sigma_{22}=0$};
+\end{scope}
+% ---------------------------------------------------------------- (b) cracked concrete
+\begin{scope}[shift={(91,0)}]
+\node[head] at (0,64) {(b) Cracked concrete and check of the crack};
+\begin{scope}[shift={(24,32)}]
+ \fill[conc] (-16,-16) rectangle (16,16);
+ \begin{scope}\clip (-16,-16) rectangle (16,16);
+  \foreach \o in {-24,-16,-8,0,8,16,24}\draw[ink,line width=.55pt,shift={(\o,0)}] ({-30*cos(125)},{-30*sin(125)})--({30*cos(125)},{30*sin(125)});
+ \end{scope}
+ \draw[ink,line width=.7pt] (-16,-16) rectangle (16,16);
+ \draw[frc,acc] (0,0)--({15*cos(35)},{15*sin(35)});\draw[frc,acc] (0,0)--({15*cos(215)},{15*sin(215)});
+ \node[fill=conc,inner sep=1pt,text=acc] at (5.6,9.2) {$\sigma_1$};
+ \draw[frc,blue1] ({14*cos(125)},{14*sin(125)})--({4*cos(125)},{4*sin(125)});\draw[frc,blue1] ({14*cos(305)},{14*sin(305)})--({4*cos(305)},{4*sin(305)});
+ \node[fill=conc,inner sep=1pt,text=blue1] at (-10.2,6.4) {$\sigma_2$};
+ \draw[ink,line width=.4pt] (9.5,0) arc(0:35:9.5);\draw[mute,line width=.3pt] (0,0)--(12.5,0);\node[fill=conc,inner sep=.6pt] at (11.6,3.5) {$\theta$};
+ \draw[ax] (-20,-20)--(-11,-20) node[anchor=west,inner sep=1.5pt]{$x$ (1)};\draw[ax] (-20,-20)--(-20,-11) node[anchor=south,inner sep=1.5pt]{$y$ (2)};
+\end{scope}
+\begin{scope}[shift={(63,32)}]                                 % free body at the crack
+ \fill[conc] (-13,-13)--(14.3,-13)--(-3.9,13)--(-13,13)--cycle;
+ \draw[mute,line width=.4pt] (14.3,-13)--(-13,-13)--(-13,13)--(-3.9,13);
+ \draw[ink,line width=.9pt] (14.3,-13)--(-3.9,13);
+ \foreach \y in {-9,9}{\pgfmathsetmacro\xx{-3.9+.70*(13-\y)}\draw[bar] ({\xx-8},\y)--(\xx,\y);\draw[frc] (\xx,\y)--({\xx+7.5},\y) node[anchor=west,inner sep=1pt]{$X$};}
+ \draw[line width=1.6pt,blue2] (2.4,-3)--(2.4,4);\draw[frc,blue2] (2.4,4)--(2.4,11.5) node[anchor=south,inner sep=1pt,text=blue2]{$Y$};
+ \draw[frc,blue1] (10,-4.4)--(6,1.3);\node[anchor=west,inner sep=1pt,text=blue1] at (7.8,1.4) {$v_{ci}$};
+ \draw[frc,acc] (18.4,-.6)--(11.2,-5.6);\node[text=acc,anchor=west,inner sep=1pt] at (18.6,-.4) {$f_{ci}$};
+\end{scope}
+\node[anchor=north,align=center] at (24,8) {average stresses\\between cracks};
+\node[anchor=north,align=center] at (62,14) {at the crack: reserve of the bars $X$ and\\stirrups $Y$, shear and compression};
+\end{scope}
+% ---------------------------------------------------------------- (c) envelopes
+\begin{scope}[shift={(0,-60)}]
+\node[head] at (0,50) {(c) Principal stresses of concrete};
+\draw[ax] (0,20)--(77,20) node[anchor=west,inner sep=1.5pt]{$\varepsilon$};\draw[ax] (52,-3)--(52,45) node[anchor=west,inner sep=2pt]{$\sigma$};
+% compression to the left: scale 34 mm per eps range, 19 mm = fc
+\draw[blue1,line width=1.2pt] plot[domain=0:1,samples=30] ({52-14*\x},{20-19*(2*\x-\x*\x)})--(8,18.1)--(3,18.1);
+\draw[blue2,line width=1.1pt,dash pattern=on 3pt off 1.5pt] plot[domain=0:1,samples=30] ({52-14*.55*\x},{20-19*.55*(2*\x-\x*\x)})--(38,{20-19*.55})--(8,{20-1.9*.55})--(3,{20-1.9*.55});
+\draw[lead] (38,1)--(38,22);\node[anchor=south,inner sep=1pt] at (38,22) {\texttt{epsc0}};
+\draw[lead] (8,18.1)--(8,22);\node[anchor=south,inner sep=1pt] at (8,22) {\texttt{epscu}};
+\draw[lead] (38,1)--(55,1);\node[anchor=west,inner sep=1pt] at (54.5,1) {\texttt{fc}};
+\draw[lead] (44.3,9.55)--(55,9.55);\node[anchor=west,inner sep=1pt] at (54.5,9.55) {$\beta\,$\texttt{fc}};
+\node[anchor=north west,inner sep=1pt,text=blue2,align=left] at (0,5.5) {reduced by transverse\\tension (\texttt{-softening})};
+% tension to the right, enlarged
+\draw[acc,line width=1.2pt] (52,20)--(53.6,38) plot[domain=1.6:21,samples=40] ({52+\x},{20+18/(1+.36*sqrt(\x-1.6))});
+\draw[acc,line width=1pt,dash pattern=on 3pt off 1.5pt] plot[domain=1.6:21,samples=40] ({52+\x},{20+18*exp(-(\x-1.6)/3.2)});
+\draw[lead] (49,38)--(53.6,38);\node[anchor=east,inner sep=1pt] at (49,38) {\texttt{ft}};
+\node[anchor=west,inner sep=1pt,text=acc] at (58,36) {\texttt{-tensionStiffening}};
+\node[anchor=west,inner sep=1pt,text=acc] at (60.2,23.6) {\texttt{-epsft}};
+\node[anchor=north,text=mute] at (64,19.5) {(enlarged)};
+\end{scope}
+% ---------------------------------------------------------------- (d) bar
+\begin{scope}[shift={(91,-60)}]
+\node[head] at (0,50) {(d) Bar crossing a sliding crack};
+\fill[conc] (2,8) rectangle (39,42);\fill[conc] (41,2) rectangle (78,36);
+\draw[ink,line width=.7pt] (39,8)--(39,42);\draw[ink,line width=.7pt] (41,2)--(41,36);
+\draw[bar] (2,28)--(26,28)--(54,22)--(78,22);
+\foreach \p in {(26,28),(54,22)}\filldraw[draw=ink,fill=white,line width=.8pt] \p circle(1.3);
+\draw[mute,line width=.35pt,dash pattern=on 2pt off 1.4pt] (26,28)--(66,28);
+\draw[dim] (64,22)--(64,28) node[pos=.5,anchor=west,inner sep=2pt,fill=conc]{$s=\gamma_{12}L_e$};
+\draw[dim] (26,13)--(54,13) node[pos=.5,fill=white,inner sep=1.2pt]{$L=\lambda L_e$};\draw[lead] (26,26.4)--(26,12)(54,20.4)--(54,12);
+\draw[frc,acc] (13,24.5)--(3,24.5) node[pos=.3,anchor=north,inner sep=2pt]{$N=\rho_x f_{sx}A$};
+\draw[frc,blue2] (44.5,33)--(44.5,25.4);\node[text=blue2,anchor=west,inner sep=1.5pt] at (44.5,32.3) {dowel $\tau A$};
+\draw[blue2,line width=1.4pt] (31,28.3)--(31,41);\node[anchor=north west,text=blue2,align=left,inner sep=1pt] at (3,41.5) {\texttt{-barSupport}:\\stirrup yields};\draw[lead] (24.5,37.5)--(30.4,37.5);
+\node[anchor=west,align=left,inner sep=1pt] at (43,45.5) {hinges \texttt{-barCatenary}\\fracture \texttt{-barFracture}};\draw[lead] (42.5,45.5)--(26.8,29.2);
+\node[anchor=south,text=mute] at (12,8.4) {concrete};
+\end{scope}
+\end{tikzpicture}\end{document}
