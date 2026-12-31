@@ -53,6 +53,13 @@ With ``'-cyclic', 'MartinezRueda'`` the material follows the unloading and reloa
    # confined concrete, tension drops to zero after cracking (et = 0)
    ops.uniaxialMaterial('Concrete04', 1, -39.0, -0.005, -0.04, 27386.0, 2.2, 0.0, 0.1, '-cyclic', 'MartinezRueda')
 
+.. figure:: /_static/Concrete04/cyclic_response.svg
+   :align: center
+   :width: 100%
+   :alt: Stress and strain of unconfined and confined concrete with the default and the new cyclic rules
+
+   Default rules (Karsan-Jirsa) and the rules of Martinez-Rueda and Elnashai for the same strain history, without tension: (a) unconfined; (b) confined concrete. The default rules unload and reload along the same line, so repeated cycles do not dissipate energy.
+
 * **Envelope:** the same Popovics curve as without the option. The stress is zero, permanently, after ``epscu``. Use a large ``epscu`` if the concrete must not crush.
 * **Unloading:** a parabola from the point of reversal to zero stress at the inelastic strain :math:`\varepsilon_{pl}`, where its slope is zero. At small strains the initial slope of the parabola is up to :math:`2E_c`.
 * **Reloading:** a line to the reduced stress at the largest previous strain, then a line back to the envelope.
@@ -63,11 +70,39 @@ With ``'-cyclic', 'MartinezRueda'`` the material follows the unloading and reloa
 
 * ``Ec`` must be larger than ``fc/epsc``.
 
+.. figure:: /_static/Concrete04/cyclic_rules.svg
+   :align: center
+   :width: 100%
+   :alt: Points that define unloading, reloading and the return to the envelope
+
+   Points of the rules: (a) complete unloading to :math:`\varepsilon_{pl}` and reloading through :math:`f_{new}` to the envelope at :math:`\varepsilon_{re}`; (b) after a partial unloading to :math:`\varepsilon_{ro}` the loss of strength is smaller.
+
+.. figure:: /_static/Concrete04/cyclic_tension.svg
+   :align: center
+   :width: 100%
+   :alt: Tension with a sudden drop or softening, and tension after compression
+
+   Confined concrete in tension, ``fct`` = 2.2 MPa: (a) sudden drop and softening, with unloading to the origin; (b) the strength decreases with the previous compressive strain, and tension starts at :math:`\varepsilon_{pl}`.
+
 The implementation corrects misprints in equations (30), (31), (32) and (41) of the paper and differs from it in these points, which keep the reloading stiffness positive and the response insensitive to round-off:
 
 #. After a partial unloading, the loss of strength and the distance to the point of return are multiplied by :math:`((\varepsilon_{un}-\varepsilon_{ro})/(\varepsilon_{un}-\varepsilon_{pl}))^2`, where reloading starts at :math:`\varepsilon_{ro}`. After complete unloading this is the rule of the paper.
 #. :math:`\varepsilon_{pl}` never decreases, and is always computed from the envelope stress.
 #. The line that returns to the envelope does not exceed the envelope.
+
+White noise
+^^^^^^^^^^^
+
+The material was tested with the strain histories of the `white-noise tests of OpenSees Digital <https://openseesdigital.com/white-noise/uniaxial/>`_ (M. H. Scott): cycles of increasing amplitude and a random history of 200 pulses in 5000 steps. The material is the one used there, ``fc`` = 4 ksi, ``epsc`` = 0.002, ``Ec`` = 3600 ksi and no tension, with :math:`\varepsilon_y` = 0.0015.
+
+.. figure:: /_static/Concrete04/cyclic_white_noise.svg
+   :align: center
+   :width: 100%
+   :alt: Strain histories with increasing amplitudes and white noise, and the stress-strain response
+
+   Strain histories (top) and response (bottom) with the default and the new rules: (a) increasing amplitudes; (b) white noise.
+
+With 50 random histories for each of nine sets of input (with and without tension, softening, crushing, compressive mean strain, confined and high-strength concrete) the material class, compiled separately from OpenSees, gave the stress of an independent Python implementation of the rules to round-off. Resetting, reverting to the last committed state, and saving and restoring the state did not change the response.
 
 Martinez-Rueda, J.E. and Elnashai, A.S. (1997). Confined concrete model under cyclic load. *Materials and Structures*, 30, 139-147.
 
