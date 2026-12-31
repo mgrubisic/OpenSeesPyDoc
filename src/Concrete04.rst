@@ -44,7 +44,7 @@ Cyclic rules of Martinez-Rueda and Elnashai
 
 .. note::
 
-   The option ``'-cyclic'`` is under development. It is not in the released wheels and its source code is currently not publicly available.
+   The option ``'-cyclic'`` is under development. It is not in the released wheels. The source code is proposed for the official OpenSees in `pull request 1933 <https://github.com/OpenSees/OpenSees/pull/1933>`_.
 
 With ``'-cyclic', 'MartinezRueda'`` the material follows the unloading and reloading rules of Martinez-Rueda and Elnashai (1997) in compression and in tension. The model ``con_ma`` of SeismoStruct also refers to these rules, but the two programs have not been compared. Without the option the response of the material does not change.
 
