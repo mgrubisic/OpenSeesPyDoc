@@ -99,7 +99,7 @@ def pushover(spacing, with_dowel, target=24.0):
         return 0
 
     res = analyze_displacement_control(control_node=nel + 1, control_dof=1, target_disps=[0.0, target],
-                                       trial_disp_incr=0.1, on_after_step=[record], **options)
+                                       trial_disp_incr=0.05, on_after_step=[record], **options)
     return u, V, state, res.converged
 
 

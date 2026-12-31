@@ -50,7 +50,11 @@ This command constructs a reinforced concrete material for 2D fiber sections wit
    ``rho`` |float|                         mass density (optional, default ``0``)
    =====================================   ===========================================================================
 
-The same arguments apply to the Tcl command ``nDMaterial MCFTBeamFiber2d``. Inadmissible or incomplete input is rejected with a message.
+The material is available in Python and in Tcl, with the same arguments and options::
+
+   nDMaterial MCFTBeamFiber2d $matTag $fc $epsc0 $Ec $ft $rhoy $Ey $fyy $by <-epscu $epscu> <-fcres $fcres> ...
+
+Inadmissible or incomplete input is rejected with a message.
 
 Formulation
 -----------
@@ -287,6 +291,13 @@ Output::
    strength 4.52 MPa (Vecchio and Collins: calculated 4.55 MPa, test 4.26 MPa)
    transverse steel yields at 3.95 MPa, shear strain 3.54e-3
 
+The same example in Tcl (:download:`mcft_panel.tcl </_static/MCFTBeamFiber2d/mcft_panel.tcl>`), which gives the same values:
+
+.. literalinclude:: /_static/MCFTBeamFiber2d/mcft_panel.tcl
+   :language: tcl
+   :start-at: set fc
+   :force:
+
 Example 2: pushover of a short column
 -------------------------------------
 
@@ -306,17 +317,17 @@ A column of 350 x 350 mm with a clear height of 1.2 m is fixed at both ends and 
    ================   ============   ===============   ======================   ========================
    Stirrup spacing    Dowel action   Peak force        Displacement at peak     Force at 24 mm
    ================   ============   ===============   ======================   ========================
-   250 mm             no             273 kN            4.7 mm                   214 kN
+   250 mm             no             273 kN            5.0 mm                   214 kN
    250 mm             yes            388 kN            24.0 mm (still rising)   388 kN
    100 mm             no             389 kN            7.0 mm                   351 kN
-   100 mm             yes            438 kN            16.7 mm                  431 kN
+   100 mm             yes            438 kN            16.6 mm                  431 kN
    ================   ============   ===============   ======================   ========================
 
 Without dowel action the shear strain concentrates in the two end elements, where the stirrups yield: at 24 mm the slip there is 9.3 mm with the wider and 5.4 mm with the closer spacing, against at most 0.4 mm in the other elements. With dowel action the slip at the ends is smaller (2 to 3 mm). With the wider spacing the stirrups then yield over the whole height.
 
 .. warning::
 
-   The dowel action in this example is an upper estimate: the full strength of bars in the core, without softening, catenary action or fracture. It hides the shear failure of the column with the wider stirrup spacing. Always compare it with an analysis without dowel action or with a lower strength. The response after the peak depends on the mesh: with 12 instead of 8 elements the first peak is 280 kN instead of 273 kN, and the analysis with a spacing of 250 mm and dowel action stops at 7.6 mm (327 kN).
+   The dowel action in this example is an upper estimate: the full strength of bars in the core, without softening, catenary action or fracture. It hides the shear failure of the column with the wider stirrup spacing. Always compare it with an analysis without dowel action or with a lower strength. The results depend on the mesh and the step: with 6 instead of 8 elements the peak for a spacing of 250 mm without dowel action is 262 kN, and with 12 elements the analyses with this spacing stop at 4 to 5 mm (279 and 302 kN). With dowel action, 10 elements stop at 15.9 mm, and with 8 elements and a step of 0.1 mm the analysis did not get beyond 8.5 mm.
 
 .. note::
 
@@ -326,7 +337,7 @@ Without dowel action the shear strain concentrates in the two end elements, wher
    #. Concrete has no plastic strain and unloads along the secant to the origin. Residual deformations come from the reinforcement only.
    #. Rupture of the stirrups, buckling of the longitudinal bars and strain-rate effects are not modeled. Check the transverse strain (index 1 of ``state``) against the rupture strain of the stirrups.
    #. The material works only in 2D fiber sections (type ``BeamFiber2d``). It has no ``parameter``/``updateParameter`` commands and no sensitivities.
-   #. The initial tangent contains the uncracked concrete, the smeared longitudinal bars and the elastic dowel stiffness. After cracking, use the current tangent (``Newton``, ``KrylovNewton`` or ``NewtonLineSearch``) with small steps or the :doc:`solvers`.
+   #. The initial tangent contains the uncracked concrete, the smeared longitudinal bars and the elastic dowel stiffness. ``timoshenkoBeamColumn`` also derives from it the ratio of bending to shear stiffness in its interpolation, so the initial tangent has a small effect on the results, which vanishes with the element length. After cracking, use the current tangent (``Newton``, ``KrylovNewton`` or ``NewtonLineSearch``) with small steps or the :doc:`solvers`.
    #. ``sendSelf``/``recvSelf`` are supported, including ``database`` ``save``/``restore``.
    #. ``'-crackSlip'`` has been verified numerically, but results with it depended strongly on the mesh. It is experimental and not recommended.
    #. The material has been compared with tests up to the first displacement peak. The response in later cycles and residual displacements are **not** validated, and with ``'-dowelSoft'`` they depended on the mesh in the cases tested, with softening types 2 and 3. ``'-dowelCyclic'`` did not remove this dependence. The law has no loss of strength in repeated cycles of the same amplitude (about 25 % after five cycles in the tests of Vintzeleou and Tassios, 1987), and, without ``'-barCatenary'`` and ``'-barFracture'``, no catenary action and no fracture of the bar, so slips of the order of the bar diameter are then outside its range.
