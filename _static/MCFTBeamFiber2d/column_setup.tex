@@ -1,0 +1,137 @@
+% Setup of Example 2 (short RC column pushover) in MCFTBeamFiber2d documentation.
+% Build: pdflatex column_setup.tex, then pdftocairo -svg column_setup.pdf column_setup.svg
+% Marin Grubišić (University of Osijek, GRIT Engineering, Osijek, Croatia)
+\documentclass[tikz,border=2.5mm]{standalone}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{amsmath,amssymb}\usepackage{helvet}\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{blue1}{HTML}{1C4F8F}
+\definecolor{blue2}{HTML}{2A78D6}
+\definecolor{pale}{HTML}{DBE8F8}
+\definecolor{acc}{HTML}{D9541E}
+\definecolor{accpale}{HTML}{FBE8DF}
+\definecolor{ink}{HTML}{2B2B2A}
+\definecolor{conc}{HTML}{F1F0EC}
+\definecolor{mute}{HTML}{6B6A66}
+\pagecolor{white}
+\tikzset{
+  every node/.append style={font=\fontsize{7.8}{9.4}\selectfont,text=ink},
+  small/.style={font=\fontsize{7}{8.4}\selectfont},
+  head/.style={font=\fontsize{9}{11}\selectfont\bfseries,anchor=west,inner sep=0pt},
+  line cap=round,line join=round,
+  dim/.style={{Latex[length=1.4mm,width=1mm]}-{Latex[length=1.4mm,width=1mm]},line width=.38pt,ink},
+  frc/.style={-{Latex[length=1.8mm,width=1.25mm]},line width=.9pt},
+  ax/.style={-{Latex[length=1.5mm,width=1.05mm]},line width=.58pt,ink},
+  lead/.style={line width=.35pt,mute}
+}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+
+% ====================================================================
+% (a) Elevation, boundary conditions and mesh (nel = 8)
+% ====================================================================
+\node[head] at (0,64) {(a) Short column model (\texttt{nel = 8})};
+
+% Column body: 8 elements from y=8 to y=48 (each Le = 5 mm = 150 mm), width 12 mm (x=26..38)
+\fill[conc] (26,8) rectangle (38,48);
+% Highlight end elements (1 and 8) where shear localizes without dowel
+\fill[accpale] (26,8) rectangle (38,13);
+\fill[accpale] (26,43) rectangle (38,48);
+\draw[ink,line width=.75pt] (26,8) rectangle (38,48);
+% Element boundaries (nodes 1..9) and single Gauss IP at mid-element
+\foreach \i in {1,...,7} \draw[mute,line width=.35pt] (26,{8+5*\i})--(38,{8+5*\i});
+\foreach \i in {0,...,7} \fill[blue1] (32,{10.5+5*\i}) circle(.65);
+% Nodes at center axis
+\draw[mute,line width=.3pt,dash pattern=on 1.5pt off 1.2pt] (32,8)--(32,48);
+\foreach \i in {0,...,8} \filldraw[draw=ink,fill=white,line width=.45pt] (32,{8+5*\i}) circle(.55);
+
+% Fixed base (node 1: ux = uy = rz = 0)
+\draw[ink,line width=.9pt] (21,8)--(43,8);
+\foreach \xx in {22,25,28,31,34,37,40,42.5} \draw[mute,line width=.4pt] (\xx,8)--({\xx-1.6},5.8);
+\node[small,anchor=north,text=mute] at (32,5.0) {fixed ($u_x=u_y=\theta_z=0$)};
+
+% Top rotation-fixed cap (node 9: rz = 0, free ux, uy)
+\draw[ink,line width=.9pt] (23,48)--(41,48);
+\draw[ink,line width=.55pt] (26,48)--(26,50.5) (38,48)--(38,50.5);
+\node[small,anchor=south east,inner sep=1.2pt,text=mute] at (25.5,48.5) {$\theta_z = 0$};
+
+% Constant axial load N = 400 kN
+\draw[frc,blue1] (32,58.5)--(32,49.0);
+\node[small,anchor=west,text=blue1,inner sep=1.5pt] at (33.0,56.0) {$N = 400\text{ kN}$};
+
+% Lateral pushover displacement u -> 24 mm (+X)
+\draw[frc,acc] (40.5,48)--(52.5,48);
+\node[small,anchor=west,text=acc,align=left,inner sep=1.5pt] at (53.0,48.2) {$u \to 24\text{ mm}$\\[-1pt]$V$ (pushover)};
+
+% Height dimension H = 1200 mm & element length Le = 150 mm
+\draw[lead] (25,8)--(14,8) (25,48)--(14,48);
+\draw[dim] (15.5,8)--(15.5,48) node[pos=.5,fill=white,inner sep=1.2pt,small,align=center]{$H=1.2\text{ m}$};
+\draw[dim] (41.0,23)--(41.0,28) node[pos=.5,anchor=west,inner sep=1.5pt,small]{$L_e=150\text{ mm}$};
+
+% Callouts for 1 IP and end elements
+\draw[lead] (32.7,35.5)--(43.5,35.5) node[small,anchor=west,text=blue1,align=left,inner sep=1.5pt]{1 IP per element\\[-1pt](\texttt{Legendre}, no shear locking)};
+\draw[lead] (38,10.5)--(43.5,12.5) node[small,anchor=west,text=acc,align=left,inner sep=1.5pt]{end elements\\[-1pt](slip localizes without dowel)};
+
+% Global axes
+\draw[ax] (3,8)--(10,8) node[anchor=west,inner sep=1.2pt,small]{$X$};
+\draw[ax] (3,8)--(3,15) node[anchor=south,inner sep=1.2pt,small]{$Y$};
+
+
+% ====================================================================
+% (b) Cross-section (350 x 350 mm) and dowel push direction
+% ====================================================================
+\begin{scope}[shift={(88,0)}]
+\node[head] at (0,64) {(b) Cross-section (350 $\times$ 350 mm) \& dowel layers};
+
+% Section rotated so horizontal = global +X (push direction, local -y)!
+%   h = 350 mm -> 35 mm horizontal (x=10..45, center x=27.5)
+%   b = 350 mm -> 35 mm vertical   (y=13..48, center y=30.5)
+%   20 concrete fibers along h (vertical strips along local y)
+\fill[conc] (10,13) rectangle (45,48);
+\foreach \i in {1,...,19} \draw[mute,line width=.2pt] ({10+1.75*\i},13)--({10+1.75*\i},48);
+\draw[ink,line width=.75pt] (10,13) rectangle (45,48);
+% Stirrup (d_w = 8 mm @ 250 or 100 mm)
+\draw[blue2,line width=.95pt,rounded corners=1.1mm] (12.5,15.5) rectangle (42.5,45.5);
+
+% Three bar layers (separate fibers, rhox=1):
+%   k=2: y = +125 mm -> left face  (x = 27.5 - 12.5 = 15.0): 4x20 mm -> pushes into core (+X)
+%   k=1: y =    0 mm -> middle     (x = 27.5):               2x20 mm -> pushes into core (+X)
+%   k=0: y = -125 mm -> right face (x = 27.5 + 12.5 = 40.0): 4x20 mm -> pushes towards cover (+X)
+\foreach \yy in {18.0,26.3,34.7,43.0}{
+  \fill[blue1] (15.0,\yy) circle(1.25);
+  \fill[acc]   (40.0,\yy) circle(1.25);
+}
+\foreach \yy in {18.0,43.0} \fill[blue1] (27.5,\yy) circle(1.25);
+
+% Push direction arrows on each layer (pointing right = +X)
+\draw[frc,blue1] (16.5,30.5)--(23.0,30.5);
+\draw[frc,blue1] (29.0,30.5)--(35.5,30.5);
+\draw[frc,acc]   (41.5,30.5)--(47.5,30.5);
+
+% Push direction banner at top
+\draw[frc,ink] (19,53.5)--(36,53.5);
+\node[small,anchor=south,inner sep=1.2pt] at (27.5,53.8) {push direction ($+X$, local $-y$)};
+
+% Dimensions h = 350 mm, b = 350 mm
+\draw[dim] (10,9.5)--(45,9.5) node[pos=.5,fill=white,inner sep=1.2pt,small]{$h = 350\text{ mm}$ (20 fibers)};
+\draw[dim] (6.5,13)--(6.5,48) node[pos=.5,fill=white,inner sep=1pt,rotate=90,small]{$b = 350\text{ mm}$};
+
+% Legend / layer descriptions on right (x=50..88)
+\node[small,anchor=north west,align=left,inner sep=0pt] at (50,49.5) {%
+  \textbf{Concrete patch} (\texttt{mat 1}):\\
+  20 fibers, \texttt{rhoy} ($\varnothing 8$ @ 250 / 100 mm),\\
+  \texttt{-tensionStiffening 500},\\
+  \texttt{-crackCheck} (\texttt{cl=2}), \texttt{-crackBars}\\[4pt]
+  \textbf{Bar layers} (\texttt{rhox = 1}, $\varnothing 20$):\\
+  \textcolor{blue1}{$\bullet$ $y=+125,0\text{ mm}$ ($4+2$ bars):}\\
+  \textcolor{blue1}{\phantom{$\bullet$ }push into core $\to$ \texttt{-dowel}}\\
+  \textcolor{blue1}{\phantom{$\bullet$ }+ \texttt{-barInteraction}}\\[2pt]
+  \textcolor{acc}{$\bullet$ $y=-125\text{ mm}$ ($4$ bars):}\\
+  \textcolor{acc}{\phantom{$\bullet$ }pushes cover $\to$ no dowel}};
+
+% Local section y axis indicator at bottom-left
+\draw[ax] (24,4.2)--(14,4.2) node[anchor=east,inner sep=1.2pt,small]{local $y$};
+\draw[ax] (31,4.2)--(41,4.2) node[anchor=west,inner sep=1.2pt,small]{global $X$};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

@@ -27,6 +27,7 @@ Analysis commands
 #. :doc:`analyze`
 #. :doc:`modalProperties`
 #. :doc:`responseSpectrumAnalysis`
+#. :doc:`modalResponse`
 
 
 .. toctree::
@@ -44,4 +45,5 @@ Analysis commands
    analyze
    modalProperties
    responseSpectrumAnalysis
+   modalResponse
 

@@ -330,6 +330,9 @@ Other u-p elements
 
 #. :doc:`SSPquadUP`
 #. :doc:`SSPbrickUP`
+#. :doc:`Tri31UP`
+#. :doc:`SSPtetUP`
+#. :doc:`TenNodeTetrahedronUP`
 
       
 .. toctree::
@@ -338,6 +341,9 @@ Other u-p elements
 
    SSPquadUP
    SSPbrickUP
+   Tri31UP
+   SSPtetUP
+   TenNodeTetrahedronUP
 
 Contact Elements
 ----------------

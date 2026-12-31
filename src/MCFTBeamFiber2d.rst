@@ -11,7 +11,7 @@ This command constructs a reinforced concrete material for 2D fiber sections wit
    :width: 100%
    :alt: Fiber section with shear, cracked concrete, principal stress curves and a bar crossing a crack
 
-   Parts of the model: (a) section with constant shear strain and one fiber; (b) average stresses of the cracked concrete and equilibrium at the crack; (c) principal stresses of the concrete, with the options that change them (tension enlarged); (d) bar crossing a crack with the slip :math:`s`.
+   Parts of the model: (a) ``NDFiber`` section with Timoshenko strain profile and one condensed fiber; (b) average stresses and crack spacing between cracks, and equilibrium at the crack (``-crackCheck``); (c) principal stresses of the concrete with softening types, secant unloading, tension stiffening and crack check (tension enlarged); (d) bar crossing a sliding crack with dowel, catenary, fracture and yielding support options.
 
 .. important::
 
@@ -28,15 +28,15 @@ This command constructs a reinforced concrete material for 2D fiber sections wit
    ``ft`` |float|                          tensile strength of concrete
    ``rhoy`` |float|                        transverse reinforcement ratio; ``0`` for no stirrups
    ``Ey, fyy, by`` |float|                 modulus, yield strength and hardening ratio (``0 <= by < 1``) of the transverse reinforcement
-   ``epscu`` |float|                       strain at the end of linear compression softening, larger than ``epsc0`` (optional, default ``2.5*epsc0``)
-   ``fcres`` |float|                       residual compressive strength as a ratio of ``fc`` (optional, default ``0.1``)
+   ``epscu`` |float|                       strain at the end of linear compression softening (the sign is ignored), larger than ``epsc0`` (optional, default ``2.5*epsc0``)
+   ``fcres`` |float|                       residual compressive strength as a ratio of ``fc``, ``0 <= fcres <= 1`` (optional, default ``0.1``)
    ``epsft`` |float|                       decay strain of exponential tension softening (optional, default ``10*ft/Ec``)
    ``rhox, Ex, fyx, bx`` |float|           ratio, modulus, yield strength and hardening ratio (``0 <= bx < 1``) of smeared longitudinal reinforcement (optional, default none)
    ``type`` |int|                          compression softening due to transverse tensile strain, see below (optional, default ``1``)
    ``'-noSoftening'`` |str|                the same as ``'-softening', 0``
    ``Gd, taud`` |float|                    stiffness and strength of dowel action, as shear stress over the fiber area (optional, default none)
    ``'-dowelAxial'`` |str|                 multiply the dowel strength by :math:`\sqrt{1 - (f_{sx}/f_{yx})^2}`; needs ``'-dowel'`` and ``'-rhox'``
-   ``gams, ratio`` |float|                 decay shear strain and residual ratio of the dowel strength after splitting; needs ``'-dowel'`` and ``Gd*gams > (1 - ratio)*taud``
+   ``gams, ratio`` |float|                 decay shear strain (``gams > 0``) and residual ratio (``0 <= ratio <= 1``) of the dowel strength after splitting; needs ``'-dowel'`` and ``Gd*gams > (1 - ratio)*taud``
    ``chi`` |float|                         cyclic dowel law with pinching: stress at zero slip on reloading, relative to the stress at the largest previous slip (``0 <= chi <= 1``); needs ``'-dowel'``
    ``lam`` |float|                         catenary action: distance between the two plastic hinges of the bar, relative to the length over which the slip is smeared (``lam > 0``); needs ``'-rhox'``
    ``gfr`` |float|                         shear strain at which the longitudinal bar fractures (``gfr > 0``); needs ``'-rhox'``
@@ -46,7 +46,7 @@ This command constructs a reinforced concrete material for 2D fiber sections wit
    ``c`` |float|                           average tension between cracks, :math:`f_t/(1 + \sqrt{c\,\varepsilon_1})` (``c > 0``; 200 or 500), see below (optional, default none)
    ``vc, ax, ay`` |float|                  check of the tension across a crack: largest shear stress on a closed crack and crack spacing parameters in x and y (all ``> 0``), see below
    ``cl`` |int|                            crack check: ``0`` limit from the stirrups only, ``1`` also from the longitudinal steel, ``2`` also with the compressive stress on the crack surface (the 1986 theory)
-   ``rhoc, Exc, fyc`` |float|              ratio, modulus and yield strength of the longitudinal bars that cross the crack at the fiber (all ``> 0``); used by the crack check only, they carry no force; needs ``cl`` 1 or 2
+   ``rhoc, Exc, fyc`` |float|              ratio, modulus and yield strength of the longitudinal bars that cross the crack at the fiber (all ``> 0``); used by the crack check only, they carry no force; needs ``'-crackCheck'`` with ``cl`` 1 or 2
    ``rho`` |float|                         mass density (optional, default ``0``)
    =====================================   ===========================================================================
 
@@ -69,7 +69,7 @@ The element gives the axial strain :math:`\varepsilon_{11}` and the shear strain
       \sigma_2 = -f_c \frac{K\eta - \eta^2}{1 + (K - 2)\eta}
 
    up to :math:`\varepsilon_{c0}` and then falls linearly to ``fcres*fc`` at ``epscu``. For :math:`K = 2` this is the parabola of the MCFT. Transverse tension reduces the strength, see `Compression softening`_.
-#. In tension, the stress is linear up to :math:`f_t` and then falls, see `Tension between cracks`_ and `Crack check`_.
+#. In tension, the stress is linear up to :math:`f_t` and then falls, see `Tension between cracks`_ and `Crack check`_. Concrete unloads and reloads along the secant to the origin; once compressive strain exceeds :math:`\varepsilon_{c0}`, the tensile secant stiffness is also reduced in proportion to the remaining compressive envelope stress.
 #. The smeared reinforcement is bilinear with kinematic hardening. Dowel and catenary action of the longitudinal bars are added to the shear stress.
 #. The transverse strain :math:`\varepsilon_{22}` is found from the equilibrium of the concrete and the stirrups,
 
@@ -79,24 +79,24 @@ The element gives the axial strain :math:`\varepsilon_{11}` and the shear strain
 
    This function is not monotonic after cracking. The root is therefore bracketed by marching from the last converged transverse strain and then refined by a safeguarded secant method. If there is no solution, the analysis step fails.
 
-The tangent is the condensed algorithmic tangent, computed with central differences.
+The tangent is the condensed algorithmic tangent, computed with central differences. It is in general not symmetric, so an unsymmetric linear system solver (such as ``BandGeneral``, ``UmfPack``, ``SuperLU`` or ``FullGeneral``) should be used.
 
 Compression softening
 ---------------------
 
-The compressive strength is reduced by the factor :math:`\beta`, which depends on the principal tensile strain :math:`\varepsilon_1` and the principal compressive strain :math:`\varepsilon_2`:
+The compressive strength is reduced by the factor :math:`\beta \le 1`, which depends on the principal tensile strain :math:`\varepsilon_1` and, for types 2 and 3, also on the largest principal compressive strain magnitude reached so far, :math:`k = \max|\varepsilon_2|` (equal to :math:`|\varepsilon_2|` while compression grows):
 
-* ``0``: none;
-* ``1``: :math:`\beta = 1/(0.8 + 0.34\,\varepsilon_1/\varepsilon_{c0}) \le 1` (Vecchio and Collins, 1986);
-* ``2``: :math:`\beta = 1/(1 + 0.35\,C_s\,(r - 0.28)^{0.8})` with :math:`r = \varepsilon_1/|\varepsilon_2| \le 400` (Vecchio and Collins, 1993); :math:`C_s = 1` without ``'-crackSlip'``;
-* ``3``: as type 2, but :math:`r` is the ratio of the largest tensile to the largest compressive principal strain reached so far.
+* ``0``: none (:math:`\beta = 1`);
+* ``1``: :math:`\beta = 1/(0.8 + 0.34\,\varepsilon_1/\varepsilon_{c0}) \le 1` for :math:`\varepsilon_1 > 0` (Vecchio and Collins, 1986); scales the compressive stress only, so the peak remains at :math:`\varepsilon_{c0}`;
+* ``2``: :math:`\beta = 1/(1 + 0.35\,C_s\,(r - 0.28)^{0.8})` for :math:`r > 0.28` (otherwise :math:`\beta = 1`), with :math:`r = \varepsilon_1/k \le 400` and :math:`C_s = 1` without ``'-crackSlip'`` (Vecchio and Collins, 1993); scales both strength and peak strain to :math:`(\beta\varepsilon_{c0}, \beta f_c)`, with a flat plateau at :math:`\beta f_c` up to :math:`\varepsilon_{c0}` followed by the reduced descending branch;
+* ``3``: as type 2, but :math:`r` uses the largest principal tensile strain reached so far instead of the current :math:`\varepsilon_1`.
 
 .. warning::
 
    Types 1 and 2 use the current transverse strain. Strength is therefore regained when that strain is reduced, and **closed strain cycles can generate energy**. Type 3 removes this energy generation (checked without ``'-crackSlip'``). It does not by itself make the response in later cycles independent of the mesh, see the notes below. While the principal strains grow, types 2 and 3 are the same. The drawback of type 3 is that the strength also remains reduced for compression across a crack that has closed.
 
-Dowel action and crack slip
----------------------------
+Dowel action
+------------
 
 Dowel action is an elastic-plastic relation between shear stress and shear strain, added to the concrete shear stress. With ``'-dowelSoft'`` the strength is
 
@@ -157,7 +157,17 @@ The support dissipates :math:`\tau_w |\dot\gamma_w| \ge 0`. The limit is the sam
 
    Both parameters depend on the element length and must be given for each bar layer. For a bar in the core, :math:`L = 2 d \sqrt{f_y/(3 c f_c)}` with ``c`` = 5 and :math:`\delta` = 3 mm (8 mm bars) follow Sørensen et al. (2017). For an anchored 20 mm bar perpendicular to the crack (Pejatović and Muttoni, 2024) :math:`\delta = 0.375 d` gives fracture at a slip 13 % smaller than measured (2.2 bar diameters), and :math:`\delta` = 3 mm at one 48 % smaller; the catenary force at fracture was on average 39 % too high in five tests. When the crack opens at the same time the bar breaks earlier. A bar that pushes against a thin cover is held only by the stirrups; its hinge distance is longer and has to be estimated separately, see ``'-barSupport'``. The fracture limit can decide whether a structure survives, so its influence should be checked.
 
-With ``'-crackSlip'`` the direction of the principal stresses follows that of the principal strains with a constant lag, as in the Disturbed Stress Field Model (Vecchio, 2000), but in a continuous form.
+.. figure:: /_static/MCFTBeamFiber2d/bar_laws.svg
+   :align: center
+   :width: 100%
+   :alt: Constitutive laws of the longitudinal bars: dowel softening and pinching, axial-dowel yield surface, and series yielding support
+
+   Longitudinal bar options: (a) dowel stress--slip law with exponential softening (``-dowelSoft``) and cyclic pinching (``-dowelCyclic``); (b) joint axial--dowel yield surface with associated plastic flow (``-barInteraction``) compared with ``-dowelAxial``; (c) series model of the bar and yielding stirrup support (``-barSupport``) with fracture cutoff (``-barFracture``).
+
+Crack slip
+----------
+
+With ``'-crackSlip'`` the direction of the principal stresses follows that of the principal strains with a constant rotation lag (up to ``lag`` degrees), as in the Disturbed Stress Field Model (Vecchio, 2000), but in a continuous form. The factor ``Cs`` scales the compression softening in ``'-softening'`` types 2 and 3 (0.55 in the DSFM). The option is experimental, see the notes at the end of the page.
 
 Tension between cracks
 ----------------------
@@ -183,7 +193,7 @@ The average tension exists only near reinforcement. A common estimate is a dista
 Crack check
 -----------
 
-With ``'-crackCheck'`` the principal tension of cracked concrete is limited to what the reinforcement and the shear on the crack can transmit. :math:`\theta` is the angle between the principal tension and the x axis. :math:`X` and :math:`Y` are the reserves of the longitudinal and transverse reinforcement up to yielding: the ratio times the difference between the yield stress (with hardening) and the present stress. The largest shear stress without compression on the crack is
+With ``'-crackCheck'`` the principal tension of cracked concrete is limited to what the reinforcement and the shear on the crack can transmit. :math:`\theta \in [0, \pi/2]` is the acute angle between the principal tension and the x axis. :math:`X` and :math:`Y` are the reserves of the longitudinal and transverse reinforcement up to yielding: the ratio times the difference between the yield stress (with hardening) and the present stress. The largest shear stress without compression on the crack is
 
 .. math::
 
@@ -234,7 +244,7 @@ The following is **not** part of the 1986 theory: the condition :math:`\sigma_{2
 Response
 --------
 
-``eleResponse(eleTag, 'section', secNum, 'fiber', y, z, 'state')`` (without ``secNum`` for ``zeroLengthSection``) returns 21 values:
+``eleResponse(eleTag, 'section', secNum, 'fiber', y, z, <matTag>, 'state')`` (without ``secNum`` for ``zeroLengthSection``; include ``matTag`` when concrete and bar fibers share the same coordinates) returns 21 values:
 
    ===========   ===========================================================================
    Index         Quantity
@@ -244,13 +254,13 @@ Response
    5, 6          principal concrete stresses
    7             direction of the principal strains (radians)
    8, 9          stresses of the smeared longitudinal and transverse reinforcement
-   10, 11        largest principal tensile and compressive strain reached so far
+   10, 11        largest principal tensile and compressive strain magnitudes reached so far (:math:`\ge 0`)
    12            softening factor :math:`\beta`
-   13            dowel shear stress
+   13            dowel shear stress (dowel component only, excluding catenary shear)
    14            direction of the principal stresses (radians)
    15            slip strain
    16            accumulated plastic shear strain of the dowel
-   17, 18        largest dowel slip strain in the positive and negative direction (only with ``'-dowelCyclic'``)
+   17, 18        largest dowel slip strain magnitudes in the positive and negative direction (:math:`\ge 0`, only with ``'-dowelCyclic'``)
    19            1 if the longitudinal bar has fractured, otherwise 0
    20            plastic slip strain of the yielding support (only with ``'-barSupport'``)
    ===========   ===========================================================================
@@ -302,6 +312,13 @@ Example 2: pushover of a short column
 -------------------------------------
 
 A column of 350 x 350 mm with a clear height of 1.2 m is fixed at both ends and pushed sideways under a constant axial force. The example shows how the input is derived, how the concrete and the bar layers are modeled as separate fibers, and how the state of a fiber is recorded. It compares two stirrup spacings, with and without dowel action. The column is not a tested specimen. (:download:`mcft_column.py </_static/MCFTBeamFiber2d/mcft_column.py>`)
+
+.. figure:: /_static/MCFTBeamFiber2d/column_setup.svg
+   :align: center
+   :width: 96%
+   :alt: Short column elevation with 8 elements and cross-section showing dowel push directions of the bar layers
+
+   Setup of Example 2: (a) column elevation, boundary conditions and 8-element ``timoshenkoBeamColumn`` mesh with one integration point per element; (b) 350 x 350 mm cross-section with 20 concrete fibers and three separate bar layers showing which bars push into the core and which push towards the cover.
 
 .. literalinclude:: /_static/MCFTBeamFiber2d/mcft_column.py
    :language: python

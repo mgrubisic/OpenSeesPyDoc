@@ -1,0 +1,198 @@
+% Constitutive laws for longitudinal bars in MCFTBeamFiber2d: dowel, interaction, yielding support.
+% Build: pdflatex bar_laws.tex, then pdftocairo -svg bar_laws.pdf bar_laws.svg
+% Marin Grubišić (University of Osijek, GRIT Engineering, Osijek, Croatia)
+\documentclass[tikz,border=2.5mm]{standalone}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{amsmath}\usepackage{helvet}\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{blue1}{HTML}{1C4F8F}
+\definecolor{blue2}{HTML}{2A78D6}
+\definecolor{pale}{HTML}{DBE8F8}
+\definecolor{acc}{HTML}{D9541E}
+\definecolor{accpale}{HTML}{FBE8DF}
+\definecolor{ink}{HTML}{2B2B2A}
+\definecolor{conc}{HTML}{F1F0EC}
+\definecolor{mute}{HTML}{6B6A66}
+\pagecolor{white}
+\tikzset{
+  every node/.append style={font=\fontsize{7.8}{9.4}\selectfont,text=ink},
+  small/.style={font=\fontsize{7}{8.4}\selectfont},
+  head/.style={font=\fontsize{9}{11}\selectfont\bfseries,anchor=west,inner sep=0pt},
+  line cap=round,line join=round,
+  dim/.style={{Latex[length=1.4mm,width=1mm]}-{Latex[length=1.4mm,width=1mm]},line width=.38pt,ink},
+  frc/.style={-{Latex[length=1.7mm,width=1.2mm]},line width=.85pt},
+  ax/.style={-{Latex[length=1.5mm,width=1.05mm]},line width=.58pt,ink},
+  lead/.style={line width=.35pt,mute},
+  sec/.style={line width=.55pt,mute,dash pattern=on 2pt off 1.3pt}
+}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+
+% ====================================================================
+% (a) Dowel stress-slip law (-dowel, -dowelSoft, -dowelCyclic)
+% ====================================================================
+\node[head] at (0,64) {(a) Dowel stress--slip law};
+
+% Axes centered at (30, 31)
+\draw[ax] (2,31)--(60,31) node[anchor=west,inner sep=1.5pt]{$\gamma_{12}$};
+\draw[ax] (30,6)--(30,57) node[anchor=west,inner sep=2pt]{$\tau$};
+
+% Elastic-perfectly plastic reference (+/- taud at y=50 and y=12 -> taud = 19 mm)
+\draw[sec] (34,50)--(57,50);
+\draw[sec] (26,12)--(4,12);
+% Residual strength ratio*taud at y=31+7.5=38.5
+\draw[mute,line width=.35pt,dash pattern=on 1.2pt off 1.4pt] (30,38.5)--(57,38.5);
+
+% Monotonic softening envelope (-dowelSoft, blue1 solid):
+%   elastic slope Gd: (30,31) to (34,50) -> slope = 19/4 = 4.75 mm/mm
+%   exponential decay from x=34..56: y = 31 + 7.5 + 11.5*exp(-(x-34)/7.5)
+\draw[blue1,line width=1.15pt]
+  (30,31)--(34,50)
+  plot[domain=0:22,samples=40] ({34+\x},{38.5+11.5*exp(-\x/7.5)});
+% Negative monotonic envelope (independent direction, symmetric)
+\draw[blue1,line width=1.15pt]
+  (30,31)--(26,12)
+  plot[domain=0:22,samples=40] ({26-\x},{23.5-11.5*exp(-\x/7.5)});
+
+% Cyclic pinching path (-dowelCyclic, acc):
+%   1) Reach (gm, tm) at x=48 -> tm_h = 7.5 + 11.5*exp(-14/7.5) = 9.28 -> y=40.28
+%   2) Elastic unload (slope 4.75) to zero stress: dx = 9.28/4.75 = 1.95 -> gr+ = 46.05
+%   3) Reverse into negative direction (reaches negative peak at x=16, y=20.5)
+%   4) Unload elastically from (16, 20.5) to zero stress: dy = 10.5, dx = 10.5/4.75 = 2.21 -> -gr- = 18.21
+%   5) Reload straight from (-gr-, 0) = (18.21, 31) through (0, chi*tm) = (30, 33.5) to (gm, tm) = (48, 40.28)
+\pgfmathsetmacro\gm{48}
+\pgfmathsetmacro\tm{38.5+11.5*exp(-14/7.5)}
+\pgfmathsetmacro\grp{\gm-(\tm-31)/4.75}
+\pgfmathsetmacro\gn{16}
+\pgfmathsetmacro\tn{23.5-11.5*exp(-10/7.5)}
+\pgfmathsetmacro\grn{\gn+(31-\tn)/4.75}
+\pgfmathsetmacro\ychi{31+0.28*(\tm-31)}
+
+\draw[acc,line width=1.0pt]
+  (\gm,\tm)--(\grp,31)
+  (\gn,\tn)--(\grn,31)--(30,\ychi)--(\gm,\tm);
+% Arrows indicating cyclic reloading direction
+\draw[-{Latex[length=1.4mm,width=1mm]},acc,line width=.7pt] (36,35.3)--(40,36.9);
+\draw[-{Latex[length=1.4mm,width=1mm]},acc,line width=.7pt] (\gm,\tm)--({(\gm+\grp)/2},{(\tm+31)/2});
+% Key points
+\fill[acc] (\gm,\tm) circle(.85);
+\fill[acc] (30,\ychi) circle(.75);
+\fill[acc] (\grn,31) circle(.7);
+
+% Labels
+\draw[lead] (27.5,50)--(34,50); \node[small,anchor=east,inner sep=1.2pt] at (27.2,50) {\texttt{taud}};
+\node[small,anchor=west,inner sep=1pt,text=blue1] at (33.6,44.0) {\texttt{Gd}};
+\node[small,anchor=west,inner sep=1.2pt,text=blue1] at (43.5,52.8) {\texttt{-dowelSoft}};
+\node[small,anchor=west,inner sep=1.2pt,text=mute] at (50.0,36.5) {\texttt{ratio}$\cdot$\texttt{taud}};
+\node[small,anchor=south,inner sep=1.5pt,text=acc] at (48.5,41.2) {$(\gamma_m,\tau_m)$};
+\draw[lead] (30,\ychi)--(23.2,37.8) node[small,anchor=east,inner sep=1pt,text=acc]{$\chi\tau_m$};
+\node[small,anchor=north east,inner sep=1.2pt,text=acc] at ({\grn-0.6},30.2) {$-\gamma_r^-$};
+\node[small,anchor=north west,inner sep=0pt,text=acc,align=left] at (2,4.5) {%
+  \texttt{-dowelCyclic}: independent envelopes, pinching via \texttt{chi}};
+
+
+% ====================================================================
+% (b) Axial-dowel yield surface (-barInteraction vs -dowelAxial)
+% ====================================================================
+\begin{scope}[shift={(68,0)}]
+\node[head] at (0,64) {(b) Axial--dowel interaction};
+
+% Axes centered at (29, 31)
+\draw[ax] (2,31)--(57,31) node[anchor=west,inner sep=1.5pt]{$f_{sx}$};
+\draw[ax] (29,8)--(29,57) node[anchor=west,inner sep=2pt]{$\tau$};
+
+% Initial yield ellipse: semi-axes a=19 (fyx), b=18 (taud)
+\draw[blue1,line width=1.15pt] (29,31) ellipse (19 and 18);
+
+% Shifted (kinematic hardening alpha = +5 mm) & dowel-softened (taud(k) = 13.5 mm) ellipse
+\draw[blue2,line width=1.0pt,dash pattern=on 3pt off 1.5pt] (34,31) ellipse (19 and 13.5);
+% Back stress shift alpha arrow on axis
+\draw[dim,blue2] (29,28.2)--(34,28.2) node[pos=.5,anchor=north,inner sep=1.2pt,small,text=blue2]{$\alpha$};
+\fill[blue2] (34,31) circle(.75);
+
+% Associated plastic flow vector normal to initial ellipse at angle t=45 deg:
+%   point P = (29 + 19*cos45, 31 + 18*sin45) = (42.44, 43.73)
+%   outward normal ~ (cos45/19, sin45/18) -> nearly 46.5 deg
+\pgfmathsetmacro\px{29+19*cos(48)}
+\pgfmathsetmacro\py{31+18*sin(48)}
+\fill[acc] (\px,\py) circle(.85);
+\draw[frc,acc] (\px,\py)--({\px+6.8},{\py+7.2});
+\node[small,anchor=south west,inner sep=1pt,text=acc,align=left] at ({\px+3.2},{\py+6.8}) {associated flow\\$(\dot\varepsilon_{px},\dot\gamma_p)$};
+
+% Contrasting note for -dowelAxial at f_sx = f_yx (tau drops to 0)
+\fill[ink] (48,31) circle(.8);
+\draw[lead] (48,31)--(51.5,18.2);
+\node[small,anchor=north,inner sep=1pt,align=center] at (51.5,17.8) {\texttt{-dowelAxial}:\\$\tau\to 0$ at $f_{yx}$};
+
+% Intercepts
+\node[small,anchor=north east,inner sep=1.5pt] at (10.5,30.5) {$-f_{yx}$};
+\node[small,anchor=north east,inner sep=1.2pt] at (47.2,30.5) {$f_{yx}$};
+\node[small,anchor=south east,inner sep=1.5pt] at (28.5,49.2) {$\tau_d$};
+\node[small,anchor=north east,inner sep=1.5pt] at (28.5,12.8) {$-\tau_d$};
+
+% Softened ellipse label cleanly outside ellipse with leader
+\draw[lead] (24.0,42.5)--(15.5,48.5);
+\node[small,anchor=south east,inner sep=1pt,text=blue2,align=right] at (16.5,48.5) {$\tau_d(\kappa)$\\(\texttt{-dowelSoft})};
+
+% Equation at bottom
+\node[small,anchor=north,align=center,inner sep=0pt] at (29,6.2) {%
+  \texttt{-barInteraction}: $\left(\dfrac{f_{sx}-\alpha}{f_{yx}}\right)^{\!2} + \left(\dfrac{\tau}{\tau_d}\right)^{\!2} = 1$};
+\end{scope}
+
+
+% ====================================================================
+% (c) Series yielding support (-barSupport) & fracture (-barFracture)
+% ====================================================================
+\begin{scope}[shift={(134,0)}]
+\node[head] at (0,64) {(c) Yielding support \& fracture};
+
+% --- Top half: rheological series model (y = 37..57) ---
+% Input terminal left (x=3, y=47) -> Bar element (x=9..33) -> Slider (x=39..51) -> Ground (x=56)
+\draw[ink,line width=.8pt] (3,47)--(9,47);
+\fill[ink] (3,47) circle(.8);
+\draw[-{Latex[length=1.4mm,width=1mm]},ink,line width=.7pt] (1.5,52.5)--(7.5,52.5);
+\node[small,anchor=south,inner sep=1pt] at (4.5,52.8) {$\gamma_{12}$};
+
+% Bar box (dowel + catenary + fracture)
+\fill[pale] (9,40.5) rectangle (33,53.5);
+\draw[blue1,line width=.85pt] (9,40.5) rectangle (33,53.5);
+\node[small,align=center,text=blue1] at (21,47.0) {\textbf{bar} ($\gamma_b$)\\[-.5pt]dowel $\tau$ + catenary\\[-1pt]\scriptsize\textcolor{acc}{lost if $|\gamma_b|\ge\texttt{gfr}$}};
+
+% Connector to friction slider
+\draw[ink,line width=.8pt] (33,47)--(40,47);
+
+% Saint-Venant rigid-plastic slider (stirrup support, tau_w)
+\draw[blue2,line width=.9pt] (40,43.5)--(49,43.5) (40,50.5)--(49,50.5);
+\draw[blue2,line width=1.1pt] (42.5,43.5)--(42.5,50.5);
+\draw[ink,line width=.8pt] (42.5,47)--(55,47);
+% Ground wall hatch at x=55
+\draw[ink,line width=.9pt] (55,42.5)--(55,51.5);
+\foreach \yy in {43,45,47,49,51} \draw[mute,line width=.4pt] (55,\yy)--(57.2,{\yy-1.3});
+\node[small,anchor=south,text=blue2,align=center,inner sep=1pt] at (45.5,51.2) {stirrup ($\gamma_w$)\\[-1pt]$\pm\tau_w$};
+
+% Series split note
+\node[small,anchor=north,inner sep=0pt] at (29,39.2) {$\gamma_{12}=\gamma_b+\gamma_w$ \quad (\texttt{-barSupport})};
+
+% --- Bottom half: resulting shear V/A vs gamma_12 (y = 8..31) ---
+\draw[ax] (6,10)--(56,10) node[anchor=west,inner sep=1.2pt,small]{$\gamma_{12}$};
+\draw[ax] (6,10)--(6,33) node[anchor=west,inner sep=1.5pt,small]{$V/A$};
+
+% Rigid support curve (blue2 dashed): dowel + catenary rises up to fracture at gfr (x=38)
+\draw[blue2,line width=1.0pt,dash pattern=on 3pt off 1.5pt]
+  (6,10)--(10,18) plot[domain=0:28,samples=25] ({10+\x},{18+0.015*\x*\x})--(38,10);
+\draw[lead] (38,10)--(38,8.5);
+\node[small,anchor=north,inner sep=.8pt,text=acc] at (38,8.5) {\texttt{gfr}};
+\node[small,anchor=south east,inner sep=1pt,text=blue2] at (33.6,26.6) {rigid support};
+
+% Yielding support curve (blue1 solid): caps flat at tau_w (y=22.5)
+\draw[sec] (6,22.5)--(53,22.5);
+\draw[blue1,line width=1.2pt]
+  (6,10)--(10,18) plot[domain=0:17.32,samples=20] ({10+\x},{18+0.015*\x*\x})--(52,22.5);
+\node[small,anchor=east,inner sep=1.5pt,text=blue1] at (5.8,22.5) {$\tau_w$};
+\node[small,anchor=north west,inner sep=1.2pt,text=blue1] at (38.8,21.6) {yields ($\dot\gamma_w>0$)};
+
+% Bottom note
+\node[small,anchor=north west,inner sep=0pt,text=mute] at (6,4.5) {dissipation $\tau_w|\dot\gamma_w|\ge 0$; \texttt{-barFracture} acts on $\gamma_b$};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

@@ -13,7 +13,7 @@
    ``matTag`` |int|    integer tag identifying material.
    ``ka`` |float|      Tangent stiffness of the initial "elastic" part of the loop.
    ``kb`` |float|      Tangent stiffness of the asymptotic part of the loop.
-   ``alpha`` |float|   Parameter governing the amplitude of the loop.
+   ``alpha`` |float|   Parameter governing the amplitude of the loop; use ``alpha > 1.1``, see the note.
    ``beta1`` |float|   Parameter governing the shape of the asymptotic region of the loop.
    ``beta2`` |float|   Parameter governing the shape of the asymptotic region of the loop.
    ``delta`` |float|   Asymptotic tolerance (optional. Default 1.0e-20).
@@ -24,6 +24,10 @@
    Determination of constitutive parameters is quite intuitive and is reported below, although, their identification can be performed by the strategy formulated in [#SessaEtAl2020]_ implemented in the freeware available `here <http://bit.ly/35F5x7Q>`_.
    
    
+.. note::
+
+   For ``alpha`` below 1, or between 1 and 1.1, the response is almost linear with the stiffness ``kb``; versions after 3.8.7.1 of ``openseespy-grit`` give a warning. In earlier versions the stresses for ``alpha`` between 1 and 2 with the default ``delta`` can be wrong or not finite because of round-off, and the sensitivities to ``ka``, ``kb`` and ``alpha`` are wrong (`#1907 <https://github.com/OpenSees/OpenSees/pull/1907>`__).
+
 The original formulation of HystereticPoly is reported in [#VaianaEtAl2019]_. Minor changes have been made in its implementation for OpenSees and make reference to the enhanced formulation reported in [#SessaEtAl2022]_ and [#Sessa2022]_.
 
 The model may reproduce either force-displacement or stress-strain relationships. It is formulated by means of two asymptotic lines (blue) linked by transition curves (red):

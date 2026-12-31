@@ -38,6 +38,7 @@ responseSpectrumAnalysis Command
 .. note::
    *  This command can be used only if a previous call to :doc:`eigen` and :doc:`modalProperties` has been performed.
    *  It computes only the modal displacements, any modal combination is up to the user.
+   *  The command overwrites the state of the model with the modal displacements. To get the response of an element to a mode shape and keep the state, see :doc:`modalResponse`.
    *  The scale factor (``'-scale', scale``) for the output modal displacements is not used now, and it's there for future implementations. When your model is linear elastic there is no need to use this option. It will be useful in future when we will allow using this command on a nonlinear model as a **linear perturbation** about a certain nonlinear state. In that case, the scale factor can be set to a very small number, so that the computed modal displacements will be very small (linear perturbation) and will not alter the nonlinear state of your model. Then the inverse of the scale factor can be used to post-multiply any result for post-processing.
 
 Theory

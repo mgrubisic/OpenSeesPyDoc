@@ -27,7 +27,8 @@
 .. note::
 
    #. At least one retained term (**rNodeTag**, **rDOF**, **rCoef**) must be given, and all coefficients must be non-zero.
-   #. Equation constraints are enforced by the **Penalty** and **Lagrange** handlers of the :doc:`constraints` command. The examples below use **Penalty**.
+   #. Equation constraints are enforced by the **Penalty** and **Lagrange** handlers of the :doc:`constraints` command. The examples below use **Penalty**. The **Transformation** and **Auto** handlers ignore them without a message.
+   #. Up to version 3.8.7.1 of ``openseespy-grit``, :doc:`wipe` does not remove equation constraints, so they also act in the next model of the same program, and a constraint with one retained node is wrong after :doc:`restore`. Both are corrected in later versions (`#1919 <https://github.com/OpenSees/OpenSees/pull/1919>`__).
    #. Setting :math:`c_c = 1` and :math:`c_{r1} = -1` gives the same constraint as :doc:`equalDOF` for a single degree-of-freedom.
 
 Example

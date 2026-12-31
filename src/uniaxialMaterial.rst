@@ -305,6 +305,24 @@ Other Uniaxial Materials
    UniaxialDamage
 
 
+Disabled Uniaxial Materials
+---------------------------
+
+The commands of these materials fail in the current versions of OpenSees; the pages are kept for reference.
+
+#. :doc:`APDFMD`
+#. :doc:`APDMD`
+#. :doc:`APDVFD`
+
+.. toctree::
+   :maxdepth: 2
+   :hidden:
+
+   APDFMD
+   APDMD
+   APDVFD
+
+
 Material Testing
 ----------------
 
