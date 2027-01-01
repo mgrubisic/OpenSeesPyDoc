@@ -49,7 +49,7 @@
 
 .. note::
 
-   This page describes the updated ``ReinforcingSteel``, which is not publicly available yet. It is neither in the released wheels nor in the official OpenSees. Results with ``'-GABuck'``, ``'-DMBuck'``, ``'-CMFatigue'`` and ``'-IsoHard'`` differ from the released versions, those with buckling considerably. See `Changes, limits and known limitations`_ below.
+   This page describes the updated ``ReinforcingSteel``, which is under development. It is not in the released wheels. The source code is proposed for the official OpenSees in `pull request 1940 <https://github.com/OpenSees/OpenSees/pull/1940>`_. Results with ``'-GABuck'``, ``'-DMBuck'``, ``'-CMFatigue'`` and ``'-IsoHard'`` differ from the released versions, those with buckling considerably. See `Changes, limits and known limitations`_ below.
 
 Examples
 --------
@@ -305,6 +305,8 @@ The tangent is the derivative of the stress for all options, including both buck
 
 In a second, simpler section model the number of iterations also fell with all options, but the number of steps that did not converge fell only with ``-DMBuck`` (from 134 to 10); with ``-GABuck`` it stayed the same (6), and with ``-GABuck`` and ``-CMFatigue`` it rose from 5 to 8.
 
+With ``-GABuck``, some steps at a large curvature can need a smaller step where the original version does not, for example when the concrete crushes while the bar buckles. The tangent is still the derivative of the stress there, but the stiffness of the section changes suddenly. Dividing a step that does not converge into halves was enough in the tests.
+
 .. tip::
 
    When modeling severe bar buckling or fatigue fracture in nonlinear frame elements, ``Newton`` converges well along smooth branches, while occasional sharp slope changes (e.g., onset of buckling at :math:`e = -\varepsilon'_y` or :math:`\varepsilon^*`, or rapid post-fatigue softening at :math:`D > 1`) benefit from ``NewtonLineSearch`` or fallback to ``KrylovNewton`` on non-converged steps.
@@ -351,7 +353,7 @@ Limits, compatibility and tests
 * **Yield plateau with** ``-IsoHard``: the plateau is shortened when an envelope is left. Sub-loops within an unloading or reloading branch do not change it. The buckling reduction always refers to the backbone with the full plateau.
 * **Known limitation of** ``-CMFatigue``: the plastic strain of a half cycle is measured from the largest strain reached so far. If the envelope is left at a smaller strain, the damage, and with it the stress, changes suddenly at the reversal. The change is usually below 1 MPa (up to 9 MPa in the tests), but close to a damage of 1 the bar can fracture at the reversal.
 * **Fracture message:** when a bar fractures, a warning with the material tag is printed once, at the committed step.
-* **Validation scope:** 12,539 C++ checks and 85 of 90 ``pytest`` tests have been run at the material level, including comparisons with Dhakal & Maekawa (2002) Eqs. (2)–(3), the Coffin-Manson relation, ``SteelDRC``, ``Steel4`` and ``Steel02``. The save/restore test and four fiber-section tests need a complete OpenSees build and have not been run yet. A comparison with laboratory tests of buckling bars has not been made.
+* **Validation scope:** 12,539 C++ checks of the material and 91 ``pytest`` tests pass, the latter with complete OpenSees builds on Linux and Windows. They include comparisons with Dhakal & Maekawa (2002) Eqs. (2)–(3), the Coffin-Manson relation, ``SteelDRC``, ``Steel4`` and ``Steel02``. A comparison with laboratory tests of buckling bars has not been made.
 
 Meaning of the parameters
 -------------------------
