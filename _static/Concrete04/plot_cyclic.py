@@ -66,6 +66,10 @@ SPINE = "#444444"
 RULE = ("-cyclic", "MartinezRueda")
 UNCONFINED = (30.0, 0.002, 0.010, 27386.0)   # fc, epsc, epscu, Ec (MPa)
 CONFINED = (39.0, 0.005, 0.040, 27386.0)
+# Concretes of the comparison with SeismoStruct (no crushing), tension in MPa
+SS_UNCONFINED = (28.0, 0.002, 0.5, 24870.0)
+SS_CONFINED = (33.6, 0.004, 0.5, 24870.0)
+SS_FCT = 2.2
 
 plt.rcParams.update({
     "figure.facecolor": "#FFFFFF",
@@ -134,7 +138,7 @@ def once(x, s):
     dashed line stays dashed where unloading and reloading coincide."""
     out, largest, lowest = np.array(s, dtype=float), 0.0, 0.0
     for i, e in enumerate(-np.asarray(x)):
-        if e >= largest:
+        if e > largest + 1e-12:
             largest = lowest = e
         elif e < lowest:
             lowest = e
@@ -812,58 +816,66 @@ def make_cyclic_tension():
 # Figure 5: cyclic_white_noise.svg — OpenSees Digital benchmark (M. H. Scott)
 # ---------------------------------------------------------------------------
 def make_white_noise():
-    c, ey = (4.0, 0.002, 1.0, 3600.0), 0.0015
-    peaks = path(
-        [s * v * ey for v in (0.5, 0.5, 1, 1, 1.5, 1.5, 2, 2, 3, 3, 4, 4) for s in (1, -1)] + [0.0],
-        n=160,
-    )
+    """Strain histories of OpenSees Digital for the two concretes of the
+    comparison with SeismoStruct. The largest strain is 3 eps_c; for the
+    unconfined concrete this is 4 eps_y = 0.006, as in OpenSees Digital."""
+    peaks = [
+        s * v * 0.75
+        for v in (0.5, 0.5, 1, 1, 1.5, 1.5, 2, 2, 3, 3, 4, 4) for s in (1, -1)
+    ] + [0.0]
     rng = random.Random(298650)
     raw = [
         NormalDist().inv_cdf(rng.random()) * min(1.0, i / 50.0, (200 - i) / 50.0)
         for i in range(1, 201)
     ]
     top = max(abs(v) for v in raw)
-    noise = path([4.0 * ey * v / top for v in raw], n=25)
+    noise = [3.0 * v / top for v in raw]
 
     fig, axes = plt.subplots(
-        2, 2, figsize=(8.8, 5.75), layout="constrained", height_ratios=(1.0, 1.55)
+        3, 2, figsize=(8.8, 8.0), layout="constrained", height_ratios=(0.62, 1.5, 1.5)
+    )
+    histories = (
+        (peaks, "(a) Increasing amplitudes", "Half-cycle", 400),
+        (noise, "(b) White noise (seed 298650, 200 pulses)", "Pulse", 200),
+    )
+    concretes = (
+        (SS_UNCONFINED, "Unconfined", r"f'_c", r"\varepsilon_c", "cd", (-6.2, 0.3), (-30.5, 3.6)),
+        (SS_CONFINED, "Confined", r"f'_{cc}", r"\varepsilon_{cc}", "ef", (-12.4, 0.6), (-36.5, 4.2)),
     )
 
-    e_env = np.linspace(0.0, 0.0062, 300)
-    s_env = -popovics_mag(c, e_env)
+    for j, (targets, title, xlab, n) in enumerate(histories):
+        ax = axes[0, j]
+        zero_axes(ax, horiz=True, vert=False)
+        ax.plot(range(len(targets) + 1), [0.0] + targets, color=CHARCOAL, lw=0.95)
+        ax.set_xlim(0, len(targets))
+        ax.set_ylim(-3.3, 3.3)
+        ax.set_yticks([-3, 0, 3])
+        label_axes(ax, title, xlab, r"Strain / $|\varepsilon_c|$")
 
-    for j, (e, title, xlab, step_n) in enumerate((
-        (peaks, "(a) Increasing amplitudes", "Half-cycle", 160),
-        (noise, "(b) White noise (seed 298650, 200 pulses)", "Pulse", 25),
-    )):
-        ax_top, ax_bot = axes[0, j], axes[1, j]
-
-        zero_axes(ax_top, horiz=True, vert=False)
-        ax_top.plot(
-            np.arange(0, len(e), step_n) / step_n,
-            e[::step_n] / ey,
-            color=CHARCOAL,
-            lw=0.95,
-        )
-        ax_top.set_ylim(-4.4, 4.4)
-        label_axes(ax_top, title, xlab, r"Strain / $\varepsilon_y$")
-
-        zero_axes(ax_bot, horiz=True, vert=True)
-        ax_bot.plot(
-            -e_env * 1e3, s_env, color=SLATE, ls="--", lw=0.95,
-            label="Popovics envelope", zorder=1.5,
-        )
-        ax_bot.plot(
-            e * 1e3, response(c, e, rule=()), color=VERMILION, ls="--", lw=1.1,
-            label="KarsanJirsa (default)", zorder=2.5,
-        )
-        ax_bot.plot(
-            e * 1e3, response(c, e, rule=RULE), color=BLUE, lw=1.2,
-            label="MartinezRueda", zorder=3.5,
-        )
-        ax_bot.set_xlim(-6.3, 6.3)
-        ax_bot.set_ylim(-4.35, 0.35)
-        label_axes(ax_bot, "", "Strain (‰)", "Stress (ksi)")
+        for i, (c, name, f_sym, e_sym, letters, xlim, ylim) in enumerate(concretes, 1):
+            ax = axes[i, j]
+            e = path(targets, n=n) * c[1]
+            e_env = np.linspace(0.0, -xlim[0] / 1e3, 300)
+            zero_axes(ax, horiz=True, vert=True)
+            ax.plot(
+                -e_env * 1e3, -popovics_mag(c, e_env), color=SLATE, ls="--", lw=0.95,
+                label="Popovics envelope", zorder=1.5,
+            )
+            ax.plot(
+                e * 1e3, once(e, response(c, e, fct=SS_FCT, rule=())), color=VERMILION,
+                ls="--", lw=1.1, label="KarsanJirsa (default)", zorder=2.5,
+            )
+            ax.plot(
+                e * 1e3, response(c, e, fct=SS_FCT, rule=RULE), color=BLUE, lw=1.2,
+                label="MartinezRueda", zorder=3.5,
+            )
+            ax.set_xlim(*xlim)
+            ax.set_ylim(*ylim)
+            label_axes(
+                ax,
+                rf"({letters[j]}) {name} (${f_sym} = -{c[0]:.1f}\ \mathrm{{MPa}},\ "
+                rf"{e_sym} = -{c[1] * 1e3:.1f}$‰)",
+            )
 
     handles, labels = axes[1, 0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="outside lower center", ncols=3, columnspacing=1.6)
@@ -886,8 +898,8 @@ def make_seismostruct_comparison():
     cases = [
         (
             "Unconfined",
-            (28.0, 0.002, 0.5, 24870.0),
-            2.2,
+            SS_UNCONFINED,
+            SS_FCT,
             r"(a) Unconfined ($f'_c = -28.0\ \mathrm{MPa},\ \varepsilon_c = -2.0$‰)",
             (-30.5, 3.6),
             (871, "partial\nunload.", (-4.4, -27.2)),
@@ -895,8 +907,8 @@ def make_seismostruct_comparison():
         ),
         (
             "Confined",
-            (33.6, 0.004, 0.5, 24870.0),
-            2.2,
+            SS_CONFINED,
+            SS_FCT,
             r"(b) Confined ($k = 1.2$: $f'_{cc} = -33.6\ \mathrm{MPa},\ \varepsilon_{cc} = -4.0$‰)",
             (-36.5, 4.2),
             (1300, "partial\nunload.", (-6.8, -22.0)),

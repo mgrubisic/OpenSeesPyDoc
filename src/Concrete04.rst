@@ -194,16 +194,16 @@ With these three rules of SeismoStruct in the Python model of the equations, the
 White noise
 ^^^^^^^^^^^
 
-The material was tested with the strain histories of the `white-noise tests of OpenSees Digital <https://openseesdigital.com/white-noise/uniaxial/>`_ (M. H. Scott): cycles of increasing amplitude and a random history of 200 pulses in 5000 steps. The material is the one used there, ``fc`` = -4 ksi, ``epsc`` = -0.002, ``Ec`` = 3600 ksi and no tension, with :math:`\varepsilon_y` = 0.0015.
+The material was tested with the strain histories of the `white-noise tests of OpenSees Digital <https://openseesdigital.com/white-noise/uniaxial/>`_ (M. H. Scott): cycles of increasing amplitude and a random history of 200 pulses in 5000 steps. The figure shows these histories for the two concretes of the comparison with SeismoStruct: ``Ec`` = 24870 MPa, ``fct`` = 2.2 MPa, ``et = 0``, and no crushing. The largest strain is :math:`3\,\varepsilon_c`. For the unconfined concrete this is 0.006, the same as in the tests of OpenSees Digital. Most of the positive strain range is not shown, because the stress there is zero after cracking.
 
 .. figure:: /_static/Concrete04/cyclic_white_noise.svg
    :align: center
    :width: 100%
-   :alt: Strain histories with increasing amplitudes and white noise, and the stress-strain response
+   :alt: Strain histories with increasing amplitudes and white noise, and the stress-strain response of unconfined and confined concrete in MPa
 
-   Strain histories (top) and stress-strain response (bottom) with the default and the new rules: (a) increasing amplitudes; (b) white noise (``seed = 298650``).
+   Strain histories relative to the strain at peak stress of each concrete: (a) increasing amplitudes; (b) white noise (``seed = 298650``). Response with the default and the new rules: (c, d) unconfined concrete, ``fc`` = -28 MPa, ``epsc`` = -0.002; (e, f) confined concrete, ``fc`` = -33.6 MPa, ``epsc`` = -0.004.
 
-With 50 random histories for each of nine sets of input (with and without tension, softening, crushing, compressive mean strain, confined and high-strength concrete) the compiled C++ material class matched an independent Python implementation of the rules to round-off. Resetting, reverting to the last committed state, and saving and restoring the state did not change the response.
+With 50 random histories for each of these two concretes, and for each of nine other sets of input (with and without tension, softening, crushing, compressive mean strain, confined and high-strength concrete) the compiled C++ material class matched an independent Python implementation of the rules to round-off. Resetting, reverting to the last committed state, and saving and restoring the state did not change the response.
 
 References
 ^^^^^^^^^^
