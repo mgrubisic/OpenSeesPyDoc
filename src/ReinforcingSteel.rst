@@ -7,7 +7,7 @@
 .. function:: uniaxialMaterial('ReinforcingSteel', matTag, fy, fu, Es, Esh, eps_sh, eps_ult, <'-GABuck', lsr, beta, r, gamma>, <'-DMBuck', lsr, <alpha>>, <'-CMFatigue', Cf, alpha, Cd>, <'-IsoHard', <a1, <limit>>>, <'-MPCurveParams', R1, R2, R3>)
    :noindex:
 
-   This command constructs a ``ReinforcingSteel`` uniaxial material object for reinforcing bars in reinforced concrete fiber sections. It formulates the monotonic backbone and Menegotto-Pinto cyclic rules in natural (true) stress-strain space (Chang & Mander, 1994; Dodd & Cooke, 1994; Kunnath et al., 2009) and optionally models inelastic bar buckling (Gomes & Appleton, 1997; Dhakal & Maekawa, 2002), Coffin-Manson low-cycle fatigue and cyclic strength degradation (Brown & Kunnath, 2004), and isotropic hardening via a diminishing yield plateau.
+   This command constructs a ``ReinforcingSteel`` uniaxial material object for reinforcing bars in reinforced concrete fiber sections. It formulates the monotonic backbone and Menegotto-Pinto cyclic rules in natural (true) stress-strain space (Chang & Mander, 1994; Dodd & Restrepo-Posada, 1995; Kunnath et al., 2009) and optionally models inelastic bar buckling (Gomes & Appleton, 1997; Dhakal & Maekawa, 2002), Coffin-Manson low-cycle fatigue and cyclic strength degradation (Brown & Kunnath, 2004), and isotropic hardening via a diminishing yield plateau.
 
    ===================================   ===========================================================================
    ``matTag`` |int|                      integer tag identifying material
@@ -58,7 +58,7 @@ Examples
 
    import openseespy.opensees as ops
 
-   # Ductile ASTM A706 / Eurocode B500B reinforcing steel (MPa)
+   # Ductile reinforcing steel, for example ASTM A706 Grade 60 (MPa)
    fy, fu, Es, Esh, eps_sh, eps_u = 420.0, 630.0, 200000.0, 8000.0, 0.010, 0.100
 
    # 1. Base natural-coordinate model (no buckling or fatigue)
@@ -83,7 +83,7 @@ Constitutive formulation
 Natural (true) stress-strain coordinates
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Engineering strain :math:`\varepsilon` and stress :math:`\sigma` are mapped internally to natural (logarithmic) strain :math:`\varepsilon'` and true (Cauchy) stress :math:`\sigma'` assuming constant plastic volume (Dodd & Cooke, 1994; Kunnath et al., 2009):
+Engineering strain :math:`\varepsilon` and stress :math:`\sigma` are mapped internally to natural (logarithmic) strain :math:`\varepsilon'` and true (Cauchy) stress :math:`\sigma'` assuming constant plastic volume (Dodd & Restrepo-Posada, 1995; Kunnath et al., 2009):
 
 .. math::
 
@@ -105,17 +105,17 @@ Monotonic backbone
 
 Let :math:`\varepsilon'_y = \ln(1 + f_y/E_s)`, :math:`f'_y = f_y(1 + f_y/E_s)`, :math:`E'_s = f'_y/\varepsilon'_y`, :math:`\varepsilon'_{sh} = \ln(1 + \varepsilon_{sh})`, :math:`f'_{sh} = f_y(1 + \varepsilon_{sh})`, :math:`\varepsilon'_u = \ln(1 + \varepsilon_u)`, and :math:`E'_{su} = f_u(1 + \varepsilon_u)`.
 
-* **Elastic-to-yield plateau** (:math:`|\varepsilon'| \le \varepsilon'_{sh,a}`): smooth Richard-Abbott transition (exponent 10) from initial slope :math:`E'_s` to natural plateau slope :math:`E'_{yp} = (f'_{sh} - f'_y)/(\varepsilon'_{sh} - \varepsilon'_y)` (exact L'Hôpital limit :math:`E'_{yp} = f'_y` when :math:`\varepsilon_{sh} = f_y/E_s`).
+* **Elastic-to-yield plateau** (:math:`|\varepsilon'| \le \varepsilon'_{sh,a}`): smooth Richard-Abbott transition (exponent 10) from initial slope :math:`E'_s` to natural plateau slope :math:`E'_{yp} = (f'_{sh} - f'_y)/(\varepsilon'_{sh} - \varepsilon'_y)` (when :math:`\varepsilon_{sh} = f_y/E_s`, there is no plateau and the initial slope of the hardening curve is used instead).
 * **Quadratic transition** (:math:`\varepsilon'_{sh,a} < |\varepsilon'| < \varepsilon'_{sh,b}`): quadratic blend from the yield plateau to the strain-hardening curve. The hardening is added to the elastic-to-plateau curve, so that stress and tangent are continuous for any plateau length, also when hardening starts within the yield knee.
-* **Strain hardening** (:math:`\varepsilon'_{sh,b} \le |\varepsilon'| \le \varepsilon'_u`): Chang & Mander (1994) power-law curve peaking at engineering stress :math:`f_u` at :math:`\varepsilon_u`:
+* **Strain hardening** (:math:`\varepsilon'_{sh,b} \le |\varepsilon'| \le \varepsilon'_u`): Chang & Mander (1994) power-law curve :math:`\sigma'_n` peaking at engineering stress :math:`f_u` at :math:`\varepsilon_u`. Its height above the line of the plateau, :math:`\sigma'_n - f'_y - E'_{yp}(\varepsilon' - \varepsilon'_y)`, is added to the elastic-to-plateau curve:
 
   .. math::
 
      \sigma'_n(\varepsilon') = f'_{sh} + (\varepsilon' - \varepsilon'_{sh})\,E'_{su}
      + (f'_{su} - f'_{sh})\!\left[1 - \left(\frac{\varepsilon'_u - \varepsilon'}{\varepsilon'_u - \varepsilon'_{sh}}\right)^p\right]
 
-  with :math:`f'_{su} = E'_{su} - (\varepsilon'_u - \varepsilon'_{sh})E'_{su}` and :math:`p = E'_{sh}(\varepsilon'_u - \varepsilon'_{sh}) / (f'_{su} - f'_{sh})`. When :math:`p < 1` or :math:`f'_{su} \le f'_{sh}` (low ``Esh`` or elastic-perfectly-plastic ``fu = fy, Esh = 0``), the curve degrades smoothly to linear hardening in natural coordinates. When ``eps_sh == fy/Es`` (zero yield plateau), a smooth Richard-Abbott transition blends elastic loading directly into hardening.
-* **Post-peak** (:math:`|\varepsilon'| > \varepsilon'_u`): constant engineering stress :math:`f_u` (natural tangent :math:`E'_{su}`), matching the peak engineering stress smoothly.
+  with :math:`f'_{su} = E'_{su} - (\varepsilon'_u - \varepsilon'_{sh})E'_{su}` and :math:`p = E'_{sh}(\varepsilon'_u - \varepsilon'_{sh}) / (f'_{su} - f'_{sh})`, where :math:`E'_{sh} = E_{sh}(1 + \varepsilon_{sh})^2 + f'_{sh} - E'_{su}`. When :math:`p < 1` or :math:`f'_{su} \le f'_{sh}` (low ``Esh`` or elastic-perfectly-plastic ``fu = fy, Esh = 0``), a straight line in natural coordinates from the start of hardening to the peak is used, so with a low ``Esh`` the initial slope is larger than ``Esh``. When ``eps_sh == fy/Es`` (zero yield plateau), a smooth Richard-Abbott transition blends elastic loading directly into hardening.
+* **Post-peak** (:math:`|\varepsilon'| > \varepsilon'_u`): constant natural tangent :math:`E'_{su}`. In tension the engineering stress stays close to :math:`f_u` (0.1% lower at a strain of 15% for the steel in the figures); in compression it continues to increase.
 
 .. figure:: /_static/ReinforcingSteel/backbone_comparison.svg
    :align: center
@@ -134,9 +134,9 @@ Hysteretic unloading, reloading, and nested transition branches (up to ``LastRul
    \sigma'(\varepsilon') = \sigma'_a + E'_a(\varepsilon' - \varepsilon'_a)
    \left[Q + \frac{1 - Q}{\big(1 + |E'_a(\varepsilon' - \varepsilon'_a)/(\sigma'_{ch} - \sigma'_a)|^R\big)^{1/R}}\right]
 
-The unloading slope degrades with peak plastic strain according to Dodd & Cooke (1994), :math:`E'_a = E'_s\big(0.82 + 1/(5.55 + 1000\,\varepsilon'_{\max})\big)`, and the curvature exponent is :math:`R = (f'_y/E'_s)^{R_1}\,R_2\,(1 - R_3|\varepsilon'_b - \varepsilon'_a|)`. The internal parameter :math:`a \in (0, 1)` satisfies the dimensionless, strictly monotonic equation :math:`a(1 - a^R)/(1 - a) = (E'_{\mathrm{sec}} - E'_b)/(E'_a - E'_{\mathrm{sec}})`, solved via safeguarded Newton-bisection to :math:`10^{-12}` independently of stress units.
+The unloading slope decreases with the largest strain :math:`\varepsilon'_{\max}` (absolute value) reached on an envelope, :math:`E'_a = E'_s\big(0.82 + 1/(5.55 + 1000\,\varepsilon'_{\max})\big)`, an effect that is also included in the model of Dodd & Restrepo-Posada (1995), and the curvature exponent is :math:`R = (f'_y/E'_s)^{R_1}\,R_2\,(1 - R_3|\varepsilon'_b - \varepsilon'_a|)`. The internal parameter :math:`a \in (0, 1)` satisfies the dimensionless, strictly monotonic equation :math:`a(1 - a^R)/(1 - a) = (E'_{\mathrm{sec}} - E'_b)/(E'_a - E'_{\mathrm{sec}})`, solved via safeguarded Newton-bisection to :math:`10^{-12}` independently of stress units. With it, :math:`Q = (E'_{\mathrm{sec}}/E'_a - a)/(1 - a)` and :math:`\sigma'_{ch} = \sigma'_a + E'_a(\varepsilon'_b - \varepsilon'_a)\,a/(1 - a^R)^{1/R}`.
 
-With ``'-IsoHard'``, the accumulated plastic strain :math:`\varepsilon_p` shortens the yield plateau in tension and compression, :math:`\varepsilon_{sh,\mathrm{loc}} = \max(\text{limit},\, 1 - a_1 \varepsilon_p)(\varepsilon_{sh} - \varepsilon_y) + \varepsilon_y`. The length is updated when an envelope is left, so cycles that stay within an unloading or reloading branch do not change the next envelope.
+With ``'-IsoHard'``, the accumulated plastic strain :math:`\varepsilon_p` shortens the yield plateau in tension and compression, :math:`\varepsilon_{sh,\mathrm{loc}} = \max(\text{limit},\, 1 - a_1 \varepsilon_p)(\varepsilon_{sh} - \varepsilon_y) + \varepsilon_y`. The plastic strain that was used on the envelope itself is not counted in :math:`\varepsilon_p`. The length is updated when an envelope is left, so cycles that stay within an unloading or reloading branch do not change the next envelope.
 
 .. figure:: /_static/ReinforcingSteel/cyclic_comparison.svg
    :align: center
@@ -243,6 +243,16 @@ For the reference ductile steel (:math:`f_y = 420\ \mathrm{MPa}`, :math:`f_u = 6
      - 491.8
      - 132.57
 
+The input of the materials was:
+
+.. code-block:: python
+
+   ops.uniaxialMaterial('ReinforcingSteel', 1, 420.0, 630.0, 200000.0, 8000.0, 0.01, 0.10)
+   ops.uniaxialMaterial('SteelDRC', 2, 200000.0, 420.0, 0.10, 630.0, 0.01, '-Psh', 3.21)
+   ops.uniaxialMaterial('Dodd_Restrepo', 3, 420.0, 630.0, 0.01, 0.10, 200000.0, 0.04, 575.0)
+   ops.uniaxialMaterial('Steel4', 4, 420.0, 200000.0, '-kin', 0.010725, 18.0, 0.925, 0.15, '-ult', 630.0, 20.0)
+   ops.uniaxialMaterial('Steel02', 5, 420.0, 200000.0, 0.010725, 18.0, 0.925, 0.15)
+
 .. list-table:: ``-DMBuck`` monotonic compression compared with Eqs. (2)–(3) of Dhakal & Maekawa (2002) (:math:`\alpha = 1.0`)
    :header-rows: 1
    :widths: 12 22 22 22 22
@@ -276,7 +286,7 @@ For the reference ductile steel (:math:`f_y = 420\ \mathrm{MPa}`, :math:`f_u = 6
 Convergence behavior and nonlinear stability
 --------------------------------------------
 
-The tangent is the derivative of the stress for all options, including both buckling models and fatigue. With it, Newton-Raphson iterations on a 2D RC fiber section (500×500 mm column, ``Concrete01``, :math:`N = -800\ \mathrm{kN}`, cyclic curvature up to :math:`\pm 1.6 \times 10^{-4}\ \mathrm{mm}^{-1}`) need fewer iterations and fail in fewer steps:
+The tangent is the derivative of the stress for all options, including both buckling models and fatigue. With it, Newton-Raphson iterations on a 2D RC fiber section (500×500 mm column, ``Concrete01``, :math:`N = -800\ \mathrm{kN}`, cyclic curvature up to :math:`\pm 1.6 \times 10^{-4}\ \mathrm{mm}^{-1}`) need fewer iterations and fail in fewer steps. In each step the axial strain was found for a given curvature. The calculation was made with the material code in a separate program, not with an OpenSees analysis, and a step that did not converge is counted as 25 iterations:
 
 .. list-table:: 2D RC fiber-section cyclic benchmark (pure Newton-Raphson, max 25 iterations/step)
    :header-rows: 1
@@ -298,7 +308,7 @@ The tangent is the derivative of the stress for all options, including both buck
      - 9054 (267)
      - 3512 (29)
      - iters **-61%**, fails **-89%**
-   * - ``-CMFatigue`` + ``-GABuck``
+   * - ``-CMFatigue`` (:math:`C_f=0.35, \alpha=0.506, C_d=0.45`) + ``-GABuck`` (:math:`L/D=10, \beta=1.0, r=0.3, \gamma=0.5`)
      - 5097 (12)
      - 3131 (8)
      - iters **-39%**, fails **-33%**
@@ -380,13 +390,13 @@ Meaning of the parameters
    :align: center
    :width: 60%
 
-   Coffin-Manson constants
+   Strain and stress of a half cycle
 
 .. figure:: /_static/ReinforcingSteel/ReinfSteel2439.png
    :align: center
    :width: 60%
 
-   Half-cycle terms
+   Coffin-Manson constants
 
 .. figure:: /_static/ReinforcingSteel/ReinfSteel2442.png
    :align: center
@@ -398,11 +408,11 @@ References
 ----------
 
 * Chang, G. A., and Mander, J. B. (1994). *Seismic Energy Based Fatigue Damage Analysis of Bridge Columns: Part I — Evaluation of Seismic Capacity*. Technical Report NCEER-94-0006, State University of New York at Buffalo.
-* Dodd, L. L., and Cooke, N. (1994). Model for predicting cyclic behavior of reinforcing steel. *Journal of Structural Engineering*, ASCE, 120(11), 3287-3306.
+* Dodd, L. L., and Restrepo-Posada, J. I. (1995). Model for predicting cyclic behavior of reinforcing steel. *Journal of Structural Engineering*, ASCE, 121(3), 433-445.
 * Gomes, A., and Appleton, J. (1997). Nonlinear cyclic stress-strain relationship of reinforcing bars including buckling. *Engineering Structures*, 19(10), 822-826.
 * Dhakal, R. P., and Maekawa, K. (2002). Modeling for postyield buckling of reinforcement. *Journal of Structural Engineering*, ASCE, 128(9), 1139-1147.
 * Brown, J., and Kunnath, S. K. (2004). Low-cycle fatigue failure of reinforcing steel bars. *ACI Materials Journal*, 101(6), 457-466.
-* Mohle, J., and Kunnath, S. K. (2006). *Reinforcing Steel Material — OpenSees Implementation Notes*. University of California, Davis.
+* Mohle, J., and Kunnath, S. (2006). `Uniaxial Material Model for Reinforcing Steel Incorporating Buckling and Low-Cycle Fatigue <https://opensees.berkeley.edu/workshop/OpenSeesDays2006_presentations/C4_UniaxialMaterialModelforReinforcingSteelIncorporatingBucklingandLowCycleFatigue_2006_Mohle.pdf>`__. Presentation, OpenSees Days 2006.
 * Kunnath, S. K., Heo, Y., and Mohle, J. F. (2009). Nonlinear uniaxial material model for reinforcing steel bars. *Journal of Structural Engineering*, ASCE, 135(4), 335-343.
 
 .. seealso::
