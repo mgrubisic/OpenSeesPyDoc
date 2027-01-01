@@ -16,4 +16,5 @@
 
 .. note::
 
-   The load values are reference loads values. It is the time series that provides the load factor. The load factor times the reference values is the load that is actually applied to the node.
+   #. The load values are reference load values. It is the time series that provides the load factor. The load factor times the reference values is the load that is actually applied to the node.
+   #. In Tcl and Xara, optional flags ``-const`` (constant nodal load) and ``-pattern $patternTag`` (explicitly specify the enclosing pattern tag) are also supported.

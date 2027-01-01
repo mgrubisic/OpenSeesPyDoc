@@ -4,25 +4,27 @@
 zeroLength Element
 ==================
 
-.. function:: element('zeroLength', eleTag, *eleNodes, '-mat', *matTags, '-dir', *dirs, <'-doRayleigh', rFlag=0>, <'-orient', *vecx, *vecyp>)
+.. function:: element('zeroLength', eleTag, *eleNodes, '-mat', *matTags, '-dir', *dirs, <'-doRayleigh', rFlag=0>, <'-dampMats', *dampMatTags>, <'-damp', dampTag>, <'-orient', *vecx, *vecyp>)
    :noindex:
 
    This command is used to construct a zeroLength element object, which is defined by two nodes at the same location. The nodes are connected by multiple UniaxialMaterial objects to represent the force-deformation relationship for the element.
 
 
 
-   ===================================   ===========================================================================
-   ``eleTag`` |int|                      unique element object tag
-   ``eleNodes`` |listi|                  a list of two element nodes
-   ``matTags`` |listi|                   a list of tags associated with previously-defined UniaxialMaterials
-   ``dirs`` |listi|                      a list of material directions:
+   ========================================   ===========================================================================
+   ``eleTag`` |int|                           unique element object tag
+   ``eleNodes`` |listi|                       a list of two element nodes
+   ``matTags`` |listi|                        a list of tags associated with previously-defined UniaxialMaterials
+   ``dirs`` |listi|                           a list of material directions:
 
-                                         * 1,2,3 - translation along local x,y,z axes, respectively;
-					                     * 4,5,6 - rotation about local x,y,z axes, respectively
-   ``rFlag`` |float|                     optional, default = 0 NO RAYLEIGH DAMPING (default), 1 include Rayleigh damping
-   ``vecx`` |listf|                      a list of vector components in global coordinates defining local x-axis (optional)
-   ``vecyp`` |listf|                     a list of vector components in global coordinates defining vector yp which lies in the local x-y plane for the element. (optional)
-   ===================================   ===========================================================================
+                                              * 1,2,3 - translation along local x,y,z axes, respectively;
+                                              * 4,5,6 - rotation about local x,y,z axes, respectively
+   ``rFlag`` |int|                            optional, default = 0 NO RAYLEIGH DAMPING (default), 1 include Rayleigh damping (2 includes damping from ``'-dampMats'``)
+   ``'-dampMats', *dampMatTags`` |listi|      optional list of uniaxialMaterial tags used to form the element Rayleigh damping matrix (same length as ``matTags``)
+   ``'-damp', dampTag`` |int|                 optional tag of a previously defined elemental :doc:`damping` object
+   ``vecx`` |listf|                           a list of vector components in global coordinates defining local x-axis (optional)
+   ``vecyp`` |listf|                          a list of vector components in global coordinates defining vector yp which lies in the local x-y plane for the element. (optional)
+   ========================================   ===========================================================================
 
 .. note::
 

@@ -30,6 +30,9 @@ The following contain information about available ``recorderType``:
 #. :doc:`DriftRecorder`
 #. :doc:`GmshRecorder`
 #. :doc:`MPCORecorder`
+#. :doc:`VTKHDFRecorder`
+#. :doc:`VTKRecorder`
+#. :doc:`PlotRecorder`
 
 .. toctree::
    :maxdepth: 2
@@ -45,3 +48,6 @@ The following contain information about available ``recorderType``:
    DriftRecorder
    GmshRecorder
    MPCORecorder
+   VTKHDFRecorder
+   VTKRecorder
+   PlotRecorder

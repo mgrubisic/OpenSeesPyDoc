@@ -4,7 +4,7 @@
  NDFiber Section
 =================
 
-.. function:: section('NDFiber', secTag)
+.. function:: section('NDFiber', secTag, <'-alpha', alpha>, <'-noCentroid'>)
    :noindex:
 
    This command allows the user to construct an NDFiberSection object. Each NDFiberSection object is composed of NDFibers, with each fiber containing an NDMaterial, an area, and a location (y,z). The NDFiberSection works for 2D and 3D frame elements and it queries the NDMaterial of each fiber for its axial and shear stresses. In 2D, stress components 11 and 12 are obtained from each fiber in order to provide stress resultants for axial force, bending moment, and shear ``[P, Mz, Vy]``. Stress components 11, 12, and 13 lead to all six stress resultants in 3D ``[P, Mz, Vy, My, Vz, T]``.
@@ -13,6 +13,8 @@
 
    ================================   ===========================================================================
    ``secTag`` |int|                   unique section tag
+   ``'-alpha', alpha`` |float|        optional shear shape factor (default ``1.0``; alias ``'-shape'``)
+   ``'-noCentroid'`` |str|            optional flag: do not compute the centroid; locate fibers with respect to the ``(0, 0)`` origin
    ================================   ===========================================================================
 
 .. note::
@@ -20,6 +22,8 @@
 
    #. The commands below should be called after the section command to generate all the fibers in the section.
    #. The patch and layer commands can be used to generate multiple fibers in a single command.
+   #. Use ``section('NDFiberWarping', ...)`` when warping is required in 2D models.
+   #. In 3D, torsional response comes directly from the nD fiber shear stresses (no ``'-GJ'`` or ``'-torsion'`` is needed).
 
 #. :func:`fiber`
 #. :func:`patch`

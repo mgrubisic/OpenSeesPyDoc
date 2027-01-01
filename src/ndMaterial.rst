@@ -59,6 +59,7 @@ The following contain information about available ``matType``:
 #. :doc:`Series3D`
 #. :doc:`SmearedSteelDoubleLayer`
 #. :doc:`UVCmultiaxial`
+#. :doc:`LinearElasticGGmax`
 
 
 .. toctree::
@@ -95,6 +96,7 @@ The following contain information about available ``matType``:
    Series3D
    SmearedSteelDoubleLayer
    UVCmultiaxial
+   LinearElasticGGmax
 
 
 Tsinghua Sand Models
@@ -152,6 +154,7 @@ Wrapper material for Initial State Analysis
 #. :doc:`InitialStateAnalysisWrapper`
 #. :doc:`InitStressNDMaterial`
 #. :doc:`InitStrainNDMaterial`
+#. :doc:`MinMaxNDMaterial`
 
 .. toctree::
    :maxdepth: 2
@@ -160,6 +163,7 @@ Wrapper material for Initial State Analysis
    InitialStateAnalysisWrapper
    InitStressNDMaterial
    InitStrainNDMaterial
+   MinMaxNDMaterial
 
 UC San Diego soil models
 ------------------------

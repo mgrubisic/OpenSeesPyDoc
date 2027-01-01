@@ -10,15 +10,19 @@ This command is used to construct a multipleShearSpring (MSS) element object, wh
 .. function:: element('multipleShearSpring', eleTag,*eleNodes,nSpring,'-mat', matTag,<'-lim', lim>,<'-orient',<x1, x2, x3>, yp1, yp2, yp3>,<'-mass', mass>)
    :noindex:
 
+.. function:: element('multipleShearSpring', eleTag,*eleNodes,nSpring,'-nMat', *matTags,<'-lim', lim>,<'-orient',<x1, x2, x3>, yp1, yp2, yp3>,<'-mass', mass>)
+   :noindex:
+
    ===================================   ===========================================================================
    ``eleTag`` |int|                      unique element object tag
    ``eleNodes`` |listi|                  a list of two element nodes
    ``nSpring`` |int|                     number of springs
-   ``matTag`` |int|                      tag associated with previously-defined UniaxialMaterial object
+   ``'-mat', matTag`` |int|              tag associated with a single previously-defined UniaxialMaterial shared by all ``nSpring`` springs
+   ``'-nMat', *matTags`` |listi|         list of ``nSpring`` previously-defined UniaxialMaterial tags (one per radial spring)
    ``lim`` |float|                       minimum deformation to calculate equivalent coefficient (see note 1)
    ``x1``  ``x2``  ``x3`` |float|        vector components in global coordinates defining local x-axis
    ``yp1``  ``yp2``  ``yp3`` |float|     vector components in global coordinates defining vector yp which lies in the local x-y plane for the element
-   ``mass`` |float|                         element mass
+   ``mass`` |float|                      element mass
    ===================================   ===========================================================================
 
 .. note::

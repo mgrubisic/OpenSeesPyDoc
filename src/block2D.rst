@@ -4,7 +4,7 @@
  block2D command
 =================
 
-.. function:: block2D(numX, numY, startNode, startEle, eleType, *eleArgs, *crds)
+.. function:: block2D(numX, numY, startNode, startEle, eleType, *eleArgs, <'-numEleNodes', numEleNodes>, *crds)
 
    Create mesh of quadrilateral elements
 
@@ -13,9 +13,10 @@
    ``numY`` |int|             number of elements in local y directions of the block.
    ``startNode`` |int|        node from which the mesh generation will start.
    ``startEle`` |int|         element from which the mesh generation will start.
-   ``eleType`` |str|          element type (``'quad'``, ``'shell'``, ``'bbarQuad'``, 
-	                      ``'enhancedQuad'``, or ``'SSPquad'``)
+   ``eleType`` |str|          element type (``'quad'``, ``'shell'``, ``'ShellDKGQ'``, ``'bbarQuad'``,
+                              ``'enhancedQuad'``, or ``'SSPquad'``)
    ``eleArgs`` |list|         a list of element parameters.
+   ``'-numEleNodes'`` |int|   optional number of nodes per generated element (``'-numEleNodes', numEleNodes``, e.g., ``4`` or ``9`` for 9-node quads; default ``4``)
    ``crds`` |list|            coordinates of the block elements with the format:
 	      
 	                      [1, x1, y1, <z1>,

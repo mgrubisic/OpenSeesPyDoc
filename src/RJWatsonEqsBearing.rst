@@ -8,13 +8,13 @@ This command is used to construct a RJWatsonEqsBearing element object, which is 
 
 
 
-.. function:: element('RJWatsonEqsBearing', eleTag,*eleNodes,frnMdlTag, kInit,'-P', PMatTag,'-Vy', VyMatTag,'-Mz', MzMatTag, <'-orient', x1, x2, x3, y1, y2, y3>, <'-shearDist', sDratio>, <'-doRayleigh'>, <'-mass', m>, <'-iter', maxIter, tol>)
+.. function:: element('RJWatsonEqsBearing', eleTag,*eleNodes,frnMdlTag, kInit,'-P', PMatTag,'-Vy', VyMatTag,'-Mz', MzMatTag, <'-orient', x1, x2, x3, y1, y2, y3>, <'-shearDist', sDratio>, <'-doRayleigh'>, <'-mass', m>, <'-iter', maxIter, tol>, <'-kFactUplift', kFact>)
    :noindex:
 
    For a two-dimensional problem
 
 
-.. function:: element('RJWatsonEqsBearing', eleTag,*eleNodes,frnMdlTag, kInit,'-P', PMatTag,'-Vy', VyMatTag,'-Vz', VzMatTag,'-T', TMatTag,'-My', MyMatTag,'-Mz', MzMatTag,<'-orient', <x1, x2, x3>, y1, y2, y3>,<'-shearDist', sDratio>,<'-doRayleigh'>,<'-mass', m>,<'-iter', maxIter, tol>)
+.. function:: element('RJWatsonEqsBearing', eleTag,*eleNodes,frnMdlTag, kInit,'-P', PMatTag,'-Vy', VyMatTag,'-Vz', VzMatTag,'-T', TMatTag,'-My', MyMatTag,'-Mz', MzMatTag,<'-orient', <x1, x2, x3>, y1, y2, y3>,<'-shearDist', sDratio>,<'-doRayleigh'>,<'-mass', m>,<'-iter', maxIter, tol>,<'-kFactUplift', kFact>)
    :noindex:
 
    For a three-dimensional problem
@@ -23,7 +23,7 @@ This command is used to construct a RJWatsonEqsBearing element object, which is 
    ===================================   ===========================================================================
    ``eleTag`` |int|                      unique element object tag
    ``eleNodes`` |listi|                  a list of two element nodes
-   ``frnMdlTag`` |float|                 tag associated with previously-defined FrictionModel
+   ``frnMdlTag`` |int|                   tag associated with previously-defined FrictionModel
    ``kInit`` |float|                     initial stiffness of sliding friction component in local shear direction
    ``'-P'``  ``PMatTag`` |int|            tag associated with previously-defined UniaxialMaterial in axial direction
    ``'-Vy'``  ``VyMatTag`` |int|           tag associated with previously-defined UniaxialMaterial in shear direction along local y-axis (MER spring behavior not including friction)
@@ -38,6 +38,7 @@ This command is used to construct a RJWatsonEqsBearing element object, which is 
    ``m`` |float|                         element mass (optional, default = 0.0)
    ``maxIter`` |int|                     maximum number of iterations to undertake to satisfy element equilibrium (optional, default = 20)
    ``tol`` |float|                       convergence tolerance to satisfy element equilibrium (optional, default = 1E-8)
+   ``'-kFactUplift', kFact`` |float|     optional stiffness factor applied during bearing uplift (default ``1.0e-12``)
    ===================================   ===========================================================================
 
 .. seealso::

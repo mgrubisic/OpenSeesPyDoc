@@ -23,14 +23,16 @@
 
    ``fpc`` |float|                       unconfined cylindrical strength of concrete specimen.
    ``Ec`` |float|                        initial elastic modulus of unconfined concrete.
-   ``epscu_type`` |str|                  Method to define confined concrete ultimate strain
-                                         - ``-epscu`` then value is confined concrete ultimate strain,
-                                         - ``-gamma`` then value is the ratio of the strength corresponding to ultimate
-                                         strain to the peak strength of the confined concrete
-                                         stress-strain curve. If ``gamma`` cannot be achieved
-                                         in the range [0, epscuLimit] then epscuLimit
-                                         (optional, default: 0.05) will be assumed as
-                                         ultimate strain.
+   ``epscu_type`` |str|                  Method to define confined concrete ultimate strain:
+
+                                         - ``'-epscu'`` then ``epscu_val`` is the confined concrete ultimate strain,
+                                         - ``'-scott'`` computes ultimate strain via Scott et al. (1982) (no ``epscu_val`` argument),
+                                         - ``'-gamma'`` then ``epscu_val`` is the ratio of the strength corresponding to ultimate
+                                           strain to the peak strength of the confined concrete
+                                           stress-strain curve. If ``gamma`` cannot be achieved
+                                           in the range ``[0, epscuLimit]`` then ``epscuLimit``
+                                           (optional, default: ``0.05``) will be assumed as
+                                           ultimate strain.
    ``epscu_val`` |float|                 Value for the definition of the concrete ultimate strain
    ``nu`` |str| or |list|                Definition for Poisson's Ratio.
                                          - ``['-nu', <value of Poisson's ratio>]``

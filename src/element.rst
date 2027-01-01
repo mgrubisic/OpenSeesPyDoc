@@ -101,6 +101,7 @@ Beam-Column Elements
 #. :doc:`PrismFrame3d`
 #. :doc:`ForceFrame3d`
 #. :doc:`MixedFrame3d`
+#. :doc:`PlasticFrame`
 
       
 .. toctree::
@@ -129,6 +130,7 @@ Beam-Column Elements
    PrismFrame3d
    ForceFrame3d
    MixedFrame3d
+   PlasticFrame
 
 
 Joint Elements
@@ -155,6 +157,7 @@ Link Elements
 -------------
 
 #. :doc:`twoNodeLink`
+#. :doc:`twoNodeLinkSection`
 
       
 .. toctree::
@@ -162,6 +165,7 @@ Link Elements
    :hidden:
 
    twoNodeLink
+   twoNodeLinkSection
 
 
 
@@ -252,6 +256,7 @@ Triangular Elements
 #. :doc:`tri31`
 #. :doc:`ASDShellT3`
 #. :doc:`ShellANDeS`
+#. :doc:`ShellDKMT`
 
 .. toctree::
    :maxdepth: 2
@@ -260,6 +265,7 @@ Triangular Elements
    tri31
    ASDShellT3
    ShellANDeS
+   ShellDKMT
 
 
 Brick Elements

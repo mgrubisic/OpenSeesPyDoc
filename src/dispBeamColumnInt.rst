@@ -11,11 +11,15 @@ This command is used to construct a dispBeamColumnInt element object, which is a
 .. function:: element('dispBeamColumnInt', eleTag,*eleNodes,numIntgrPts, secTag, transfTag, cRot, <'-mass', massDens>)
    :noindex:
 
+.. function:: element('dispBeamColumnInt', eleTag,*eleNodes,numIntgrPts, '-sections', *secTags, transfTag, cRot, <'-mass', massDens>)
+   :noindex:
+
    ===================================   ===========================================================================
    ``eleTag`` |int|                      unique element object tag
    ``eleNodes`` |listi|                  a list of two element nodes
    ``numIntgrPts`` |int|                 number of integration points along the element.
-   ``secTag`` |int|                      identifier for previously-defined section object
+   ``secTag`` |int|                      identifier for previously-defined section object (prismatic element)
+   ``'-sections', *secTags`` |listi|     ``numIntgrPts`` section tags from node *i* to node *j* (non-prismatic element)
    ``transfTag`` |int|                   identifier for previously-defined coordinate-transformation (CrdTransf) object
    ``cRot`` |float|                      identifier for element center of rotation (or center of curvature distribution). Fraction of the height distance from bottom to the center of rotation (0 to 1)
    ``massDens`` |float|                  element mass density (per unit length), from which a lumped-mass matrix is formed (optional, default=0.0)

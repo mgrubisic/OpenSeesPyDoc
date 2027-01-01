@@ -5,17 +5,18 @@
 printModel command
 ==================
 
-.. function:: printModel('-JSON','-file',filename,'-node','-flag',flag,*nodes=[],*eles=[])
+.. function:: printModel(<'-JSON'>, <'-file', filename>, <'-node', <'-flag', flag>, *nodes>, <'-ele', <'-flag', flag>, *eles>)
 
    This command is used to print output to screen or file.
 
    ===========================   =====================================================================================================================================================
-   ``filename`` |str|            name of file to which output is sent, by default, print to the screen. (optional)
-   ``'-JSON'`` |str|             print to a JSON file. (optional)
-   ``'-node'`` |str|             print node information. (optional)
-   ``flag`` |int|                integer flag to be sent to the print() method, depending on the node and element type (optional)
-   ``nodes`` |listi|             a list of nodes tags to be printed, default is to print all, (optional)
-   ``eles`` |listi|              a list of element tags to be printed, default is to print all, (optional)
+   ``filename`` |str|            name of file to which output is sent; by default, prints to standard error (optional)
+   ``'-JSON'`` |str|             print the model in JSON format (optional)
+   ``'-node'`` |str|             print node information (optional)
+   ``'-ele'`` |str|              print element information (optional)
+   ``'-flag', flag`` |int|       integer flag passed to the ``print()`` method, depending on the node or element type (optional)
+   ``nodes`` |listi|             list of node tags to print; if omitted after ``'-node'``, prints all nodes (optional)
+   ``eles`` |listi|              list of element tags to print; if omitted after ``'-ele'``, prints all elements (optional)
    ===========================   =====================================================================================================================================================
 
 .. note::

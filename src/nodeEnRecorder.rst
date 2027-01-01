@@ -5,14 +5,15 @@
 node envelope recorder command
 ==============================
 
-.. function:: recorder('EnvelopeNode','-file',filename,'-xml',filename,'-binary',filename,'-float32','-float64','-precision',nSD=6,'-timeSeries',tsTag,'-time','-dT',deltaT=0.0,'-closeOnWrite','-node',*nodeTags=[],'-nodeRange',startNode,endNode,'-region',regionTag,'-dof',*dofs=[],respType)
+.. function:: recorder('EnvelopeNode','-file',filename,'-xml',filename,'-binary',filename,'-fileCSV',filename,'-float32','-float64','-tcp',inetAddress,port,'-precision',nSD=6,'-timeSeries',tsTag,'-time','-dT',deltaT=0.0,'-closeOnWrite','-node',*nodeTags=[],'-nodeRange',startNode,endNode,'-region',regionTag,'-dof',*dofs=[],respType)
    :noindex:
 
-   The EnvelopeNode recorder type records the min, max and absolute max of a number of nodal response quantaties.
+   The EnvelopeNode recorder type records the min, max and absolute max of a number of nodal response quantities.
 
    ===========================   =====================================================================================================================================================
-   ``filename`` |str|            name of file to which output is sent. file output is either in xml format (``'-xml'`` option),
-                                 textual (``'-file'`` option), or binary (``'-binary'`` option).
+   ``filename`` |str|            name of file to which output is sent. File output is in XML format (``'-xml'``),
+                                 space-delimited text (``'-file'``), comma-separated text (``'-fileCSV'``), or binary (``'-binary'``).
+   ``'-tcp'`` |str|, |int|       optional ``'-tcp', inetAddress, port``: IP address and port of remote machine to stream output over TCP.
    ``'-float32'`` |str|          optional binary storage flag (requires ``'-binary'``): store output values (including ``'-time'``) as 32-bit floats instead of 64-bit doubles. Place before the response type; use ``'-float64'`` to select the default 64-bit double precision explicitly. Analysis calculations remain double precision.
    ``nSD`` |int|                 number of significant digits (optional)
    ``'-time'`` |str|             using this option places domain time in first entry of each data line, default is to have time ommitted, (optional)

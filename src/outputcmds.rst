@@ -12,17 +12,30 @@ Get outputs from OpenSees. These commands don't change internal states of OpenSe
 #. :doc:`basicDeformation`
 #. :doc:`basicForce`
 #. :doc:`basicStiffness`
+#. :doc:`domainCommitTag`
 #. :doc:`eleDynamicalForce`
 #. :doc:`eleForce`
 #. :doc:`eleNodes`
 #. :doc:`eleResponse`
+#. :doc:`eleType`
 #. :doc:`getConstrainedDOFs`
 #. :doc:`getConstrainedNodes`
+#. :doc:`getEleClassTags`
+#. :doc:`getEleLoadClassTags`
+#. :doc:`getEleLoadData`
+#. :doc:`getEleLoadTags`
 #. :doc:`getEleTags`
 #. :doc:`getFixedDOFs`
 #. :doc:`getFixedNodes`
 #. :doc:`getLoadFactor`
+#. :doc:`getNDF`
+#. :doc:`getNDM`
+#. :doc:`getNodeLoadData`
+#. :doc:`getNodeLoadTags`
 #. :doc:`getNodeTags`
+#. :doc:`getNodeTemperature`
+#. :doc:`getNumElements`
+#. :doc:`getPatterns`
 #. :doc:`getCrdTransfTags`
 #. :doc:`getRetainedDOFs`
 #. :doc:`getRetainedNodes`
@@ -37,12 +50,14 @@ Get outputs from OpenSees. These commands don't change internal states of OpenSe
 #. :doc:`nodePressure`
 #. :doc:`nodeReaction`
 #. :doc:`nodeResponse`
+#. :doc:`nodeRotation`
 #. :doc:`nodeVel`
 #. :doc:`nodeUnbalance`
 #. :doc:`numFact`
 #. :doc:`numIter`
 #. :doc:`printA`
 #. :doc:`printB`
+#. :doc:`printX`
 #. :doc:`printGID`
 #. :doc:`printModel`
 #. :doc:`record`
@@ -52,11 +67,13 @@ Get outputs from OpenSees. These commands don't change internal states of OpenSe
 #. :doc:`sectionStiff`
 #. :doc:`sectionFlexibility`
 #. :doc:`sectionLocation`
+#. :doc:`sectionResponseType`
 #. :doc:`sectionWeight`
 #. :doc:`sectionTag`
 #. :doc:`systemSize`
 #. :doc:`testIter`
 #. :doc:`testNorm`
+#. :doc:`testNorms`
 #. :doc:`version`
 #. :doc:`logFile`
 
@@ -70,14 +87,33 @@ Get outputs from OpenSees. These commands don't change internal states of OpenSe
    basicDeformation
    basicForce
    basicStiffness
+   domainCommitTag
    eleDynamicalForce
    eleForce
    eleNodes
    eleResponse
+   eleType
+   getConstrainedDOFs
+   getConstrainedNodes
+   getEleClassTags
+   getEleLoadClassTags
+   getEleLoadData
+   getEleLoadTags
    getEleTags
+   getFixedDOFs
+   getFixedNodes
    getLoadFactor
+   getNDF
+   getNDM
+   getNodeLoadData
+   getNodeLoadTags
    getNodeTags
+   getNodeTemperature
+   getNumElements
+   getPatterns
    getCrdTransfTags
+   getRetainedDOFs
+   getRetainedNodes
    getTime
    nodeAccel
    nodeBounds
@@ -89,12 +125,14 @@ Get outputs from OpenSees. These commands don't change internal states of OpenSe
    nodePressure
    nodeReaction
    nodeResponse
+   nodeRotation
    nodeVel
    nodeUnbalance
    numFact
    numIter
    printA
    printB
+   printX
    printGID
    printModel
    record
@@ -104,10 +142,12 @@ Get outputs from OpenSees. These commands don't change internal states of OpenSe
    sectionStiff
    sectionFlexibility
    sectionLocation
+   sectionResponseType
    sectionWeight
    sectionTag
    systemSize
    testIter
    testNorm
+   testNorms
    version
    logFile

@@ -10,20 +10,20 @@ This command is used to construct an elasticBeamColumn element object. The argum
 
 
 
-.. function:: element('elasticBeamColumn', eleTag, *eleNodes, Area, E_mod, Iz, transfTag, <'-mass', mass>,<'-cMass'>, <'-release', releaseCode>)
+.. function:: element('elasticBeamColumn', eleTag, *eleNodes, Area, E_mod, Iz, <G_mod, Av>, transfTag, <'-mass', mass>, <'-cMass'>, <'-release', releaseCode>, <'-damp', dampTag>)
    :noindex:
    
    
-.. function:: element('elasticBeamColumn', eleTag, *eleNodes, secTag, transfTag, <'-mass', mass>,<'-cMass'>, <'-release', releaseCode>)
+.. function:: element('elasticBeamColumn', eleTag, *eleNodes, secTag, transfTag, <'-mass', mass>, <'-cMass'>, <'-release', releaseCode>, <'-damp', dampTag>)
    :noindex:
 
    For a two-dimensional problem
 
 
-.. function:: element('elasticBeamColumn', eleTag, *eleNodes, Area, E_mod, G_mod, Jxx, Iy, Iz, transfTag, <'-mass', mass>, <'-cMass'>)
+.. function:: element('elasticBeamColumn', eleTag, *eleNodes, Area, E_mod, G_mod, Jxx, Iy, Iz, <Avy, Avz>, transfTag, <'-mass', mass>, <'-cMass'>, <'-releasez', releaseCode>, <'-releasey', releaseCode>, <'-damp', dampTag>)
    :noindex:
    
-.. function:: element('elasticBeamColumn', eleTag, *eleNodes, secTag, transfTag, <'-mass', mass>, <'-cMass'> <'-releasez', releaseCode>, <'-releasey', releaseCode>)
+.. function:: element('elasticBeamColumn', eleTag, *eleNodes, secTag, transfTag, <'-mass', mass>, <'-cMass'>, <'-releasez', releaseCode>, <'-releasey', releaseCode>, <'-damp', dampTag>)
    :noindex:   
 
    For a three-dimensional problem
@@ -33,7 +33,8 @@ This command is used to construct an elasticBeamColumn element object. The argum
    ``eleNodes`` |listi|                  a list of two element nodes
    ``Area`` |float|                      cross-sectional area of element
    ``E_mod`` |float|                     Young's Modulus
-   ``G_mod`` |float|                     Shear Modulus
+   ``G_mod`` |float|                     Shear Modulus (optional in 2D when paired with ``Av`` for shear deformation; PR `#1760 <https://github.com/OpenSees/OpenSees/pull/1760>`__)
+   ``Av``, ``Avy``, ``Avz`` |float|      effective shear area(s) for optional shear deformation in 2D (``G_mod, Av``) or 3D (``Avy, Avz``) (PRs `#1760 <https://github.com/OpenSees/OpenSees/pull/1760>`__, `#1793 <https://github.com/OpenSees/OpenSees/pull/1793>`__)
    ``Jxx`` |float|                       torsional moment of inertia of cross section
    ``Iy`` |float|                        second moment of area about the local y-axis
    ``Iz`` |float|                        second moment of area about the local z-axis
@@ -42,6 +43,7 @@ This command is used to construct an elasticBeamColumn element object. The argum
    ``mass`` |float|                      element mass per unit length (optional, default = 0.0)
    ``'-cMass'`` |str|                    to form consistent mass matrix (optional, default = lumped mass matrix)
    ``'releaseCode'`` |int|               moment release (optional, 0=no release (default), 1=release at I, 2=release at J, 3=release at I and J)
+   ``'-damp', dampTag`` |int|            tag of a previously defined elemental :doc:`damping` object (optional)
    ===================================   ===========================================================================
 
 .. seealso::

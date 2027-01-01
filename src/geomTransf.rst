@@ -31,6 +31,8 @@ The following contain information about available ``transfType``:
 #. :doc:`pdelta`
 #. :doc:`corotational`
 #. :doc:`CorotationalBattini`
+#. :doc:`Corotational02`
+#. :doc:`Spherical`
 
 
 .. toctree::
@@ -41,6 +43,8 @@ The following contain information about available ``transfType``:
    pdelta
    corotational
    CorotationalBattini
+   Corotational02
+   Spherical
 
 
 .. figure:: /_static/geomTransf/ElementOrientation.png

@@ -4,7 +4,7 @@
  Fiber Section
 ===============
 
-.. function:: section('Fiber', secTag, '-GJ', GJ)
+.. function:: section('Fiber', secTag, <'-GJ', GJ>, <'-noCentroid'>)
    :noindex:
 
    This command allows the user to construct a FiberSection object. Each FiberSection object is composed of Fibers, with each fiber containing a UniaxialMaterial, an area and a location (y,z). The dofs for 2D section are ``[P, Mz]``,
@@ -12,11 +12,12 @@
 
    ================================   ===========================================================================
    ``secTag`` |int|                   unique section tag
-   ``GJ`` |float|                     linear-elastic torsional stiffness assigned
-                                      to the section
+   ``'-GJ', GJ`` |float|              linear-elastic torsional stiffness assigned
+                                      to the section (required in 3D unless ``'-torsion'`` is given)
+   ``'-noCentroid'`` |str|            optional flag: do not shift fiber coordinates to the area-weighted centroid; compute section deformations about the ``(0, 0)`` origin instead
    ================================   ===========================================================================
 
-.. function:: section('Fiber', secTag, '-torsion', torsionMatTag)
+.. function:: section('Fiber', secTag, '-torsion', torsionMatTag, <'-noCentroid'>)
    :noindex:
 
    This command allows the user to construct a FiberSection object. Each FiberSection object is composed of Fibers, with each fiber containing a UniaxialMaterial, an area and a location (y,z). The dofs for 2D section are ``[P, Mz]``,
@@ -26,6 +27,7 @@
    ``secTag`` |int|                   unique section tag
    ``torsionMatTag`` |int|            uniaxialMaterial tag assigned to the section
                                       for torsional response (can be nonlinear)
+   ``'-noCentroid'`` |str|            optional flag: do not shift fiber coordinates to the area-weighted centroid
    ================================   ===========================================================================
 
 .. note::

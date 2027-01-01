@@ -31,6 +31,8 @@ The following contain information about available ``tsType``:
 #. :doc:`pathTs`
 #. :doc:`MPAccTimeSeries`
 #. :doc:`RampTimeSeries`
+#. :doc:`PeerMotion`
+#. :doc:`PeerNGAMotion`
 
 .. toctree::
    :maxdepth: 2
@@ -45,6 +47,8 @@ The following contain information about available ``tsType``:
    pathTs
    MPAccTimeSeries
    RampTimeSeries
+   PeerMotion
+   PeerNGAMotion
 
 
 .. figure:: /_static/timeSeries/TimeSeriesOverview.svg

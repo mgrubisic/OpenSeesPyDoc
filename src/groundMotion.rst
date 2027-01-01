@@ -4,9 +4,9 @@
  Plain Ground Motion
 =====================
 
-.. function:: groundMotion(gmTag,'Plain','-disp',dispSeriesTag,'-vel',velSeriesTag,'-accel',accelSeriesTag,'-int',tsInt='Trapezoidal','-fact',factor=1.0)
+.. function:: groundMotion(gmTag,'Plain','-disp',dispSeriesTag,'-vel',velSeriesTag,'-accel',accelSeriesTag,'-int',tsInt='Trapezoidal','-dtInt',dtInt,'-fact',factor=1.0)
 
-   This command is used to construct a plain GroundMotion object. Each GroundMotion object is associated with a number of TimeSeries objects, which define the acceleration, velocity and displacement records for that ground motion. T
+   This command is used to construct a plain GroundMotion object. Each GroundMotion object is associated with a number of TimeSeries objects, which define the acceleration, velocity and displacement records for that ground motion.
 
 
    ========================   =============================================================
@@ -19,6 +19,7 @@
                               history. (optional)
    ``tsInt`` |str|            ``'Trapezoidal'`` or ``'Simpson'``
                               numerical integration method
+   ``dtInt`` |float|          time increment used for numerical integration of acceleration/velocity time series (optional; default ``0.01``)
    ``factor`` |float|         constant factor. (optional)
    ========================   =============================================================
 

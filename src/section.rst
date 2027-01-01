@@ -34,6 +34,7 @@ The following contain information about available ``secType``:
 #. :doc:`fibersection`
 #. :doc:`FrameFiber`
 #. :doc:`ndfiber`
+#. :doc:`ShearFiber`
 #. :doc:`wfsection2d`
 #. :doc:`rcsection2d`
 #. :doc:`rccircularsection`
@@ -60,6 +61,7 @@ The following contain information about available ``secType``:
    FrameFiber
    fiberThermalsection
    ndfiber
+   ShearFiber
    wfsection2d
    rcsection2d
    rccircularsection

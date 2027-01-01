@@ -29,6 +29,8 @@ The following contain information about available ``patternType``:
 #. :doc:`plainPattern`
 #. :doc:`uniformExcitation`
 #. :doc:`multiExcitation`
+#. :doc:`H5DRM`
+#. :doc:`DRM`
 
 .. toctree::
    :maxdepth: 2
@@ -37,3 +39,5 @@ The following contain information about available ``patternType``:
    plainPattern
    uniformExcitation
    multiExcitation
+   H5DRM
+   DRM

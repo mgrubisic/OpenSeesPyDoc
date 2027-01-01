@@ -29,6 +29,7 @@ This command constructs an extended degrading and pinching Bouc-Wen uniaxial hys
 .. note::
 
    #. All 13 constitutive parameters may also be passed via keyword flags (``'-eta'``, ``'-k0'``, ``'-sy0'``, ``'-sig'``, ``'-lam'``, ``'-mup'``, ``'-sigp'``, ``'-rsmax'``, ``'-n'``, ``'-alpha'``, ``'-alpha1'``, ``'-alpha2'``, ``'-betam1'``).
+   #. In `Xara <https://xara.dev/>`_, this degrading/pinching Bouc-Wen formulation is also documented under the name ``DegradingPinchedBW`` (Pelliciari, Lavorato et al.).
    #. Supports full ``sendSelf``/``recvSelf`` serialization and is registered in ``FEM_ObjectBrokerAllClasses`` (``MAT_TAG_BoucWenMG``).
 
 .. seealso::

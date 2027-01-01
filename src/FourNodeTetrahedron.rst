@@ -7,7 +7,7 @@ FourNodeTetrahedron
 This command is used to construct a standard four-node tetrahedron element objec with one-point Gauss integration.
 
 
-.. function:: element('FourNodeTetrahedron', eleTag,*eleNodes,matTag, <b1,b2,b3>)
+.. function:: element('FourNodeTetrahedron', eleTag,*eleNodes,matTag, <b1,b2,b3>, <'-doInitDisp', value>)
    :noindex:
 
    ===================================   ===========================================================================
@@ -15,6 +15,7 @@ This command is used to construct a standard four-node tetrahedron element objec
    ``eleNodes`` |listi|                  a list of four element nodes
    ``matTag`` |int|                      tag of nDMaterial
    ``b1``  ``b2``  ``b3`` |float|        body forces in global x,y,z directions
+   ``'-doInitDisp', value`` |int|        optional flag (``1`` to consider initial nodal displacements when adding the element during staged construction; default ``0``; PR `#1372 <https://github.com/OpenSees/OpenSees/pull/1372>`__)
    ===================================   ===========================================================================
 
 

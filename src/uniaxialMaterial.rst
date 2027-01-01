@@ -181,6 +181,8 @@ PyTzQz uniaxial materials for p-y, t-z and q-z elements for modeling soil-struct
 #. :doc:`QzLiq1`
 #. :doc:`QbSandCPT`
 #. :doc:`TzSandCPT`
+#. :doc:`PySimple1Gen`
+#. :doc:`TzSimple1Gen`
 
 .. toctree::
    :maxdepth: 2
@@ -194,6 +196,8 @@ PyTzQz uniaxial materials for p-y, t-z and q-z elements for modeling soil-struct
    QzLiq1
    QbSandCPT
    TzSandCPT
+   PySimple1Gen
+   TzSimple1Gen
 
 Other Uniaxial Materials
 ------------------------

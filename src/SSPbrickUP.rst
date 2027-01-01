@@ -6,19 +6,20 @@ SSPbrickUP Element
 
 This command is used to construct a SSPbrickUP element object.
 
-.. function:: element('SSPbrickUP', eleTag,*eleNodes,matTag, fBulk, fDen, k1, k2, k3, void, alpha,<b1, b2, b3>)
+.. function:: element('SSPbrickUP', eleTag,*eleNodes,matTag, fBulk, fDen, k1, k2, k3, void, alpha,<b1, b2, b3>,<'-lumped'>)
    :noindex:
 
    ===================================   ===========================================================================
    ``eleTag`` |int|                      unique element object tag
    ``eleNodes`` |listi|                  a list of eight element nodes in counter-clockwise order
-   ``matTag`` |float|                    unique integer tag associated with previously-defined nDMaterial object
+   ``matTag`` |int|                      unique integer tag associated with previously-defined nDMaterial object
    ``fBulk`` |float|                     bulk modulus of the pore fluid
    ``fDen`` |float|                      mass density of the pore fluid
    ``k1``  ``k2``  ``k3`` |float|        permeability coefficients in global x-, y-, and z-directions, respectively
    ``void`` |float|                      voids ratio
    ``alpha`` |float|                     spatial pressure field stabilization parameter (see discussion below for more information)
    ``b1``  ``b2``  ``b3`` |float|        constant body forces in global x-, y-, and z-directions, respectively (optional, default = 0.0) - See Note 3
+   ``'-lumped'`` |str|                   optional flag to form a lumped mass matrix instead of consistent mass
    ===================================   ===========================================================================
 
 The SSPbrickUP element is an extension of the SSPbrick Element for use in dynamic 3D analysis of fluid saturated porous media. A mixed displacement-pressure (u-p) formulation is used, based upon the work of Biot as extended by Zienkiewicz and Shiomi (1984).

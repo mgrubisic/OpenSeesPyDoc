@@ -7,7 +7,7 @@ Standard Brick Element
 This element is used to construct an eight-node brick element object, which uses a trilinear isoparametric formulation.
 
 
-.. function:: element('stdBrick', eleTag,*eleNodes,matTag,<b1, b2, b3>)
+.. function:: element('stdBrick', eleTag,*eleNodes,matTag,<b1, b2, b3>,<'-damp', dampTag>,<'-lumped'>)
    :noindex:
 
    ===================================   ===========================================================================
@@ -15,6 +15,8 @@ This element is used to construct an eight-node brick element object, which uses
    ``eleNodes`` |listi|                  a list of eight element nodes in bottom and top faces and in counter-clockwise order
    ``matTag`` |int|                      tag of nDMaterial
    ``b1``  ``b2``  ``b3`` |float|        body forces in global x,y,z directions
+   ``'-damp', dampTag`` |int|            tag of a previously defined elemental :doc:`damping` object (optional)
+   ``'-lumped'`` |str|                   optional flag to form a lumped mass matrix instead of consistent mass (PR `#1683 <https://github.com/OpenSees/OpenSees/pull/1683>`__)
    ===================================   ===========================================================================
 
 .. note::

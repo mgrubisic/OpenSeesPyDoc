@@ -89,4 +89,7 @@ For **trapezoidal** loads in 3D, pass ``Wy``, ``Wz``, ``Wx``, ``aOverL``, ``bOve
 
 
    #. The load values are reference load values, it is the time series that provides the load factor. The load factor times the reference values is the load that is actually applied to the element.
-   #. At the moment, eleLoads do not work with 3D beam-column elements if Corotational geometric transformation is used.
+   #. **Self-weight** (continuum quad, brick, tetrahedral, u-p, and selected shell elements): ``eleLoad('-ele', *eleTags, '-type', '-selfWeight', xFactor, yFactor, <zFactor>)`` multiplies the element body forces by ``xFactor``, ``yFactor``, and (in 3D) ``zFactor``.
+   #. **Distributed moments** (2D beams, Python): ``eleLoad('-ele', *eleTags, '-type', '-beamUniformMoment', ...)`` (added in PR `#1650 <https://github.com/OpenSees/OpenSees/pull/1650>`__). Other element-specific types include ``'-shellThermal'``, ``'-surfaceLoad'``, and ``'-BrickW'``.
+   #. In Python, load type strings may also be passed without the leading hyphen (e.g., ``'beamUniform'``).
+   #. At the moment, eleLoads do not work with 3D beam-column elements if the legacy ``Corotational`` geometric transformation is used.

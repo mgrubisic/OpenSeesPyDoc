@@ -7,7 +7,7 @@ Bbar Brick Element
 This command is used to construct an eight-node mixed volume/pressure brick element object, which uses a trilinear isoparametric formulation.
 
 
-.. function:: element('bbarBrick', eleTag,*eleNodes,matTag,<b1,b2,b3>)
+.. function:: element('bbarBrick', eleTag,*eleNodes,matTag,<b1,b2,b3>,<'-lumped'>)
    :noindex:
 
    ===================================   ===========================================================================
@@ -15,6 +15,7 @@ This command is used to construct an eight-node mixed volume/pressure brick elem
    ``eleNodes`` |listi|                  a list of eight element nodes in bottom and top faces and in counter-clockwise order
    ``matTag`` |int|                      tag of nDMaterial
    ``b1``  ``b2``  ``b3`` |float|        body forces in global x,y,z directions
+   ``'-lumped'`` |str|                   optional flag to form a lumped mass matrix instead of consistent mass (PR `#1683 <https://github.com/OpenSees/OpenSees/pull/1683>`__)
    ===================================   ===========================================================================
 
 .. note::

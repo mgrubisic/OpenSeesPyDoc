@@ -8,13 +8,15 @@ This command is used to construct a ShellMITC4 element object, which uses a bili
 
 
 
-.. function:: element('ShellMITC4', eleTag,*eleNodes,secTag)
+.. function:: element('ShellMITC4', eleTag,*eleNodes,secTag,<'-updateBasis'>,<'-damp', dampTag>)
    :noindex:
 
    ===================================   ===========================================================================
    ``eleTag`` |int|                      unique element object tag
    ``eleNodes`` |listi|                  a list of four element nodes in counter-clockwise order
-   ``secTag`` |int|                      tag associated with previously-defined SectionForceDeformation object. Currently must be either a ``'PlateFiberSection'``, or ``'ElasticMembranePlateSection'``
+   ``secTag`` |int|                      tag associated with previously-defined SectionForceDeformation object. Currently must be either a ``'PlateFiberSection'``, ``'LayeredShell'``, or ``'ElasticMembranePlateSection'``
+   ``'-updateBasis'`` |str|              optional flag to update the local element basis at each step
+   ``'-damp', dampTag`` |int|            optional tag of a previously defined elemental :doc:`damping` object
    ===================================   ===========================================================================
 
 .. note::

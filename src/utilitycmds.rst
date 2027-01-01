@@ -11,6 +11,7 @@ These commands are used to monitor and change the state of the model.
 #. :doc:`convertBinaryToText`
 #. :doc:`convertTextToBinary`
 #. :doc:`database`
+#. :doc:`initialize`
 #. :doc:`InitialStateAnalysis`
 #. :doc:`loadConst`
 #. :doc:`modalDamping`
@@ -20,9 +21,12 @@ These commands are used to monitor and change the state of the model.
 #. :doc:`restore`
 #. :doc:`save`
 #. :doc:`sdfResponse`
+#. :doc:`setCreep`
+#. :doc:`setMaxOpenFiles`
 #. :doc:`setTime`
 #. :doc:`setNodeCoord`
 #. :doc:`setNodeDisp`
+#. :doc:`setNodePressure`
 #. :doc:`setNodeVel`
 #. :doc:`setNodeAccel`
 #. :doc:`setPrecision`
@@ -45,6 +49,7 @@ These commands are used to monitor and change the state of the model.
    convertBinaryToText
    convertTextToBinary
    database
+   initialize
    InitialStateAnalysis
    loadConst
    modalDamping
@@ -54,9 +59,12 @@ These commands are used to monitor and change the state of the model.
    restore
    save
    sdfResponse
+   setCreep
+   setMaxOpenFiles
    setTime
    setNodeCoord
    setNodeDisp
+   setNodePressure
    setNodeVel
    setNodeAccel
    setPrecision

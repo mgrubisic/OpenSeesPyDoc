@@ -17,6 +17,10 @@ printA command
    ``'-binary'`` |str|                   write the sparse COO matrix to a compact native binary file instead of text. Requires ``'-file', filename`` and ``'-sparse', baseIndex``, and cannot be combined with ``'-ret'``. Returns ``0`` on success. (optional)
    ===================================   =====================================================================================================================================================
 
+.. note::
+
+   In the Tcl interpreter, ``printA`` also supports assembling and printing a linear combination :math:`m\mathbf{M} + c\mathbf{C} + k\mathbf{K}` directly via ``printA <-file $fileName> <-m $m> <-c $c> <-k $k>``. In Python, use the ``GimmeMCK`` integrator (:doc:`gimmeMCK`) with ``printA`` to extract individual :math:`\mathbf{M}`, :math:`\mathbf{C}`, or :math:`\mathbf{K}` matrices.
+
 Binary Sparse Format (``-sparse ... -binary``)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
