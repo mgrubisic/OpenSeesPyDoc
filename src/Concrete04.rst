@@ -162,13 +162,13 @@ Implementation notes, paper corrections, and limitations
 
 * **Input constraints:** ``Ec`` must be strictly larger than ``fc/epsc`` (:math:`E_c|\varepsilon_c| > (1+10^{-6})|f_c|`), all values must be finite, ``fct >= 0``, and ``0 < beta <= 1`` when softening is active.
 * **Steep descending envelopes:** when ``Ec`` is close to ``fc/epsc``, the envelope drops steeply after the peak and :math:`f_{new}` of the paper is small. After complete unloading from the peak, the first reloading reaches :math:`0.90\,f'_c` for ``Ec = 2 fc/epsc``, :math:`0.84\,f'_c` for ``Ec = 1.11 fc/epsc``, :math:`0.22\,f'_c` for ``Ec = 1.021 fc/epsc``, and :math:`0.19\,f'_c` for ``Ec = 1.02 fc/epsc``. Whenever :math:`f_{new} < \tfrac{2}{3}f_{un}`, the work of the first degrading cycle is negative while total work since the virgin state stays positive and subsequent closed loops dissipate :math:`\tfrac{1}{6}f_{new}(\varepsilon_{un}-\varepsilon_{pl}) > 0`.
-* **Validation scope:** the implementation is verified against an independent Python reference, Figs. 4–5 of the paper, white-noise tests, and cyclic fiber-column analyses, and compared with SeismoStruct ``con_ma`` (see below). The quadratic partial-unloading factor is not calibrated with laboratory tests, and the response has not yet been compared with measured uniaxial cyclic concrete stress-strain curves.
-* **Saved models:** a model with ``Concrete04`` saved with :doc:`save` in an older version (16 serialized values, missing ``et`` and ``beta``) cannot be restored in a version with this update (27 values), also with the default rules: :doc:`restore` stops with an error.
+* **Validation scope:** the implementation is verified against an independent Python reference, Figs. 4–5 of the paper, white-noise tests, the work of cycles with and without exponential tension softening, and cyclic fiber-column analyses, and compared with SeismoStruct ``con_ma`` (see below). The quadratic partial-unloading factor is not calibrated with laboratory tests, and the response has not yet been compared with measured uniaxial cyclic concrete stress-strain curves.
+* **Saved models:** ``et``, ``beta`` and the state of the cyclic rules are now saved with the model. ``Concrete04`` saved with :doc:`save` in an older version can be restored if it has no tension (``fct = 0``); it continues with the default rules, and the message ``FileDatastore::recvVector() - failed`` can be ignored for it. With tension, :doc:`restore` stops with an error, because older versions did not save ``et`` and ``beta``. This applies only to ``Concrete04``: the format of other objects in the database, such as load patterns, can also differ between versions.
 
 Comparison with SeismoStruct (``con_ma``)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The figure below compares ``Concrete04`` with ``'-cyclic', 'MartinezRueda'`` against SeismoStruct's ``con_ma`` material over a 1500-step cyclic history (full and partial unloading, tension after compression, and strains up to :math:`4.5\,\varepsilon_c` for the unconfined and :math:`2.2\,\varepsilon_c` for the confined concrete) for unconfined (:math:`k = 1.0`: ``fc = -28.0 MPa``, ``epsc = -0.002``) and confined (:math:`k = 1.2`: ``fc = -33.6 MPa``, ``epsc = -0.004``) concrete with ``Ec = 24870 MPa``, ``fct = 2.2 MPa``, and ``et = 0``:
+The figure below compares ``Concrete04`` with ``'-cyclic', 'MartinezRueda'`` against the ``con_ma`` material of SeismoStruct 2027 over a 1500-step cyclic history (full and partial unloading, tension after compression, and strains up to :math:`4.5\,\varepsilon_c` for the unconfined and :math:`2.2\,\varepsilon_c` for the confined concrete) for unconfined (:math:`k = 1.0`: ``fc = -28.0 MPa``, ``epsc = -0.002``) and confined (:math:`k = 1.2`: ``fc = -33.6 MPa``, ``epsc = -0.004``) concrete with ``Ec = 24870 MPa``, ``fct = 2.2 MPa``, and ``et = 0``:
 
 .. figure:: /_static/Concrete04/cyclic_seismostruct.svg
    :align: center
@@ -189,7 +189,7 @@ The envelope, the unloading parabolas, the tensile stiffness before cracking, an
    where :math:`\varepsilon_{int}` is the strain at which the extended reloading line meets the envelope.
 3. **After cracking:** with ``et = 0`` the stress in OpenSees drops to zero, as in the paper. In SeismoStruct it decreases linearly to zero over a strain of about :math:`2\times10^{-5}` in both examples, which have the same :math:`f_{ct}` and :math:`E_c`.
 
-With these three rules of SeismoStruct in the Python model of the equations, the RMS difference decreases to about 0.001 MPa for both concretes, so they explain all visible differences. The rules of SeismoStruct were derived from its results, not from its source code.
+With these three rules of SeismoStruct in the Python model of the equations, the RMS difference decreases to about 0.001 MPa for both concretes, so they explain all visible differences. The rules of SeismoStruct were derived from its results, not from its source code. The strain history and the results of SeismoStruct are in `pull request 1933 <https://github.com/OpenSees/OpenSees/pull/1933>`__ (``tests/concrete04_seismostruct.csv``) and are part of its tests.
 
 White noise
 ^^^^^^^^^^^
