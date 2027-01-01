@@ -214,6 +214,8 @@ References
 * Martinez-Rueda, J. E., and Elnashai, A. S. (1997). Confined concrete model under cyclic load. *Materials and Structures*, 30(3), 139-147.
 * Yankelevsky, D. Z., and Reinhardt, H. W. (1987). Model for cyclic compressive behavior of concrete. *Journal of Structural Engineering*, ASCE, 113(2), 228-239.
 
+Updated by: **Marin Grubišić** (University of Osijek, GRIT Engineering, Osijek, Croatia; marin.grubisic@gfos.hr), January 2027.
+
 .. seealso::
 
 
