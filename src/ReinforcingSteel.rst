@@ -105,7 +105,7 @@ Monotonic backbone
 
 Let :math:`\varepsilon'_y = \ln(1 + f_y/E_s)`, :math:`f'_y = f_y(1 + f_y/E_s)`, :math:`E'_s = f'_y/\varepsilon'_y`, :math:`\varepsilon'_{sh} = \ln(1 + \varepsilon_{sh})`, :math:`f'_{sh} = f_y(1 + \varepsilon_{sh})`, :math:`\varepsilon'_u = \ln(1 + \varepsilon_u)`, and :math:`E'_{su} = f_u(1 + \varepsilon_u)`.
 
-* **Elastic-to-yield plateau** (:math:`|\varepsilon'| \le \varepsilon'_{sh,a}`): smooth Richard-Abbott transition (exponent 10) from initial slope :math:`E'_s` to natural plateau slope :math:`E'_{yp} = (f'_{sh} - f'_y)/(\varepsilon'_{sh} - \varepsilon'_y)` (when :math:`\varepsilon_{sh} = f_y/E_s`, there is no plateau and the initial slope of the hardening curve is used instead).
+* **Elastic-to-yield plateau** (:math:`|\varepsilon'| \le \varepsilon'_{sh,a}`): smooth Richard-Abbott transition (exponent 10) from initial slope :math:`E'_s` to natural plateau slope :math:`E'_{yp} = (f'_{sh} - f'_y)/(\varepsilon'_{sh} - \varepsilon'_y)` (when :math:`\varepsilon_{sh} = f_y/E_s`, there is no plateau and the initial slope of the hardening curve is used instead). The yielding is therefore gradual: for the steel in the figures the stress is 392 MPa at :math:`f_y/E_s` and 419 MPa at a strain of 0.3%, for :math:`f_y = 420` MPa.
 * **Quadratic transition** (:math:`\varepsilon'_{sh,a} < |\varepsilon'| < \varepsilon'_{sh,b}`): quadratic blend from the yield plateau to the strain-hardening curve. The hardening is added to the elastic-to-plateau curve, so that stress and tangent are continuous for any plateau length, also when hardening starts within the yield knee.
 * **Strain hardening** (:math:`\varepsilon'_{sh,b} \le |\varepsilon'| \le \varepsilon'_u`): Chang & Mander (1994) power-law curve :math:`\sigma'_n` peaking at engineering stress :math:`f_u` at :math:`\varepsilon_u`. Its height above the line of the plateau, :math:`\sigma'_n - f'_y - E'_{yp}(\varepsilon' - \varepsilon'_y)`, is added to the elastic-to-plateau curve:
 
@@ -127,7 +127,7 @@ Let :math:`\varepsilon'_y = \ln(1 + f_y/E_s)`, :math:`f'_y = f_y(1 + f_y/E_s)`, 
 Cyclic Menegotto-Pinto rules and isotropic hardening
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Hysteretic unloading, reloading, and nested transition branches (up to ``LastRule_RS = 20`` memory levels) follow the Menegotto-Pinto equation connecting reversal point :math:`(\varepsilon'_a, \sigma'_a, E'_a)` to target point :math:`(\varepsilon'_b, \sigma'_b, E'_b)` with secant slope :math:`E'_{\mathrm{sec}} = (\sigma'_b - \sigma'_a)/(\varepsilon'_b - \varepsilon'_a)`:
+Hysteretic unloading, reloading, and nested transition branches (up to 9 nested reversals, see `Limits, compatibility and tests`_) follow the Menegotto-Pinto equation connecting reversal point :math:`(\varepsilon'_a, \sigma'_a, E'_a)` to target point :math:`(\varepsilon'_b, \sigma'_b, E'_b)` with secant slope :math:`E'_{\mathrm{sec}} = (\sigma'_b - \sigma'_a)/(\varepsilon'_b - \varepsilon'_a)`:
 
 .. math::
 
@@ -136,14 +136,14 @@ Hysteretic unloading, reloading, and nested transition branches (up to ``LastRul
 
 The unloading slope decreases with the largest strain :math:`\varepsilon'_{\max}` (absolute value) reached on an envelope, :math:`E'_a = E'_s\big(0.82 + 1/(5.55 + 1000\,\varepsilon'_{\max})\big)`, an effect that is also included in the model of Dodd & Restrepo-Posada (1995), and the curvature exponent is :math:`R = (f'_y/E'_s)^{R_1}\,R_2\,(1 - R_3|\varepsilon'_b - \varepsilon'_a|)`. The internal parameter :math:`a \in (0, 1)` satisfies the dimensionless, strictly monotonic equation :math:`a(1 - a^R)/(1 - a) = (E'_{\mathrm{sec}} - E'_b)/(E'_a - E'_{\mathrm{sec}})`, solved via safeguarded Newton-bisection to :math:`10^{-12}` independently of stress units. With it, :math:`Q = (E'_{\mathrm{sec}}/E'_a - a)/(1 - a)` and :math:`\sigma'_{ch} = \sigma'_a + E'_a(\varepsilon'_b - \varepsilon'_a)\,a/(1 - a^R)^{1/R}`.
 
-With ``'-IsoHard'``, the accumulated plastic strain :math:`\varepsilon_p` shortens the yield plateau in tension and compression, :math:`\varepsilon_{sh,\mathrm{loc}} = \max(\text{limit},\, 1 - a_1 \varepsilon_p)(\varepsilon_{sh} - \varepsilon_y) + \varepsilon_y`. The plastic strain that was used on the envelope itself is not counted in :math:`\varepsilon_p`. The length is updated when an envelope is left, so cycles that stay within an unloading or reloading branch do not change the next envelope.
+With ``'-IsoHard'``, the accumulated plastic strain :math:`\varepsilon_p` shortens the yield plateau in tension and compression, :math:`\varepsilon_{sh,\mathrm{loc}} = \max(\text{limit},\, 1 - a_1 \varepsilon_p)(\varepsilon_{sh} - \varepsilon_y) + \varepsilon_y`. Here :math:`\varepsilon_p` is the plastic strain summed over all half cycles, less the largest plastic strain reached on an envelope. It also includes, in advance, an estimate of the half cycle up to the target point of the new branch, so the plateau is shorter already after the first reversal. The length is calculated at a reversal from an envelope or from a branch that leads to one. If a sub-loop returns to the branch that it left, the previous length is used again.
 
 .. figure:: /_static/ReinforcingSteel/cyclic_comparison.svg
    :align: center
    :width: 100%
    :alt: Cyclic hysteresis comparison of ReinforcingSteel against SteelDRC and Steel02, and isotropic hardening effect
 
-   Cyclic response and isotropic hardening: (a) cyclic hysteresis (:math:`\pm 0.5\%` to :math:`\pm 4\%`), where ``ReinforcingSteel`` (:math:`W = 173.0\ \mathrm{MJ/m^3}`) and ``SteelDRC`` (:math:`187.2\ \mathrm{MJ/m^3}`) capture nonlinear hardening and tension-compression asymmetry whereas ``Steel02`` and ``Steel4`` with bilinear hardening (:math:`132.6` and :math:`132.9\ \mathrm{MJ/m^3}`) give lower peak stresses and about 23% less dissipated energy; (b) ``'-IsoHard'`` (:math:`a_1 = 4.3`, ``limit = 0.01``) for a steel with a longer plateau (:math:`\varepsilon_{sh} = 2\%`), cycles of :math:`\pm 0.4\%` to :math:`\pm 1.2\%` and loading to 4%: hardening starts earlier.
+   Cyclic response and isotropic hardening: (a) cyclic hysteresis (:math:`\pm 0.5\%` to :math:`\pm 4\%`), where ``ReinforcingSteel`` (:math:`W = 173.1\ \mathrm{MJ/m^3}`) and ``SteelDRC`` (:math:`187.2\ \mathrm{MJ/m^3}`) capture nonlinear hardening and tension-compression asymmetry whereas ``Steel02`` and ``Steel4`` with bilinear hardening (:math:`132.6` and :math:`132.9\ \mathrm{MJ/m^3}`) give lower peak stresses and about 23% less dissipated energy; (b) ``'-IsoHard'`` (:math:`a_1 = 4.3`, ``limit = 0.01``) for a steel with a longer plateau (:math:`\varepsilon_{sh} = 2\%`), cycles of :math:`\pm 0.4\%` to :math:`\pm 1.2\%` and loading to 4%: hardening starts earlier.
 
 Buckling models (``'-GABuck'`` and ``'-DMBuck'``)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -160,7 +160,7 @@ Both buckling models measure compressive buckling strain relative to the zero-st
      \min\!\left(1,\; \dfrac{\min\!\big(-0.2 f'_y,\; f^* - 0.02 E'_s(e - \varepsilon^*)\big)}{\sigma'_{\mathrm{env}}(e)}\right), & e < \varepsilon^*
      \end{cases}
 
-  On the monotonic compression backbone (:math:`\sigma' = \sigma'_{\mathrm{env}}(e)`), this reproduces Dhakal & Maekawa (2002) Eqs. (2)–(3) and the :math:`-0.2 f'_y` residual plateau. The stress is continuous at reversals and where it changes sign, and the tangent is its derivative, :math:`d\sigma'_b/d\varepsilon' = \phi_{DM} E'_t + \sigma' d\phi_{DM}/de`.
+  On the monotonic compression backbone (:math:`\sigma' = \sigma'_{\mathrm{env}}(e)`), this reproduces Dhakal & Maekawa (2002) Eqs. (2)–(3) and the :math:`-0.2 f'_y` residual plateau. For the steel in the figures, a bar with :math:`L/D \le 4` loses almost no strength up to a strain of 2.5%, and from :math:`L/D = 10` on the compressive strength is about equal to the yield stress. The stress is continuous at reversals and where it changes sign, and the tangent is its derivative, :math:`d\sigma'_b/d\varepsilon' = \phi_{DM} E'_t + \sigma' d\phi_{DM}/de`.
 
 * **Gomes & Appleton (1997)** (``'-GABuck'``): For :math:`\varepsilon' < e_{\mathrm{cross}}`, the buckling ratio is :math:`f_{sb} = \beta\sqrt{32/(e_{\mathrm{cross}} - \varepsilon')}/(3\pi\,L/D)` with corner smoothing :math:`s = 1 - 0.1\max(0,\, 0.25 - |f_{sb} - 1|)/0.25`, interpolated reduction factor :math:`\eta = \min(f_{sb}, 1)\,s\,(1 - r) + r`, and reference stress :math:`f_{\mathrm{ref}} = \gamma f'_{su}`:
 
@@ -168,7 +168,7 @@ Both buckling models measure compressive buckling strain relative to the zero-st
 
      \sigma'_b = f_{\mathrm{ref}} - \frac{\eta + \gamma}{1 + \gamma}\,(f_{\mathrm{ref}} - \sigma')
 
-  Setting ``r = 0.0`` applies full Gomes-Appleton buckling; ``r = 1.0`` yields :math:`\eta = 1` and recovers the unbuckled curve identically.
+  The reduction starts at :math:`f_{sb} = 1.25`, which is :math:`\varepsilon' - e_{\mathrm{cross}} \approx -0.23\,(\beta D/L)^2`, for example -0.23% for :math:`L/D = 10` and :math:`\beta = 1`. Setting ``r = 0.0`` applies full Gomes-Appleton buckling; ``r = 1.0`` yields :math:`\eta = 1` and recovers the unbuckled curve identically.
 
 .. figure:: /_static/ReinforcingSteel/buckling_models.svg
    :align: center
@@ -180,7 +180,7 @@ Both buckling models measure compressive buckling strain relative to the zero-st
 Low-cycle fatigue and cyclic degradation (``'-CMFatigue'``)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Plastic half-cycle amplitudes :math:`\varepsilon_{p,i}` accumulate Miner's damage :math:`D = \sum (\varepsilon_{p,i}/C_f)^{1/\alpha}` (Brown & Kunnath, 2004). The half cycle of an envelope continues when a sub-loop returns to it, so the damage and the stress have no jump there. With :math:`d_1 = (C_f/C_d)^{1/\alpha}` (or ``0`` when ``Cd = 0``), the stress reduction factor is:
+The plastic strains :math:`\varepsilon_{p,i}` of the half cycles accumulate Miner's damage :math:`D = \sum (\varepsilon_{p,i}/C_f)^{1/\alpha}` (Brown & Kunnath, 2004). :math:`\varepsilon_{p,i}` is the whole range from one reversal to the next, not half of it, and :math:`C_f` and :math:`C_d` must be given for this range. The half cycle of an envelope continues when a sub-loop returns to it, so the damage and the stress have no jump there. With :math:`d_1 = (C_f/C_d)^{1/\alpha}` (or ``0`` when ``Cd = 0``), the stress reduction factor is:
 
 .. math::
 
@@ -189,6 +189,10 @@ Plastic half-cycle amplitudes :math:`\varepsilon_{p,i}` accumulate Miner's damag
 * ``Cd > 0`` applies progressive cyclic strength degradation prior to fracture (:math:`D < 1`), followed by rapid softening to zero once :math:`D > 1`.
 * ``Cd = 0`` disables pre-fracture strength degradation while retaining Coffin-Manson fracture at :math:`D > 1`.
 * Fatigue fracture is evaluated in the trial state and only becomes permanent upon ``commitState()``; a rejected Newton iteration with a large trial strain never permanently kills the bar.
+
+With :math:`C_f = 0.26`, :math:`\alpha = 0.506` and :math:`C_d = 0`, the steel in the figures breaks in half cycle 58 for strains of ±2%, 25 for ±3% and 14 for ±4%.
+
+The typical values :math:`C_f = 0.26`, :math:`\alpha = 0.506` and :math:`C_d = 0.389` are starting values from tests on bars with a slenderness ratio of 6 (Brown & Kunnath, 2000). The data are limited, and the parameters should be calibrated for bars embedded in concrete. Values from other sources can refer to the strain amplitude, which is half of the range used here, or to full cycles, and must be converted.
 
 .. figure:: /_static/ReinforcingSteel/fatigue_and_fixes.svg
    :align: center
@@ -359,9 +363,10 @@ Limits, compatibility and tests
 * **Input validation:** all mandatory and optional parameters must be finite (``NaN`` and ``±Inf`` are rejected); mandatory bounds require ``fy > 0``, ``fu >= fy``, ``Es > 0``, ``0 <= Esh < Es``, ``eps_ult > eps_sh``; optional bounds require ``lsr >= 0``, ``beta > 0``, ``0 <= r <= 1``, ``gamma >= 0`` (``-GABuck``), ``0.75 <= alpha <= 1.0`` (``-DMBuck``), ``Cf >= 0``, ``Cd >= 0``, ``alpha > 0`` when ``Cf > 0`` (``-CMFatigue``), ``a1 >= 0``, ``0 < limit <= 1`` (``-IsoHard``), and ``R1 >= 0, R2 > 0, R3 >= 0`` (``-MPCurveParams``). If ``eps_sh < fy/Es``, a warning is given and ``eps_sh = fy/Es`` (no yield plateau) is used. Trial strains ``< -0.95`` or non-finite return an error.
 * **Effect on existing unbuckled models:** without buckling, fatigue and ``-IsoHard``, and with a clear yield plateau, the stress agrees with released versions to an RMS of about ``0.002 MPa`` in most random cyclic histories, with a largest difference of ``0.07 MPa`` in 400 histories with nested sub-loops. With a short plateau (``eps_sh`` below about ``2 fy/Es``) the difference is larger, because released versions have a stress jump at the start of hardening.
 * **Saved models** (``save``/``restore``): ``sendSelf()``/``recvSelf()`` now serialize ``81 + 12*(LastRule_RS/2 + 1) = 213`` values, the original version ``207`` (which omitted ``fy``, ``fu``, ``Es``, ``esu``, ``Energy``, and new state fields). Restoring a database saved with an older OpenSees version fails cleanly with an error rather than silently corrupting material state.
-* **Nested memory depth:** the Menegotto-Pinto branch stack stores up to ``LastRule_RS = 20`` (9 nested reversal levels). Exceeding 9 simultaneously nested sub-loops wraps the deepest memory slot without crashing or producing ``NaN``, though a small stress adjustment may occur on deep unwinding.
+* **Nested memory depth:** the Menegotto-Pinto branch stack stores up to ``LastRule_RS = 20`` (9 nested reversal levels). In deeper sub-loops, which occur when the amplitude decreases slowly, the two innermost loops are dropped, and the stress is different until the loops are closed. Released versions have the same limit. This was compared with a deeper memory in 200 random strain histories of 120 half cycles, with amplitudes that first increase and then decrease: the difference was above 10 MPa in about 10% of the steps and at most 149 MPa, and the dissipated energy differed by less than 1%. In 200 white-noise histories it was above 10 MPa in about 1% of the steps and at most 167 MPa. ``LastRule_RS`` in ``ReinforcingSteel.h`` must be divisible by 4, and OpenSees must be compiled again after a change.
 * **Yield plateau with** ``-IsoHard``: the plateau is shortened when an envelope is left. Sub-loops within an unloading or reloading branch do not change it. The buckling reduction always refers to the backbone with the full plateau.
 * **Known limitation of** ``-CMFatigue``: the plastic strain of a half cycle is measured from the largest strain reached so far. If the envelope is left at a smaller strain, the damage, and with it the stress, changes suddenly at the reversal. The change is usually below 1 MPa (up to 9 MPa in the tests), but close to a damage of 1 the bar can fracture at the reversal.
+* **Recorders:** the stress and strain of a bar in a fiber section can be recorded with the response ``stressStrain``, and the work done on the material per unit volume with ``energy``, for example ``ops.recorder('Element', '-file', 'energy.out', '-ele', 1, 'section', 'fiber', y, z, matTag, 'energy')``. The damage cannot be recorded.
 * **Fracture message:** when a bar fractures, a warning with the material tag is printed once, at the committed step.
 * **Validation scope:** 12,539 C++ checks of the material and 91 ``pytest`` tests pass, the latter with complete OpenSees builds on Linux and Windows. They include comparisons with Dhakal & Maekawa (2002) Eqs. (2)–(3), the Coffin-Manson relation, ``SteelDRC``, ``Steel4`` and ``Steel02``. A comparison with laboratory tests of buckling bars has not been made.
 
@@ -411,6 +416,7 @@ References
 * Dodd, L. L., and Restrepo-Posada, J. I. (1995). Model for predicting cyclic behavior of reinforcing steel. *Journal of Structural Engineering*, ASCE, 121(3), 433-445.
 * Gomes, A., and Appleton, J. (1997). Nonlinear cyclic stress-strain relationship of reinforcing bars including buckling. *Engineering Structures*, 19(10), 822-826.
 * Dhakal, R. P., and Maekawa, K. (2002). Modeling for postyield buckling of reinforcement. *Journal of Structural Engineering*, ASCE, 128(9), 1139-1147.
+* Brown, J., and Kunnath, S. K. (2000). *Low-Cycle Fatigue Behavior of Longitudinal Reinforcement in Reinforced Concrete Bridge Columns*. Technical Report MCEER-00-0007.
 * Brown, J., and Kunnath, S. K. (2004). Low-cycle fatigue failure of reinforcing steel bars. *ACI Materials Journal*, 101(6), 457-466.
 * Mohle, J., and Kunnath, S. (2006). `Uniaxial Material Model for Reinforcing Steel Incorporating Buckling and Low-Cycle Fatigue <https://opensees.berkeley.edu/workshop/OpenSeesDays2006_presentations/C4_UniaxialMaterialModelforReinforcingSteelIncorporatingBucklingandLowCycleFatigue_2006_Mohle.pdf>`__. Presentation, OpenSees Days 2006.
 * Kunnath, S. K., Heo, Y., and Mohle, J. F. (2009). Nonlinear uniaxial material model for reinforcing steel bars. *Journal of Structural Engineering*, ASCE, 135(4), 335-343.
