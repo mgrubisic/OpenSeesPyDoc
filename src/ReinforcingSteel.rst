@@ -127,7 +127,7 @@ Let :math:`\varepsilon'_y = \ln(1 + f_y/E_s)`, :math:`f'_y = f_y(1 + f_y/E_s)`, 
 Cyclic Menegotto-Pinto rules and isotropic hardening
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Hysteretic unloading, reloading, and nested transition branches (up to 9 nested reversals, see `Limits, compatibility and tests`_) follow the Menegotto-Pinto equation connecting reversal point :math:`(\varepsilon'_a, \sigma'_a, E'_a)` to target point :math:`(\varepsilon'_b, \sigma'_b, E'_b)` with secant slope :math:`E'_{\mathrm{sec}} = (\sigma'_b - \sigma'_a)/(\varepsilon'_b - \varepsilon'_a)`:
+Hysteretic unloading, reloading, and nested transition branches (up to 28 nested reversals, see `Limits, compatibility and tests`_) follow the Menegotto-Pinto equation connecting reversal point :math:`(\varepsilon'_a, \sigma'_a, E'_a)` to target point :math:`(\varepsilon'_b, \sigma'_b, E'_b)` with secant slope :math:`E'_{\mathrm{sec}} = (\sigma'_b - \sigma'_a)/(\varepsilon'_b - \varepsilon'_a)`:
 
 .. math::
 
@@ -328,7 +328,7 @@ With ``-GABuck``, some steps at a large curvature can need a smaller step where 
 White-noise and nonlinear energy verification
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Following the `OpenSees Digital uniaxial white-noise protocol <https://openseesdigital.com/white-noise/uniaxial/>`_, the updated material was verified under increasing-amplitude cycles, 5000-step white-noise histories (200 random pulses, ``seed = 298650``), prescribed cyclic amplitudes spanning :math:`0.5\varepsilon_y` to :math:`1.2\varepsilon_u` (five repeated cycles at each amplitude), and 30-level deep nested sub-loops exceeding ``LastRule_RS = 20``. Across all configurations, total work since the virgin state remains non-negative, stabilized closed loops never generate energy, and ``getEnergy()`` matches numerical trapezoidal integration :math:`\int \sigma\,d\varepsilon` to :math:`< 10^{-7}`.
+Following the `OpenSees Digital uniaxial white-noise protocol <https://openseesdigital.com/white-noise/uniaxial/>`_, the updated material was verified under increasing-amplitude cycles, 5000-step white-noise histories (200 random pulses, ``seed = 298650``), prescribed cyclic amplitudes spanning :math:`0.5\varepsilon_y` to :math:`1.2\varepsilon_u` (five repeated cycles at each amplitude), and more than 28 nested sub-loops, which is the limit of the memory. Across all configurations, total work since the virgin state remains non-negative, stabilized closed loops never generate energy, and ``getEnergy()`` matches numerical trapezoidal integration :math:`\int \sigma\,d\varepsilon` to :math:`< 10^{-7}`.
 
 .. figure:: /_static/ReinforcingSteel/white_noise.svg
    :align: center
@@ -343,7 +343,7 @@ Changes, limits and known limitations
 Changes from the original version
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The updated ``ReinforcingSteel`` contains **30 corrections** of the 2003–2006 implementation and of the update itself:
+The updated ``ReinforcingSteel`` contains **31 corrections** of the 2003–2006 implementation and of the update itself:
 
 1. **Parameter** ``beta`` **of** ``'-GABuck'``: it was ignored, because a local variable with the same name was always 1.0.
 2. **Start of buckling:** the strain at which the stress is zero after unloading from tension is now recorded at each reversal from tension. The original version mixed two measures of strain, which gave a jump of 703 MPa during unloading from tension after compression, and delayed buckling in monotonic compression.
@@ -353,22 +353,28 @@ The updated ``ReinforcingSteel`` contains **30 corrections** of the 2003–2006 
 6. **Backbone:** stress and tangent are continuous for any length of the yield plateau. Short plateaus (``eps_sh`` up to about ``2 fy/Es``) had a stress jump of 28 MPa for ``fy = 420`` MPa. Steel without a plateau, with a low ``Esh``, and with ``fu = fy`` and ``Esh = 0`` can be used.
 7. ``'-IsoHard'``: the plateau is shortened only when an envelope is left, equally in tension and compression. Sub-loops changed it before, with jumps of up to 8 MPa, and up to 14 MPa with buckling. The buckling reduction now refers to the backbone with the full plateau.
 8. ``'-CMFatigue'``: fracture is decided on the trial state and becomes permanent at ``commitState()``, so an abandoned iteration cannot break the bar. The damage is continuous when a sub-loop returns to an envelope; the jump could be 130 MPa after a damage of 1.0.
-9. **Sub-loops:** repeated sub-loops return to the branch that they left.
+9. **Sub-loops:** repeated sub-loops return to the branch that they left, and 28 nested reversals are remembered instead of 8. In the original version the stress was wrong in deeper loops, which are common when the amplitude decreases slowly.
 10. **State:** complete in ``revertToLastCommit()``, ``revertToStart()``, ``getCopy()``, ``sendSelf()`` and ``recvSelf()``. ``getEnergy()`` includes buckling and fatigue.
-11. **Input:** ``alpha`` of ``'-DMBuck'`` and the values of ``'-IsoHard'`` can be omitted, and invalid values are rejected.
+11. **Large steps:** a reversal just after yielding is also recorded if the first step back goes below the yield strain. In the original version the bar returned along the envelope.
+12. **Input:** ``alpha`` of ``'-DMBuck'`` and the values of ``'-IsoHard'`` can be omitted, and invalid values are rejected.
 
 Limits, compatibility and tests
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 * **Input validation:** all mandatory and optional parameters must be finite (``NaN`` and ``±Inf`` are rejected); mandatory bounds require ``fy > 0``, ``fu >= fy``, ``Es > 0``, ``0 <= Esh < Es``, ``eps_ult > eps_sh``; optional bounds require ``lsr >= 0``, ``beta > 0``, ``0 <= r <= 1``, ``gamma >= 0`` (``-GABuck``), ``0.75 <= alpha <= 1.0`` (``-DMBuck``), ``Cf >= 0``, ``Cd >= 0``, ``alpha > 0`` when ``Cf > 0`` (``-CMFatigue``), ``a1 >= 0``, ``0 < limit <= 1`` (``-IsoHard``), and ``R1 >= 0, R2 > 0, R3 >= 0`` (``-MPCurveParams``). If ``eps_sh < fy/Es``, a warning is given and ``eps_sh = fy/Es`` (no yield plateau) is used. Trial strains ``< -0.95`` or non-finite return an error.
-* **Effect on existing unbuckled models:** without buckling, fatigue and ``-IsoHard``, and with a clear yield plateau, the stress agrees with released versions to an RMS of about ``0.002 MPa`` in most random cyclic histories, with a largest difference of ``0.07 MPa`` in 400 histories with nested sub-loops. With a short plateau (``eps_sh`` below about ``2 fy/Es``) the difference is larger, because released versions have a stress jump at the start of hardening.
-* **Saved models** (``save``/``restore``): ``sendSelf()``/``recvSelf()`` now serialize ``81 + 12*(LastRule_RS/2 + 1) = 213`` values, the original version ``207`` (which omitted ``fy``, ``fu``, ``Es``, ``esu``, ``Energy``, and new state fields). Restoring a database saved with an older OpenSees version fails cleanly with an error rather than silently corrupting material state.
-* **Nested memory depth:** the Menegotto-Pinto branch stack stores up to ``LastRule_RS = 20`` (9 nested reversal levels). In deeper sub-loops, which occur when the amplitude decreases slowly, the two innermost loops are dropped, and the stress is different until the loops are closed. Released versions have the same limit. This was compared with a deeper memory in 200 random strain histories of 120 half cycles, with amplitudes that first increase and then decrease: the difference was above 10 MPa in about 10% of the steps and at most 149 MPa, and the dissipated energy differed by less than 1%. In 200 white-noise histories it was above 10 MPa in about 1% of the steps and at most 167 MPa. ``LastRule_RS`` in ``ReinforcingSteel.h`` must be divisible by 4, and OpenSees must be compiled again after a change.
+* **Effect on existing unbuckled models:** without buckling, fatigue and ``-IsoHard``, and with a clear yield plateau, the stress agrees with released versions if there are no more than 8 nested reversals and the steps are small: the largest difference was ``0.1 MPa`` in 399 of 400 random histories with sub-loops. The remaining one had deeper loops. There are three exceptions:
+
+  * With deeper loops, the difference was above 10 MPa in about 10% of the steps and at most 149 MPa in 200 random histories of 120 half cycles, with amplitudes that first increase and then decrease. The dissipated energy differed by less than 1%.
+  * With large steps, the difference after a reversal just beyond the yield strain can be large, 183 MPa in one case with steps of 0.0013.
+  * With a short plateau (``eps_sh`` below about ``2 fy/Es``), released versions have a stress jump at the start of hardening.
+
+* **Saved models** (``save``/``restore``): ``sendSelf()``/``recvSelf()`` now serialize ``81 + 12*(LastRule_RS/2 + 1) = 453`` values, the original version ``207`` (which omitted ``fy``, ``fu``, ``Es``, ``esu``, ``Energy``, and new state fields). Restoring a database saved with an older OpenSees version fails cleanly with an error rather than silently corrupting material state.
+* **Nested memory depth:** 28 nested reversals are remembered (``LastRule_RS = 60``). In deeper sub-loops the two innermost loops are dropped, and the stress is different until the loops are closed. Such deep loops did not occur in the 200 histories described above, or in 200 white-noise histories of 200 pulses. ``LastRule_RS`` in ``ReinforcingSteel.h`` must be divisible by 4, and OpenSees must be compiled again after a change. The larger memory needs 3.8 kB instead of 1.9 kB for each bar and does not make the calculation noticeably slower.
 * **Yield plateau with** ``-IsoHard``: the plateau is shortened when an envelope is left. Sub-loops within an unloading or reloading branch do not change it. The buckling reduction always refers to the backbone with the full plateau.
 * **Known limitation of** ``-CMFatigue``: the plastic strain of a half cycle is measured from the largest strain reached so far. If the envelope is left at a smaller strain, the damage, and with it the stress, changes suddenly at the reversal. The change is usually below 1 MPa (up to 9 MPa in the tests), but close to a damage of 1 the bar can fracture at the reversal.
 * **Recorders:** the stress and strain of a bar in a fiber section can be recorded with the response ``stressStrain``, and the work done on the material per unit volume with ``energy``, for example ``ops.recorder('Element', '-file', 'energy.out', '-ele', 1, 'section', 'fiber', y, z, matTag, 'energy')``. The damage cannot be recorded.
 * **Fracture message:** when a bar fractures, a warning with the material tag is printed once, at the committed step.
-* **Validation scope:** 12,539 C++ checks of the material and 91 ``pytest`` tests pass, the latter with complete OpenSees builds on Linux and Windows. They include comparisons with Dhakal & Maekawa (2002) Eqs. (2)–(3), the Coffin-Manson relation, ``SteelDRC``, ``Steel4`` and ``Steel02``. A comparison with laboratory tests of buckling bars has not been made.
+* **Validation scope:** 12,539 C++ checks of the material and 110 ``pytest`` tests pass, the latter with complete OpenSees builds on Linux and Windows. They include comparisons with Dhakal & Maekawa (2002) Eqs. (2)–(3), the Coffin-Manson relation, ``SteelDRC``, ``Steel4`` and ``Steel02``. A comparison with laboratory tests of buckling bars has not been made.
 
 Meaning of the parameters
 -------------------------
