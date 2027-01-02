@@ -18,8 +18,11 @@ All four solvers share a unified convergence recovery engine:
 1. **Primary step attempt** with the configured solution algorithm (default ``Newton``).
 2. **Multi-algorithm fallback chain** at the same step size when the primary
    algorithm fails (``ModifiedNewton`` -> ``NewtonLineSearch(0.8)`` ->
-   ``KrylovNewton`` -> ``BFGS`` -> ``ModifiedNewton('-initial')``), automatically
-   restoring the primary algorithm afterwards.
+   ``KrylovNewton`` -> ``SecantNewton('-numTerms', 3)`` -> ``BFGS`` ->
+   ``ModifiedNewton('-initial')``), automatically restoring the primary
+   algorithm afterwards. (In OpenSees-GRIT, ``BFGS`` is backed by the RAII-safe
+   ``UpdateBFGS`` inverse-Hessian kernel with dynamic system-size reset and
+   accurate ``LinearSOE::setX`` updates.)
 3. **Optional temporary test-tolerance relaxation** (``relaxed_tol_factor > 1.0``
    with ``primary_test``) as a last resort before cutting the step size,
    immediately restoring the strict tolerance on recovery.
@@ -74,7 +77,10 @@ You can also specify ``initial_dlambda=0.05`` instead of ``initial_num_incr``.
 
 Supports both monotonic pushover and multi-cycle quasi-static testing protocols.
 Under MPI (``ops.getNP() > 1``), ``ParallelDisplacementControl`` is chosen
-automatically:
+automatically. For softening models with near-singular tangents, pass
+``initial_tangent=True`` (always use ``DisplacementControl(..., '-initial')``)
+or ``initial_tangent_fallback=True`` (try ``'-initial'`` on step failure before
+cutting ``dU``):
 
 .. code-block:: python
 
@@ -101,7 +107,11 @@ automatically:
 ------------------------------------------------------------------------------
 
 Works with any OpenSees transient integrator (``Newmark``, ``HHT``,
-``GeneralizedAlpha``, :doc:`GS4`, ``TRBDF2``, :doc:`ExplicitBathe`, etc.):
+``GeneralizedAlpha``, :doc:`GS4`, ``TRBDF2``, :doc:`ExplicitBathe`, etc.). When
+an explicit integrator (such as ``ExplicitBathe`` or ``CentralDifference``) is
+passed via ``integrator=(...)`` without an explicit ``preset`` or ``config``,
+:func:`analyze_transient` automatically selects ``preset="explicit"`` to skip
+ineffective implicit fallback chains:
 
 .. code-block:: python
 
@@ -151,7 +161,8 @@ Presets (``preset=...`` and ``AdaptiveConfig``)
      - Adaptive stepping (``desired_iter=5``, ``max_iter=25``, ``min_factor=1e-4``,
        ``max_factor_increment=1.5``) with primary ``Newton`` and full fallback chain
        (``ModifiedNewton`` -> ``NewtonLineSearch(0.8)`` -> ``KrylovNewton`` ->
-       ``BFGS`` -> ``ModifiedNewton('-initial')``). Strict test tolerance is never relaxed.
+       ``SecantNewton('-numTerms', 3)`` -> ``BFGS`` -> ``ModifiedNewton('-initial')``).
+       Strict test tolerance is never relaxed.
    * - ``"aggressive"``
      - Everything in ``"stko"`` (with ``min_factor=1e-5``, ``desired_iter=6``, ``max_iter=30``)
        plus temporary tolerance relaxation (``relaxed_tol_factor=10.0``) when ``test`` /
@@ -162,6 +173,12 @@ Presets (``preset=...`` and ``AdaptiveConfig``)
    * - ``"fixed"``
      - Non-adaptive fixed step size (``adaptive=False``) with structured logging and
        :class:`AnalysisResult` output.
+   * - ``"explicit"``
+     - For explicit transient integrators (e.g. :doc:`ExplicitBathe`, ``CentralDifference``):
+       disables implicit quasi-Newton / line-search fallbacks and tolerance relaxation while
+       retaining optional adaptive ``dt`` reduction and structured logging. Automatically
+       selected when an explicit ``integrator`` tuple is passed to :func:`analyze_transient`
+       without an explicit ``preset``.
 
 
 Advanced Usage: Custom Configuration & Callbacks
