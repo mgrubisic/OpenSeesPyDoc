@@ -34,7 +34,7 @@ This command constructs a 3D plastic-damage concrete constitutive model (``Faria
 
 .. note::
 
-   #. Also available under the aliases ``FariaPlasticDamage3d`` and ``PlasticDamageConcrete``.
+   #. Also available under the aliases ``FariaPlasticDamage3d``, ``Faria1998`` (OpenSees-GRIT), and ``PlasticDamageConcrete``.
    #. Parameters may also be passed via keyword flags (``'-E'``, ``'-nu'``, ``'-Ft'``, ``'-Fc'``, ``'-beta'``, ``'-Ap'``, ``'-An'``, ``'-Bn'``, ``'-rho'``).
    #. Compatible with 3D solid elements (e.g. :doc:`Brick02`, :doc:`stdBrick`) and automatically wraps into ``PlaneStress``, ``PlaneStrain``, ``PlateFiber``, and ``BeamFiber`` states via ``NDMaterial::getCopy(type)``.
    #. Supports element material recorders ``'stress'``, ``'strain'``, ``'damage'`` (returns ``[dp, dn]``), and ``'isElastic'``.

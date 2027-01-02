@@ -4,9 +4,9 @@
  FAM_CS Material
 =================
 
-.. warning::
+.. important::
 
-   **Python variant coming soon.** In the current OpenSeesPy build (``openseespy-grit`` 3.8.6) the ``FAM_CS`` material is **not yet registered in the Python interpreter**: it is available only through the Tcl interpreter (OpenSees Tcl). The command below shows the syntax of the material as it is documented for Tcl; the Python variant (``ops.nDMaterial('FAM_CS', ...)``) will be available soon, and this page will then be updated.
+   **Python registration added in OpenSees-GRIT (after v3.8.7.1).** ``FAM_CS`` is now registered in **both** the Python interpreter (``ops.nDMaterial('FAM_CS', ...)``) and the Tcl interpreter on the OpenSees-GRIT development ``master`` branch. Released ``openseespy-grit`` 3.8.7.1 and earlier wheels support Tcl only until the next wheel release.
 
 Code Developed by: **Shaohui Zhang**, **Xiaodong Ji**, and **Yue Yu** at Tsinghua University.
 
@@ -23,13 +23,16 @@ The panel-level mechanisms represented by FAM_CS are illustrated below. The mate
 
    Panel-level mechanisms represented by FAM_CS.
 
-Tcl syntax (Python variant coming soon):
+.. function:: nDMaterial('FAM_CS', matTag, rho, sX, sY, conc, rouX, rouY, dY, Gamax, lm0, sh)
+   :noindex:
+
+Tcl syntax:
 
 .. code-block:: tcl
 
    nDMaterial FAM_CS $matTag $rho $sX $sY $conc $rouX $rouY $dY $Gamax $lm0 $sh
 
-Once available in Python, the call is expected to have the same argument order:
+Python syntax:
 
 .. code-block:: python
 
@@ -96,7 +99,15 @@ Example
 
 Download the SW1 Tcl example: :download:`FAM_CS_SW1Example.zip </_static/FAM_CS/FAM_CS_SW1Example.zip>`. The archive contains the Tcl input files and experimental hysteretic curve data; recorder output files are generated when the model is run.
 
-The following Tcl commands (Python variant coming soon) define one concrete material, two reinforcing steel materials, and one FAM_CS material.
+The following Python and Tcl commands define one ``ConcreteCM`` concrete material, two ``SteelMPF`` reinforcing steel materials, and one ``FAM_CS`` material.
+
+.. code-block:: python
+
+   ops.uniaxialMaterial('ConcreteCM', 2, -54.579, -0.005027, 21714.2439, 12.0, 1.0134, 2.1434, 8e-05, 1.2, 10000.0)
+   ops.uniaxialMaterial('SteelMPF', 101, 349.0, 349.0, 206000.0, 0.005, 0.005, 20.0, 0.925, 0.15)
+   ops.uniaxialMaterial('SteelMPF', 103, 397.0, 397.0, 206000.0, 0.01, 0.01, 20.0, 0.925, 0.15)
+
+   ops.nDMaterial('FAM_CS', 201, 0.0, 103, 101, 2, 0.0093084, 0.056316, 22.0, 16.0, 74.0814, 100.0)
 
 .. code-block:: tcl
 

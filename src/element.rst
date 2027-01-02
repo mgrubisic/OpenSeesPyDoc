@@ -229,6 +229,7 @@ Quadrilateral Elements
 #. :doc:`SFI_MVLEM_3D`
 #. :doc:`ASDShellQ4`
 #. :doc:`IGAShellMITC9`
+#. :doc:`HeterosisPlate`
 
 .. toctree::
    :maxdepth: 2
@@ -248,6 +249,7 @@ Quadrilateral Elements
    SFI_MVLEM_3D
    ASDShellQ4
    IGAShellMITC9
+   HeterosisPlate
 
 
 Triangular Elements

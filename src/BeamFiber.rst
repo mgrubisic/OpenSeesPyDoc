@@ -7,9 +7,16 @@
 .. function:: nDMaterial('BeamFiber', matTag, threeDTag)
    :noindex:
 
+.. function:: nDMaterial('BeamFiber2d', matTag, twoDTag)
+   :noindex:
+
+.. function:: nDMaterial('BeamFiber2dPS', matTag, twoDTag)
+   :noindex:
+
    ===================   =========================================================
    ``matTag`` |int|      unique nD material tag
    ``threeDTag`` |int|   tag of a previously defined three-dimensional nD material
+   ``twoDTag`` |int|     tag of a previously defined 2D (plane-strain or plane-stress) nD material
    ===================   =========================================================
 
 Discussion
@@ -19,8 +26,9 @@ This command is used to construct a BeamFiber material, a wrapper that converts 
 
 .. note::
 
-   #. Use it with the NDFiber section of beam-column elements.
-   #. **BeamFiber2d** (also BeamFiberMaterial2d) gives the 2D beam fiber state, with :math:`\sigma_{11}` and :math:`\sigma_{12}`, and **BeamFiber2dPS** a 2D state based on plane stress.
+   #. Use it with the :doc:`ndfiber` (``NDFiber``) or :doc:`ShearFiber` (``MultiaxialFiber``) section of beam-column elements.
+   #. **3D aliases registered in Python:** ``'BeamFiber'`` and ``'BeamFiberMaterial'``.
+   #. **2D variants & aliases registered in Python (OpenSees-GRIT):** ``'BeamFiber2d'`` and ``'BeamFiberMaterial2d'`` (2D beam fiber state with :math:`\sigma_{11}` and :math:`\sigma_{12}`), and ``'BeamFiber2dPS'`` and ``'BeamFiberMaterial2dPS'`` (2D beam fiber state condensed from plane stress).
 
 Example
 ^^^^^^^

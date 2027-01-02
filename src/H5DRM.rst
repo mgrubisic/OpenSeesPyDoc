@@ -6,19 +6,31 @@ H5DRM Pattern
 
 .. _H5DRM:
 
-.. warning::
+.. important::
 
-   **Tcl interpreter (HDF5 build) only.** The ``H5DRM`` load pattern is available in the Tcl interpreter when OpenSees is compiled with the HDF5 library (``_H5DRM`` build option). It is currently **not** available in the standard Python interpreter (OpenSeesPy).
+   **HDF5 build required (``_H5DRM``).** In OpenSees-GRIT (development ``master`` after v3.8.7.1), the ``H5DRM`` load pattern is registered in **both** the Python interpreter (``ops.pattern('H5DRM', ...)``, alias ``'h5drm'``) and the Tcl interpreter whenever OpenSees / OpenSeesPy is compiled with HDF5 support (``_H5DRM``). Standard upstream OpenSeesPy builds without HDF5 do not expose ``H5DRM``.
 
 This command constructs an H5DRM load pattern, which performs an earthquake time-history analysis using the Domain Reduction Method (DRM) [Abell2021]_.
 
 The H5DRM pattern implements the DRM using the HDF5-based H5DRM data format. It directly reads the dataset, performs node matching, identifies the connecting elements, and applies the equivalent nodal forces with linear interpolation of displacements and accelerations in time.
+
+.. function:: pattern('H5DRM', patternTag, fileName, <factor>, <crd_scale>, <distance_tolerance>, <do_coordinate_transformation>, <T00, ..., T22, x00, x01, x02>)
+   :noindex:
 
 Tcl syntax:
 
 .. code-block:: tcl
 
    pattern H5DRM $patternTag $fileName $factor $crd_scale $distance_tolerance $do_coordinate_transformation $T00 $T01 $T02 $T10 $T11 $T12 $T20 $T21 $T22 $x00 $x01 $x02
+
+Python syntax (OpenSees-GRIT HDF5 build):
+
+.. code-block:: python
+
+   ops.pattern('H5DRM', patternTag, fileName, factor, crd_scale, distance_tolerance,
+               do_coordinate_transformation,
+               T00, T01, T02, T10, T11, T12, T20, T21, T22,
+               x00, x01, x02)
 
 =======================================   ====================================================================================================
 ``patternTag`` |int|                      unique tag among load patterns
@@ -33,7 +45,7 @@ Tcl syntax:
 
 .. note::
 
-   #. All parameters are required. In particular, the transformation matrix and DRM box origin must be provided even when ``do_coordinate_transformation`` is ``0``.
+   #. In the Tcl parser all 18 parameters are required (even when ``do_coordinate_transformation`` is ``0``). In OpenSees-GRIT's Python parser (``OPS_H5DRMLoadPattern``), ``factor`` (default ``1.0``), ``crd_scale`` (default ``1.0``), ``distance_tolerance`` (default ``1e-3``), ``do_coordinate_transformation`` (default ``0``), and the 12 transformation/origin parameters default to the identity transform if omitted.
    #. Datasets in the H5DRM format can be generated natively for 1D crust models with `ShakerMaker <https://shakermaker.readthedocs.io/en/latest/>`_ or constructed from other seismological codes in Python using ``h5py``.
    #. Support for ``loadConst`` with H5DRM was added in OpenSees PR `#1761 <https://github.com/OpenSees/OpenSees/pull/1761>`__.
 

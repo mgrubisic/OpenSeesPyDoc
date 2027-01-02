@@ -51,6 +51,7 @@ The following contain information about available ``matType``:
 #. :doc:`ASDPlasticMaterial3D`
 #. :doc:`BeamFiber`
 #. :doc:`J2BeamFiber`
+#. :doc:`J2BeamThread3d`
 #. :doc:`J2CyclicBoundingSurface`
 #. :doc:`Orthotropic`
 #. :doc:`OrthotropicRAConcrete`
@@ -88,6 +89,7 @@ The following contain information about available ``matType``:
    ASDPlasticMaterial3D
    BeamFiber
    J2BeamFiber
+   J2BeamThread3d
    J2CyclicBoundingSurface
    Orthotropic
    OrthotropicRAConcrete

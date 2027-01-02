@@ -11,6 +11,15 @@
 
 * **Unreleased** (after v3.8.7.1, 12/21/2026)
 
+  * **Xara Group 4 ports & missing Python/Tcl registrations (01/02/2027, verified on Windows VS2022 & Linux ``manylinux_2_28`` CI):**
+
+    * :doc:`nodeRotation`: exact 3D finite nodal rotations via spatial quaternion composition (:math:`SO(3)`) in ``Node`` (``Quaternion.h`` / ``Versor``), exposed in both Python (``ops.nodeRotation(nodeTag)``) and Tcl (``nodeRotation nodeTag``)
+    * :doc:`ShearFiber` (``MultiaxialFiber`` / ``ShearFiber``) & :doc:`J2BeamThread3d` (alias ``J2BeamThread``): coupled axial-bending-shear-torsion-warping 3D multiaxial fiber section (supporting inline ``-fiber``/``-warp`` as well as ``ops.fiber``/``patch``/``layer``, compatible with :doc:`ForceFrame3d`, :doc:`ForceBeamColumn`, and :doc:`dispBeamColumn`) and thread-safe 3D :math:`J_2` beam-fiber plasticity material
+    * :doc:`HeterosisPlate`: 9-node Mindlin-Reissner Heterosis plate bending element (Hughes & Cohen, 1978) with selective reduced integration and optional ``-drill`` stabilization
+    * **C++ HPC & solver infrastructure:** optional :math:`O(1)` ``HashMapOfTaggedObjects`` domain storage (CMake option ``-DOPS_USE_HASHMAP_STORAGE=ON``), ``WoodburyUpdate`` (rank-:math:`k` Sherman-Morrison-Woodbury solver correction), and RAII-safe ``UpdateBFGS`` inverse-Hessian operator
+    * **New Python interpreter registrations & aliases:** :doc:`H5DRM` load pattern (``ops.pattern('H5DRM', ...)`` / ``'h5drm'`` in HDF5 ``_H5DRM`` builds), :doc:`FAM_CS` reinforced concrete wall nDMaterial (``ops.nDMaterial('FAM_CS', ...)``), :doc:`BeamFiber` 2D aliases (``'BeamFiberMaterial2d'``, ``'BeamFiberMaterial2dPS'``), :doc:`fibersection` asymmetric alias (``'fiberSecAsym'``), :doc:`fiberThermalsection` alias (``'fiberSecThermal'``), and :doc:`FariaPlasticDamage` alias (``'Faria1998'``)
+    * Documentation: add :doc:`J2BeamThread3d` and :doc:`HeterosisPlate`; update :doc:`nodeRotation`, :doc:`ShearFiber`, :doc:`FAM_CS`, :doc:`H5DRM`, :doc:`BeamFiber`, :doc:`fibersection`, :doc:`fiberThermalsection`, and :doc:`FariaPlasticDamage`
+
   * Documentation (01/01/2027 — comprehensive audit and sync against official `OpenSeesDocumentation <https://opensees.github.io/OpenSeesDocumentation/index.html>`_, `zhuminjie/OpenSeesPyDoc <https://openseespydoc.readthedocs.io/en/latest/>`_, and `Xara <https://xara.dev/launch.html>`_ while preserving all OpenSees-GRIT custom pages):
 
     * Add missing official OpenSees / OpenSeesPy pages: :doc:`ShellDKMT`, :doc:`twoNodeLinkSection`, :doc:`VTKHDFRecorder`, :doc:`VTKRecorder`, :doc:`PlotRecorder`, :doc:`H5DRM`, :doc:`DRM`, :doc:`Corotational02`, :doc:`MinMaxNDMaterial`, :doc:`LinearElasticGGmax`, :doc:`PySimple1Gen`, :doc:`TzSimple1Gen`, :doc:`PeerMotion`, and :doc:`PeerNGAMotion`

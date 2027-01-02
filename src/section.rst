@@ -33,6 +33,7 @@ The following contain information about available ``secType``:
 #. :doc:`ElasticFrame`
 #. :doc:`fibersection`
 #. :doc:`FrameFiber`
+#. :doc:`fiberThermalsection`
 #. :doc:`ndfiber`
 #. :doc:`ShearFiber`
 #. :doc:`wfsection2d`
